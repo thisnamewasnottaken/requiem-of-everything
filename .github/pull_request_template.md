@@ -1,6 +1,6 @@
 ## Summary
 
-<!-- Describe the change and whether it affects V2 (/), the React app (/legacy/v1/), or both. Link the relevant spec and issue. -->
+<!-- Describe the change and whether it affects V2 (/), the React app (/legacy/v1/), both, or neither. Link any relevant spec or issue. -->
 
 ## Specs and architecture
 
@@ -11,7 +11,11 @@
 
 ## Verification
 
-<!-- Describe what you tested. For UI changes, complete the checklist and include relevant tests or screenshots. Otherwise, mark it N/A. -->
+<!-- Describe what you verified. For docs-only changes, note the links or instructions you checked. -->
+
+### UI acceptance (UI changes only)
+
+<!-- For UI changes, complete the checklist and include relevant tests or screenshots. Otherwise, mark this section N/A. -->
 
 - [ ] Desktop, tablet, and phone layouts verified at relevant widths.
 - [ ] Touch targets and applicable gestures verified; essential actions don't require hover.

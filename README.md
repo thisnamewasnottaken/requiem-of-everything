@@ -13,7 +13,7 @@ Both offer English (UK), Afrikaans, Spanish, French, and Polish. The core site d
 
 ## Run locally
 
-Use Git, npm, and a Node.js version supported by Vite: **20.19+ on the 20.x line, or 22.12+**. From the root of your local clone:
+Use Git and Node.js with npm. **Node 24 LTS is recommended**; Node 20.19+ on the 20.x line and Node 22.13+ on the 22.x line also meet the locked tooling requirements. From the root of your local clone:
 
 ```sh
 npm ci
@@ -24,4 +24,6 @@ Open [localhost:5173](http://localhost:5173/) for V2 or [localhost:5173/legacy/v
 
 ## Contributing and rebuilding
 
-See the [contribution guide](CONTRIBUTING.md) for build and test commands, [system design](docs/architecture/README.md) for how the site works, and the [rebuild brief](docs/specs/rebuild.md) for the spec-driven workflow. The [changelog](CHANGELOG.md) records releases and [LICENSE](LICENSE) covers the repository. V2 Home credits separately licensed audio samples and other assets.
+See the [contribution guide](CONTRIBUTING.md) to report an issue, open your first PR, or find build and test commands. For how the site works, see the [system design](docs/architecture/README.md); for the spec-driven workflow, see the [rebuild brief](docs/specs/rebuild.md).
+
+The [changelog](CHANGELOG.md) records releases and [LICENSE](LICENSE) covers the repository. V2 Home credits separately licensed audio samples and other assets.

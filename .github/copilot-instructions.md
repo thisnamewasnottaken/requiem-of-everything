@@ -2,7 +2,9 @@
 
 ## Project Overview
 
-Interactive guide to Western classical music. Static V2 is served at the site root; the original React app is served at `legacy/v1/`. See the [current-state design](../docs/architecture/README.md) for both. The React patterns below apply to V1, not to V2 or to a future clean-room rebuild.
+Requiem of Everything explores Western classical music. V2 at `/` is static HTML, CSS, and JavaScript in [`public/`](../public/). The original app at `/legacy/v1/` uses React 19, TypeScript, and Vite. Neither core experience requires a backend.
+
+See the [current-state design](../docs/architecture/README.md) for both experiences and the [V2 spec](../docs/specs/features/rebuild-v2.md) for V2 behavior and data. The React-specific instructions below apply to legacy V1, not V2 or a future clean-room rebuild.
 
 The default terminal is a bash terminal.
 
@@ -102,7 +104,7 @@ When adding new data sets, or entries to existing sets remember to add translati
 
 ## Localisation / i18n
 
-V1 supports English (en-GB, default), French (fr-FR), Afrikaans (af-ZA), Spanish (es-ES) and Polish (pl-PL). i18next loads JSON files from `public/locales/{lng}/{ns}.json` via the HTTP backend. V2 uses [its own locale pipeline](../CONTRIBUTING.md#static-v2-).
+Both experiences support English (en-GB, default), Afrikaans (af-ZA), Spanish (es-ES), French (fr-FR), and Polish (pl-PL). In legacy V1, i18next loads JSON files from `public/locales/{lng}/{ns}.json` via its HTTP backend. V2 uses separate locale sources and generated bundles as described in the [contribution guide](../CONTRIBUTING.md#adding-data-or-translations).
 
 ### Rules
 
