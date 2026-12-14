@@ -13,7 +13,7 @@ Both offer English (UK), Afrikaans, Spanish, French, and Polish. The React app u
 
 ## Run locally
 
-Use Git, npm, and a Node.js version supported by Vite: **20.19+ on the 20.x line, or 22.12+**. From the root of your local clone:
+Use Git and Node.js with npm. **Node 24 LTS is recommended**; Node 20.19+ on the 20.x line and Node 22.13+ on the 22.x line also meet the locked tooling requirements. From the root of your local clone:
 
 ```sh
 npm ci
@@ -41,4 +41,8 @@ Open [localhost:5173](http://localhost:5173/) for V2 or [localhost:5173/legacy/v
 | [`public/`](public/) | Static V2 pages, shared code, audio samples, locale sources, and build and validation helpers. |
 | [`docs/`](docs/) | Feature and component specs, the rebuild comparison, and past PR notes. |
 
-Start with the [contribution guide](CONTRIBUTING.md), [project spec](PROJECT_SPEC.md), [architecture notes](ARCHITECTURE.md), [data schema](DATA_SCHEMA.md), or the [rebuild comparison](docs/rebuild/README.md). See [CHANGELOG.md](CHANGELOG.md) for changes and [LICENSE](LICENSE) for the repository license. The v2 home page credits separately licensed samples and other assets.
+See the [project spec](PROJECT_SPEC.md), [architecture notes](ARCHITECTURE.md), [data schema](DATA_SCHEMA.md), or the [rebuild comparison](docs/rebuild/README.md) for more detail. See [CHANGELOG.md](CHANGELOG.md) for changes and [LICENSE](LICENSE) for the repository license. The v2 home page credits separately licensed samples and other assets.
+
+## Contributing
+
+Follow the [contribution guide](CONTRIBUTING.md) to report an issue, open your first PR, or find the checks for your change.

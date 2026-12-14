@@ -2,7 +2,9 @@
 
 ## Project Overview
 
-Interactive timeline of Western classical music (1400–1970). React 18 + TypeScript + Vite. Dark-themed, data-rich SPA — no backend. Composers, compositions, and historical events displayed on a zoomable/pannable horizontal timeline.
+Requiem of Everything explores Western classical music. V2 at `/` is static HTML, CSS, and JavaScript in [`public/`](../public/). The original app at `/legacy/v1/` uses React 19, TypeScript, and Vite. Neither core experience requires a backend.
+
+The React-specific instructions below apply to legacy V1. For V2 architecture, data, and localisation, see the [rebuild spec](../docs/specs/features/rebuild-v2.md).
 
 The default terminal is a bash terminal.
 
@@ -104,11 +106,11 @@ When adding new data sets, or entries to existing sets remember to add translati
 
 ## Localisation / i18n
 
-The app is fully localised in three languages: English (en-GB, default), French (fr-FR), and Afrikaans (af-ZA). i18next handles translations via the HTTP backend, loading JSON files from `public/locales/{lng}/{ns}.json`.
+Both experiences support English (en-GB, default), Afrikaans (af-ZA), Spanish (es-ES), French (fr-FR), and Polish (pl-PL). In legacy V1, i18next loads JSON files from `public/locales/{lng}/{ns}.json` via its HTTP backend. V2 uses separate locale sources and generated bundles as described in the [contribution guide](../CONTRIBUTING.md#adding-data-or-translations).
 
 ### Rules
 
-- **Always translate new content.** When adding any user-facing string — UI labels, data definitions, descriptions — provide translations for all three supported languages in the same PR.
+- **Always translate new content.** When adding any user-facing string — UI labels, data definitions, descriptions — provide translations for all five supported languages in the same PR.
 - **UI strings** go in the `translation` namespace (`public/locales/{lng}/translation.json`). Use `t('section.key')` in components.
 - **Data content** (composer bios, composition descriptions, term definitions, instrument descriptions, etc.) goes in dedicated namespaces (`composers`, `compositions`, `events`, `eras`, `terms`, `instruments`). The data hooks in `src/hooks/useData.ts` merge base JSON from `src/data/` with translations using `useTranslation(namespace)`.
 - **Translation file structure**: Data namespace files use the entity `id` as the top-level key, with translatable field names nested inside:

@@ -1,17 +1,33 @@
 # Contributing to Requiem of Everything
 
-Follow the [README](README.md#run-locally) to get both experiences running. In your pull request, say whether the change affects V2 at `/`, the original React app at `/legacy/v1/`, or both.
+## Getting started
+
+1. Fork the [repository](https://github.com/thisnamewasnottaken/requiem-of-everything) if you don't have write access, then clone your fork. If you have write access, you can clone the repository directly. Open the clone in your terminal.
+2. Install Git and Node.js with npm. **Node 24 LTS is recommended**; Node 20.19+ on the 20.x line (used by Pages CI) and Node 22.13+ on the 22.x line also meet the locked tooling requirements.
+3. Run `npm ci` from the repository root to install the locked dependencies. Use `npm install` when intentionally changing dependencies, and include the resulting lockfile changes in your PR.
+4. Run `npm run dev` and open the URL Vite prints (usually `http://localhost:5173/`).
+
+| Route | What to edit |
+| --- | --- |
+| `/` — V2 | Static HTML, CSS, and JavaScript in [`public/`](public/), with shared code and data in [`public/common/`](public/common/). The old `/v2/` URLs redirect to the current pages. |
+| `/legacy/v1/` — original React app | The entry point is [`legacy/v1/index.html`](legacy/v1/index.html); React and TypeScript source is in [`src/`](src/). |
+
+## Reporting an issue
+
+Search the [existing issues](https://github.com/thisnamewasnottaken/requiem-of-everything/issues) first. For a bug, include the affected route, steps to reproduce, expected and actual behavior, and relevant details such as browser, viewport, input method, or language. A screenshot helps if the problem is visual. For a feature request, describe what you want to do and what gets in the way today.
 
 ## Workflow
 
 1. Start from `main` on a focused branch: `feat/<short-desc>`, `fix/<short-desc>`, or `docs/<short-desc>`. These are the conventions in the [repository's contributor instructions](.github/copilot-instructions.md#github-workflow--changelog).
 2. Before changing code, read and update the relevant [component](docs/specs/components/) or [feature](docs/specs/features/) spec. For new features, consult the [project spec](PROJECT_SPEC.md); for changes to architectural decisions, consult the [architecture notes](ARCHITECTURE.md). The [v2 spec](docs/specs/features/rebuild-v2.md) covers the static rebuild.
 3. Add or update tests for behavior changes. For user-visible changes, add a [Keep a Changelog](https://keepachangelog.com/en/1.0.0/) entry under `[Unreleased]` in [CHANGELOG.md](CHANGELOG.md).
-4. Use imperative, area-prefixed commit messages, for example `timeline: add zoom-to-era shortcut`. Open a focused PR against `main`, link the relevant spec and any issue, and summarize what changed and how you tested it.
+4. Use imperative, area-prefixed commit messages, for example `timeline: add zoom-to-era shortcut`. Push your branch to your fork or the repository, then open a focused PR against the original repository's `main`. Link the relevant spec and any issue, say whether the change affects V2, V1, both, or neither, and summarize what changed and how you tested it.
+
+For a docs-only PR that doesn't change site behavior, use a `docs/` branch, check links and any changed instructions, and describe those checks in the PR. You don't need to update unrelated specs, add a changelog entry for a non-user-visible change, or run app tests or the UI checklist for prose-only edits.
 
 ## Verify before opening a PR
 
-From the repository root, run:
+For code changes, run these from the repository root:
 
 ```sh
 npm run lint
@@ -21,9 +37,30 @@ npm run build
 bash .githooks/pre-commit
 ```
 
-The [GitHub Pages workflow](.github/workflows/deploy.yml) runs type checking, the Vitest suite, and the build on pushes to `main`. Keep unit and component tests under `src/` as `*.test.ts`, `*.test.tsx`, `*.spec.ts`, or `*.spec.tsx`.
+The [GitHub Pages workflow](.github/workflows/deploy.yml) runs type checking, Vitest, and the build on pushes to `main` or when manually dispatched, then publishes `dist/` to GitHub Pages. It doesn't run lint, Playwright, the hook, or the V2 validators. Keep unit and component tests under `src/` as `*.test.ts`, `*.test.tsx`, `*.spec.ts`, or `*.spec.tsx`.
 
-The pre-commit script runs `npm run i18n:strict` first. By default it runs related Vitest tests when staged source or test-relevant config files match its filters. With `CI=true` or `PRECOMMIT_TEST_SCOPE=full`, it runs the full unit suite. The `hooks:install` npm script sets Git's hook path but does not make files executable. Since the checked-in hook is not executable, run it explicitly with Bash as shown above; do not assume Git ran it automatically.
+The pre-commit script runs `npm run i18n:strict` first. By default it runs related Vitest tests when staged source or test-relevant config files match its filters. With `CI=true` or `PRECOMMIT_TEST_SCOPE=full`, it runs the full unit suite. `npm run hooks:install` sets Git's hook path to `.githooks` but does not make the checked-in hook executable. Run it explicitly with `bash .githooks/pre-commit` after staging; don't assume Git ran it automatically.
+
+For changes to browser interactions, routing, or production asset paths, run the [Playwright tests](e2e/):
+
+```sh
+npx playwright install chromium
+npm run test:e2e
+```
+
+Playwright builds and previews the combined site under `http://127.0.0.1:4173/requiem-of-everything/` and tests in Chromium. Keep port 4173 free.
+
+For changes to V2 data, translations, or shared logic, run these offline validators:
+
+```sh
+node public/tools/check-i18n.mjs
+node public/tools/check-river-nationality.mjs
+node public/tools/check-hall.mjs
+node public/tools/check-instrument-eras.mjs
+node public/tools/check-lives.mjs
+```
+
+For Spotify ID changes, run `(cd public && node tools/check-spotify.mjs)` separately. It requires network access to Spotify's public oEmbed endpoint.
 
 ### UI acceptance checklist
 
@@ -46,7 +83,9 @@ Include relevant tests or screenshots. The [V2 routing tests](e2e/routing.spec.t
 
 ### Static V2 (`/`)
 
-The rebuild has separate shared data in [`public/common/`](public/common/) and locale source JSON in [`public/locales-src/`](public/locales-src/). Edit the source JSON rather than generated locale bundles. Run these after translation changes and include any updated bundles from `public/common/locales/` in the PR:
+The rebuild has separate shared data in [`public/common/`](public/common/) and locale source JSON in [`public/locales-src/`](public/locales-src/). For Afrikaans, Spanish, French, and Polish, edit the source JSON rather than the generated bundles in [`public/common/locales/`](public/common/locales/). English defaults live in the pages and shared scripts; there is no English bundle. Keep [`public/locales-src/en-GB/ui.json`](public/locales-src/en-GB/ui.json) in sync with English UI text because the validator reads it.
+
+After changing translation sources, run these commands and include any regenerated bundles in the PR:
 
 ```sh
 node public/tools/build-locales.mjs
