@@ -9,7 +9,7 @@ Start with the [constitution](../../../.specify/memory/constitution.md). Pick th
 - [C4 views and runtime flows](arc42.md)
 - [CALM model](../current-state.calm.json)
 - [Decision index](../../adr/README.md)
-- [Open owner questions](../open-questions.md)
+- [Owner interview decision index](../open-questions.md)
 
 | Topic | CALM IDs | Read next |
 | --- | --- | --- |

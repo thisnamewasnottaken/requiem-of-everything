@@ -1,6 +1,6 @@
 # Requiem of Everything Constitution
 
-**Status: owner interview in progress.** This page is the starting point for a future clean-room rebuild. Follow the accepted product outcomes and explicit architecture constraints. Do not infer other constraints from the [system design](../../docs/architecture/README.md) or its description of the shipped reference.
+**Status: owner interview complete.** This page is the starting point for a future clean-room rebuild. Follow the accepted product outcomes and explicit architecture constraints. Do not infer other constraints from the [system design](../../docs/architecture/README.md) or its description of the shipped reference.
 
 ## First principles
 
@@ -26,6 +26,12 @@ Make the historical context and musical contrasts visible. Let newcomers underst
 
 Recorded in [ADR-0009](../../docs/adr/0009-provide-contextual-guidance-without-a-required-tour.md). See the [derived acceptance criteria](../../specs/001-clean-room-rebuild/spec.md#outcomes-and-invariants).
 
+### P4 — Let content lead and interface recede (Accepted)
+
+Content and relationships lead the experience. Controls, labels, evidence affordances and effects stay minimal, appear only when useful and recede before they become the experience. Progressive disclosure must make the same discovery approachable to a newcomer and rich enough for a knowledgeable visitor without surrounding it with distracting interface.
+
+See [ADR-0015](../../docs/adr/0015-complete-the-owner-interview.md) and the [derived acceptance criteria](../../specs/001-clean-room-rebuild/spec.md#outcomes-and-invariants).
+
 ## Visual identity and motion
 
 ### D1 — Make the visual identity tactile, atmospheric and grounded (Accepted)
@@ -44,7 +50,7 @@ Record concrete colors, typography and motion values in a [versioned design inpu
 
 > Visitors should realize classical music is an evolving historical movement shaped across time and geography, not a fixed genre from one period like '80s music'.
 
-The two-minute target and takeaway are settled; how to measure comprehension and what device/input and audience guarantees apply are still open. See the [derived invariants and candidate acceptance scenarios](../../specs/001-clean-room-rebuild/spec.md#outcomes-and-invariants).
+The clock starts at the first usable view. The experience serves newcomers and knowledgeable visitors equally through layered depth: test the takeaway with an unprompted first-time visitor, then test whether the same discovery opens into specialist detail and evidence. Home and Lexicon are not mandatory product boundaries. See the [derived invariants and candidate acceptance scenarios](../../specs/001-clean-room-rebuild/spec.md#outcomes-and-invariants).
 
 ## Editorial scope
 
@@ -110,11 +116,34 @@ See [ADR-0013](../../docs/adr/0013-enforce-source-isolation-and-set-design-princ
 
 ## Non-goals
 
-Pending. Record exclusions and the reason for each; distinguish “not in this rebuild” from “must never be required.”
+### Must never be required
+
+- **An operated backend or server.** The deployable product remains static on GitHub Pages (H1).
+- **Requiem-hosted accounts or user data.** Optional persistence belongs to a user-owned system (H2).
+- **Requiem-hosted or project-paid inference.** Optional AI uses a user-supplied provider or key (H2).
+- **A forced tour, linear curriculum or ranked canon.** Exploration is contextual rather than prescribed (P2, P3).
+- **Spectacle or interface chrome that competes with the content.** Effects reveal evidence and the interface recedes (P2, P4).
+- **Media without public-domain evidence or an appropriate licence.** A citation does not grant reuse rights (E2).
+- **Modern descendants crowding out the living classical tradition.** They remain a separately presented domain (S2).
+- **Fixed dates as a technical boundary.** Editorial scope follows musical tradition (S1).
+- **A claim to be an authoritative or peer-reviewed musicology reference.** Requiem cites open editorial sources, communicates uncertainty and lets visitors inspect evidence (E1).
+- **A streaming service.** One licensed Spotify track may play in context; anything beyond one song hands the visitor to Spotify.
+- **A social or community platform.** Requiem does not require comments, user submissions, ratings or social profiles.
+- **A scored course.** Learning stays playful, with no quizzes, grading or progress tracking.
+- **Monetisation.** Requiem has no ads, tracking analytics or paywall.
+- **A native application.** Requiem is a web experience for desktop, tablet and phone, using touch and keyboard as applicable.
+
+### Not in the next rebuild
+
+- **Publishing traditions beyond Western classical.** The model must represent them, but the current editorial corpus need not include them (S1).
+- **Login, synchronization or AI features.** They may be proposed later under H2, but the complete core journey cannot depend on them.
+- **Bundling the full future corpus.** The bundled core must provide a complete journey; optional, same-origin corpus packs may extend it when scale requires them.
+
+See [ADR-0015](../../docs/adr/0015-complete-the-owner-interview.md) for the settled interview decisions and their implementation consequences.
 
 ## From interview to specification
 
-Record confirmed answers here; leave unresolved questions in the [interview queue](../../docs/architecture/open-questions.md). Update the affected specs and acceptance criteria before coding. Make an explicit [ADR](../../docs/adr/README.md) for an architectural commitment or a change to a settled baseline; a technology appearing in a current-state diagram does not make it mandatory. If a missing answer would change what users get or how an architecture boundary works, ask the owner before selecting a default.
+The owner interview is complete; its [decision index](../../docs/architecture/open-questions.md) has no active questions. Update the affected specs and acceptance criteria before coding. Make an explicit [ADR](../../docs/adr/README.md) for an architectural commitment or a change to a settled baseline; a technology appearing in a current-state diagram does not make it mandatory. If later work discovers an ambiguity that would change what users get or how an architecture boundary works, ask the owner and record the answer before selecting a default.
 
 
-**Version**: 1.2.1
+**Version**: 1.3.0

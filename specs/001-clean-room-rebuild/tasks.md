@@ -2,7 +2,7 @@
 
 **Inputs**: [Specification](spec.md), [plan](plan.md). These are future rebuild tasks, not work completed by the tooling adoption.
 
-- [ ] T001 Confirm scope and evaluation protocol; freeze the approved input and design pack versions with previous implementation source withheld.
+- [ ] T001 Measure the outgoing edition and approve its transfer budget; freeze the approved input and design pack versions with previous implementation source withheld.
 - [ ] T002 Trace approved outcomes to scenarios, data contracts, fixture IDs, and review evidence.
 - [ ] T003 Produce the first candidate within the accepted hosting, data and service boundaries, without inspecting previous implementation source.
 - [ ] T004 Stage the outgoing edition at its numbered legacy route and verify its assets and core interactions. Inspect previous source only for recorded compatibility fixes.

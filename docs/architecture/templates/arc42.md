@@ -107,4 +107,4 @@ See the [deployment and build notes](../README.md#build-deployment-and-runtime-b
 
 ## 9. Architecture decisions
 
-See the [ADR index](../../adr/README.md) and [open questions](../open-questions.md). The views do not prescribe the reference framework or page structure for future builds.
+See the [ADR index](../../adr/README.md) and [owner interview decision index](../open-questions.md). The views do not prescribe the reference framework or page structure for future builds.
