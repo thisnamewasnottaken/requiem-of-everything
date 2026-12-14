@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { findDecision, isGuarded } from "./architecture-guard.mjs";
 
@@ -44,4 +45,12 @@ test("rejects deleted, renamed, whitespace-only, template and incomplete records
   assert.equal(findDecision([change(record)], () => adr, () => adr + "\n"), undefined);
   assert.equal(findDecision([change("docs/adr/template.md")], () => "", () => adr), undefined);
   assert.equal(findDecision([change(record, "A")], () => "", () => adr.replace("Keep the old alias.", "")), undefined);
+});
+
+test("rejects a copied ADR template with an unfilled decision outcome", () => {
+  const template = readFileSync(new URL("../../docs/adr/template.md", import.meta.url), "utf8");
+  const draft = template.replace("# <Decision title>", "# Preserve route mapping");
+  assert.equal(findDecision([change(record, "A")], () => "", () => draft), undefined);
+  const wrappedDraft = draft.replace("choice and rationale", "choice and\nrationale");
+  assert.equal(findDecision([change(record, "A")], () => "", () => wrappedDraft), undefined);
 });

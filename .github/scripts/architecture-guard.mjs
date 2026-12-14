@@ -2,6 +2,7 @@ import { execFileSync } from "node:child_process";
 import { pathToFileURL } from "node:url";
 
 const decisionRecord = /^docs\/adr\/\d{4}-[a-z0-9]+(?:-[a-z0-9]+)*\.md$/;
+const outcomePlaceholder = "Record the choice and rationale, or explain the explicit disposition when a guarded change leaves boundaries intact.";
 const guardedDirectories = [
   ".github/scripts/architecture-guard",
   "docs/architecture/",
@@ -39,10 +40,12 @@ function normalize(text) {
 }
 
 function hasDecision(text) {
-  const outcome = /^## Decision outcome\s*\n([\s\S]*?)(?=^## |$\s*$)/m.exec(text)?.[1]?.trim();
+  const section = /^## Decision outcome[ \t]*\r?\n([\s\S]*)/m.exec(text)?.[1];
+  const outcome = normalize(section?.split(/^## /m, 1)[0] ?? "");
   return /^# [^<\r\n]+\r?$/m.test(text)
     && /^## Status\s*\n\s*(Proposed|Accepted|Rejected|Superseded)\s*$/m.test(text)
-    && Boolean(outcome);
+    && Boolean(outcome)
+    && !outcome.includes(outcomePlaceholder);
 }
 
 export function findDecision(changes, readBefore, readAfter) {
