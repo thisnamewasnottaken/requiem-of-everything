@@ -1,5 +1,7 @@
 # Feature Spec: Wikipedia Integration
 
+> [Legacy V1 maintenance reference](../README.md#legacy-v1-maintenance), not a requirement for future rebuilds.
+
 ## Overview
 
 The React app renders biographies and event descriptions from its bundled data and links out to the localized Wikipedia articles. `src/services/WikipediaService.ts` provides REST helpers but is not currently called by the UI. V2 uses its own curated data.

@@ -1,5 +1,7 @@
 # HelpPanel Component Spec
 
+> [Legacy V1 maintenance reference](../README.md#legacy-v1-maintenance), not a requirement for future rebuilds.
+
 ## Purpose
 
 Slide-in panel providing in-app documentation for users. Discoverable via a `?` button in the app header. Covers keyboard shortcuts, timeline navigation, filtering, comparison mode, and general usage tips.

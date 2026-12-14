@@ -18,12 +18,29 @@ Search the [existing issues](https://github.com/thisnamewasnottaken/requiem-of-e
 
 ## Workflow
 
-1. Start from `main` on a focused branch: `feat/<short-desc>`, `fix/<short-desc>`, or `docs/<short-desc>`. These are the conventions in the [repository's contributor instructions](.github/copilot-instructions.md#github-workflow--changelog).
-2. Before changing code, read and update the relevant [component](docs/specs/components/) or [feature](docs/specs/features/) spec. For new features, consult the [project spec](PROJECT_SPEC.md); for changes to architectural decisions, consult the [architecture notes](ARCHITECTURE.md). The [v2 spec](docs/specs/features/rebuild-v2.md) covers the static rebuild.
+1. Start from `main` on a focused branch: `feat/<short-desc>`, `fix/<short-desc>`, or `docs/<short-desc>`.
+2. Before changing code, read the [constitution](.specify/memory/constitution.md) and use the [architecture index](docs/architecture/generated/index.md) to find the affected specs and decisions. For new features, use the [Spec Kit workflow](.specify/README.md) to write a spec, plan, and tasks. For minor changes update the affected [feature or legacy component spec](docs/specs/README.md). The [rebuild spec](specs/001-clean-room-rebuild/spec.md) starts the next rebuild. Ask the owner about unresolved choices rather than treating the reference implementation as a mandate.
 3. Add or update tests for behavior changes. For user-visible changes, add a [Keep a Changelog](https://keepachangelog.com/en/1.0.0/) entry under `[Unreleased]` in [CHANGELOG.md](CHANGELOG.md).
-4. Use imperative, area-prefixed commit messages, for example `timeline: add zoom-to-era shortcut`. Push your branch to your fork or the repository, then open a focused PR against the original repository's `main`. Link the relevant spec and any issue, say whether the change affects V2, V1, both, or neither, and summarize what changed and how you tested it.
+4. Use imperative, area-prefixed commit messages, for example `timeline: add zoom-to-era shortcut`. Push your branch to your fork or the repository, then open a focused PR against the original repository's `main` and complete the [PR template](.github/pull_request_template.md).
+
+## Pull request format
+
+- Use a [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/) PR title: `type(scope): summary` (scope optional, `!` before the colon for a breaking change). Examples: `feat(river): add zoom-to-era shortcut`, `fix(hall): stop audio when muted`, `docs: clarify content sources`. The accepted types are `feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`, `build`, `ci`, `chore`, and `revert`.
+- Keep every template heading. Describe the change and affected edition, link the issue, spec and ADR where applicable, explain any architecture impact, and show what you verified. Use `N/A` with a reason when a section does not apply. The **PR format** check enforces the title and populated sections; reviewers verify the evidence and links.
+- Apply the closest existing label when you have permission (for example, `bug`, `enhancement`, or `documentation`). Otherwise, note the suggested label in **Change type** for a maintainer to apply. Labels do not replace the type in the title or the architecture review.
+- Check [CREDITS.md](CREDITS.md): acknowledge new collaborators and non-code contributions using [All Contributors](https://allcontributors.org/docs/en/cli/usage) (update `.all-contributorsrc` and regenerate the table), and add new inspiration, dataset, or third-party asset attributions with their source and any applicable license. In **Credits**, link the change or say why no update is needed.
 
 For a docs-only PR that doesn't change site behavior, use a `docs/` branch, check links and any changed instructions, and describe those checks in the PR. You don't need to update unrelated specs, add a changelog entry for a non-user-visible change, or run app tests or the UI checklist for prose-only edits.
+
+For a major rebuild, include a before-and-after artifact and obtain maintainer approval. Automated checks support that review but do not replace it. For minor fixes and additions, use focused tests and normal review without the full comparison artifact. See [rebuild acceptance](specs/001-clean-room-rebuild/spec.md#rebuild-acceptance).
+
+## Architecture review
+
+For visual maintenance of the current edition, consult the [V2 design input pack](docs/design-input-pack/v2/README.md). It records shipped choices and gaps; it is neither a rebuild layout mandate nor proof of accessibility conformance.
+
+For changes to system boundaries, runtime dependencies, deployment, data ownership, or other architectural decisions, add or update a [numbered ADR](docs/adr/README.md), update the [design and CALM model](docs/architecture/README.md) as applicable, and link the record in your PR. Do this even when the changed code is outside the paths checked automatically.
+
+After changing the CALM model, Docify templates, or a dataset used by the schema inventory, run `npm run architecture:generate` and commit the resulting changes, including the generated block in `DATA_SCHEMA.md` when it changes. The PR check rejects stale output and requires a substantive numbered ADR addition or update for changes to the constitution, rebuild package, Spec Kit scaffolding, shared agent instructions, model or design, dependency manifests, application entry and build/deployment boundaries, shared V2 runtime code and generators (not generated locale bundles), V1 data access, state, i18n or services, or the guard itself. It also covers adding/removing top-level V2 HTML routes and deleting decision records. A guarded change with no architecture impact still needs a recorded disposition in an ADR; there is no label or PR-text bypass. Reviewers confirm the disposition is justified and the model and specs remain accurate. The repository administrator can make the **Architecture check** required; the workflow alone does not configure GitHub rulesets.
 
 ## Verify before opening a PR
 
@@ -34,10 +51,14 @@ npm run lint
 npm run type-check
 npm run test:run
 npm run build
+npm run architecture:check
+npm run architecture:guard -- origin/main HEAD
 bash .githooks/pre-commit
 ```
 
 The [GitHub Pages workflow](.github/workflows/deploy.yml) runs type checking, Vitest, and the build on pushes to `main` or when manually dispatched, then publishes `dist/` to GitHub Pages. It doesn't run lint, Playwright, the hook, or the V2 validators. Keep unit and component tests under `src/` as `*.test.ts`, `*.test.tsx`, `*.spec.ts`, or `*.spec.tsx`.
+
+`architecture:check` validates the CALM model and runs the drift guard's tests. `architecture:guard` compares committed changes from the base/head merge base, like a PR; fetch the latest target branch and commit your changes before running it.
 
 The pre-commit script runs `npm run i18n:strict` first. By default it runs related Vitest tests when staged source or test-relevant config files match its filters. With `CI=true` or `PRECOMMIT_TEST_SCOPE=full`, it runs the full unit suite. `npm run hooks:install` sets Git's hook path to `.githooks` but does not make the checked-in hook executable. Run it explicitly with `bash .githooks/pre-commit` after staging; don't assume Git ran it automatically.
 

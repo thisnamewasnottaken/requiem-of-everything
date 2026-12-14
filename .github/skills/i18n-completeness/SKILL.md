@@ -1,13 +1,15 @@
 ---
 name: i18n-completeness
-description: "Audit and repair i18n completeness for af-ZA and fr-FR. Use when checking missing translation keys, filling missing locale entries from en-GB fallback text, or validating translation namespace parity."
+description: "Audit and repair Legacy V1 i18n completeness for af-ZA and fr-FR only."
 argument-hint: "Optional: check-only or apply updates; optional language/namespace filters"
 user-invocable: true
 ---
 
 # i18n Completeness
 
-Ensures translation coverage is complete for this repo's supported non-default locales:
+This helper checks two Legacy V1 locale trees under `public/locales/`. It is not the list of supported locales and does not validate V2. For V2, follow the [contribution guide](../../../CONTRIBUTING.md#adding-data-or-translations).
+
+Locales checked by this helper:
 
 - `af-ZA`
 - `fr-FR`

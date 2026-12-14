@@ -1,17 +1,34 @@
 ## Summary
 
-<!-- Describe the change and whether it affects V2 (/), the React app (/legacy/v1/), both, or neither. Link any relevant spec or issue. -->
+<!-- What changed and why? Which edition is affected: V2 (/), React V1 (/legacy/v1/), both, or neither? Link the issue, if any. -->
 
-## Verification
+## Change type
 
-<!-- Describe what you verified. For docs-only changes, note the links or instructions you checked. -->
+<!-- State the Conventional Commits type used in the PR title and any suggested label. -->
 
-### UI acceptance (UI changes only)
+## Specs and ADRs
 
-<!-- For UI changes, complete the checklist and include relevant tests or screenshots. Otherwise, mark this section N/A. -->
+<!-- Link the affected spec and acceptance criteria and any numbered ADR. If not applicable, explain why. -->
+
+## Architecture impact
+
+<!-- Describe the impact and model/design updates, or say what remains unchanged. For a guarded change with no impact, link the ADR recording that disposition. -->
+
+## Verification and evidence
+
+<!-- List tests, results, and manual checks. For docs-only changes, note the links or instructions checked. Include screenshots or other evidence where useful. -->
+<!-- Major rebuilds: link the before-and-after artifact, report tests, and obtain maintainer approval. Tests alone do not approve the rebuild. See specs/001-clean-room-rebuild/spec.md#rebuild-acceptance. -->
+
+## UI acceptance
+
+<!-- Record the widths and interactions checked, and link tests or evidence above. If this is not a UI change, write N/A and why. -->
 
 - [ ] Desktop, tablet, and phone layouts verified at relevant widths.
 - [ ] Touch targets and applicable gestures verified; essential actions don't require hover.
 - [ ] Keyboard interactions, focus order, visible focus, and affected shortcuts verified.
 
 See the [UI acceptance checklist](https://github.com/thisnamewasnottaken/requiem-of-everything/blob/main/CONTRIBUTING.md#ui-acceptance-checklist) for details.
+
+## Credits
+
+<!-- Link contributor, inspiration, or source/license updates in CREDITS.md, or say why no update is needed. -->

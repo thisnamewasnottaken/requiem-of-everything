@@ -1,5 +1,7 @@
 # SearchFilterBar Component Spec
 
+> [Legacy V1 maintenance reference](../README.md#legacy-v1-maintenance), not a requirement for future rebuilds.
+
 ## Purpose
 
 Inline search box with filter toggle button that replaces the old standalone "⚙ Filters" button in the app header. Provides immediate composer search and quick access to sidebar filters.

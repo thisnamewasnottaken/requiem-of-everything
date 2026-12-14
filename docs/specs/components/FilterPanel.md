@@ -1,5 +1,7 @@
 # Component Spec: FilterPanel
 
+> [Legacy V1 maintenance reference](../README.md#legacy-v1-maintenance), not a requirement for future rebuilds.
+
 ## Purpose
 
 Control panel for filtering the timeline by era, nationality, genre, and event categories. Also contains the search input and comparison mode toggle.

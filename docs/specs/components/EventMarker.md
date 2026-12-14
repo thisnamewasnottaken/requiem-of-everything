@@ -1,5 +1,7 @@
 # Component Spec: EventMarker
 
+> [Legacy V1 maintenance reference](../README.md#legacy-v1-maintenance), not a requirement for future rebuilds.
+
 ## Purpose
 
 A vertical marker representing a historical event on the timeline. Rendered at the event's year in a compact 24px event band between the TimeRuler and the first composer row. The diamond icon sits at the top of the timeline, with a full-height dashed line extending downward through all composer rows. Historical events are represented as markers/lines only and do not render full-height backdrop bands. Hoverable for event preview; clickable to pin the card open for interaction.

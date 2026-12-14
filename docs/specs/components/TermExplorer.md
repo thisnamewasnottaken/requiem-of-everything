@@ -1,5 +1,7 @@
 # TermExplorer Component Spec
 
+> [Legacy V1 maintenance reference](../README.md#legacy-v1-maintenance), not a requirement for future rebuilds.
+
 This is the React app's Terms view. The v2 [Lexicon](../features/rebuild-v2.md#pages) is a separate implementation.
 
 ## Purpose

@@ -1,5 +1,7 @@
 # Requiem of Everything — the rebuild (v2)
 
+> Historical V2 comparison report, not requirements for a successor. For the next major rebuild, use the [rebuild spec](../../specs/001-clean-room-rebuild/spec.md).
+
 > "I would like to rebuild, and I stress rebuild, the Requiem of Everything into a hauntingly beautiful site that draws in newcomers and avid fans of classical music into a joyous interactive experience."
 
 This report compares the **first edition** (the React app) with **V2**, built in one Devin session: <https://app.devin.ai/sessions/3b05c5bc8d3f4f8384ab4a1c4492e415>. Both shipped on `main` after PR #50. V2 now lives in [`public/`](../../public/) and is served at `/requiem-of-everything/`, with the first edition at `/requiem-of-everything/legacy/v1/`. See the [v2 feature spec](../specs/features/rebuild-v2.md) for current behavior, including the responsive navigation added in PR #52.
@@ -121,7 +123,7 @@ The rebuild was a conversation. Each round of feedback became a commit, and you 
 - "River => River of Time, Hall & Voices => Concert Hall, remove the baton" → clearer names, and a stage with nothing in front of the orchestra.
 - "Remove the major composers at the bottom, the feature falls flat" → the piece row is gone; choosing a composer still brings their signature piece on stage.
 
-## Next steps
+## Follow-up notes from the V2 rebuild
 
-- Replacing the root React app with v2 is a [separate proposal](RETIRE-OLD-SITE.md), not part of the merged rebuild.
+- [The original retirement proposal](../history/RETIRE-OLD-SITE.md) is historical. V2 now serves the root and V1 remains available at `/legacy/v1/` under [ADR-0010](../adr/0010-retain-rebuilds-at-versioned-legacy-routes.md).
 - Have a native speaker review the Afrikaans, Spanish, French and Polish text.

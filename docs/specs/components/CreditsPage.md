@@ -1,5 +1,7 @@
 # CreditsPage Component Spec
 
+> [Legacy V1 maintenance reference](../README.md#legacy-v1-maintenance), not a requirement for future rebuilds.
+
 ## Purpose
 
 A dedicated view that credits all contributors who have made commits to the repository. Accessible from the main navigation as a "Credits" tab.

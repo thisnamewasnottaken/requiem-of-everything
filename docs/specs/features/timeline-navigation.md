@@ -1,5 +1,7 @@
 # Feature Spec: Timeline Navigation
 
+> [Legacy V1 maintenance reference](../README.md#legacy-v1-maintenance), not a requirement for future rebuilds.
+
 ## Overview
 
 The React timeline's viewport controls. V2's Variations Through Time has [its own navigation](rebuild-v2.md#navigation).

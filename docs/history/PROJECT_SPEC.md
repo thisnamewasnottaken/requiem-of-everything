@@ -2,7 +2,7 @@
 
 > An interactive timeline of classical music: composers, compositions, and the world that shaped them.
 
-The deployment root serves the [V2 rebuild](docs/specs/features/rebuild-v2.md), with its Home, Variations Through Time, Concert Hall and Lexicon. The original goals and milestones below describe the React app served under `legacy/v1/`. See [Architecture](ARCHITECTURE.md) for how both sites are built and deployed.
+> Historical V1 product specification. Superseded for future rebuilds by the [constitution](../../.specify/memory/constitution.md) and [rebuild spec](../../specs/001-clean-room-rebuild/spec.md). The original goals, timeline bounds, workflow and proposed milestones below are not current requirements.
 
 ## 1. Vision
 
@@ -99,14 +99,14 @@ Every feature begins as a specification (this document + component specs), not a
 ### 6.2 Workflow
 
 1. **Spec** → Write or update the spec for a feature in `docs/specs/`.
-2. **Test** → Write failing tests that validate the spec in `src/__tests__/`.
+2. **Test** → Write failing tests that validate the spec in the applicable Vitest or Playwright suite.
 3. **Implement** → Write the minimum code to make tests pass.
-4. **Review** → Verify against spec, refine, and complete the [UI acceptance checklist](CONTRIBUTING.md#ui-acceptance-checklist) for UI changes.
+4. **Review** → Verify against spec, refine, and complete the [UI acceptance checklist](../../CONTRIBUTING.md#ui-acceptance-checklist) for UI changes.
 5. **Document** → Update `CHANGELOG.md` and component docs.
 
 ### 6.3 Rebuilding
 
-The specs capture design intent. For current behavior, check the corresponding implementation and tests; planned features below are not available in the app.
+Planned features below were proposals for V1, not commitments for a successor.
 
 ## 7. AI Integration Architecture (Future-Ready)
 
@@ -122,7 +122,7 @@ The app is designed with clear seams where AI can be plugged in:
 
 ### 7.2 Contract
 
-These endpoints follow a standard request/response contract defined in `docs/api/ai-contract.md`. Any AI provider (OpenAI, Anthropic, local model) can be wired in behind the contract.
+The proposed endpoints are documented in the [historical AI API draft](ai-contract.md).
 
 ### 7.3 Proposed UI Integration (not implemented)
 

@@ -1,5 +1,7 @@
 # Component: WalkthroughOverlay
 
+> [Legacy V1 maintenance reference](../README.md#legacy-v1-maintenance), not a requirement for future rebuilds.
+
 ## Purpose
 
 Modal dialog presented to users on first visit (welcome mode) or when new features are available (what's-new mode). Offers quick entry into the guided walkthrough tour or options to defer/dismiss.
