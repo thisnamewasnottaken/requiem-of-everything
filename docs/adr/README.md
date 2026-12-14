@@ -4,6 +4,7 @@ Use [Markdown Architectural Decision Records (MADR)](https://adr.github.io/madr/
 
 - [ADR-0001: Adopt CALM and spec-driven change control](0001-adopt-calm-and-spec-driven-change-control.md) — Accepted (tooling and process).
 - [ADR-0002: Organize progressive exploration around time](0002-organize-progressive-exploration-around-time.md) — Accepted (product principle, no implementation commitment).
+- [ADR-0003: Separate editorial scope from the data model](0003-separate-editorial-scope-from-data-model.md) — Accepted (editorial scope and data contract invariant, no storage choice).
 - [ADR-001 through ADR-007](../../ARCHITECTURE.md#2-key-architecture-decisions) — Historical V1 decisions; their original IDs are unchanged. None constitutes a mandate for future rebuilds.
 
 ## Make a decision

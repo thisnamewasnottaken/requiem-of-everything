@@ -18,6 +18,14 @@ Recorded from the owner interview in [ADR-0002](../adr/0002-organize-progressive
 
 The two-minute target and takeaway are settled; how to measure comprehension and what device/input and audience guarantees apply are still open. See the [derived invariants and candidate acceptance scenarios](../specs/rebuild.md#outcomes-and-invariants).
 
+## Editorial scope
+
+### S1 — Western classical music, bounded by tradition rather than dates (Accepted)
+
+> Requiem is primarily for Western classical music at present. Its boundary should be the type or tradition of music, not fixed start or end dates. Treat Western classical as the current editorial scope rather than a permanent technical constraint; the data model should preserve tradition and geography so connected traditions can be added later without a rewrite.
+
+Recorded in [ADR-0003](../adr/0003-separate-editorial-scope-from-data-model.md). Extensibility does not commit the project to publishing other traditions now.
+
 ## Non-goals
 
 Pending. Record exclusions and the reason for each; distinguish “not in this rebuild” from “must never be required.”
