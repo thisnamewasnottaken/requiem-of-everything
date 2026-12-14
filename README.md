@@ -4,9 +4,9 @@ Requiem of Everything is an interactive guide to Western classical music. Follow
 
 **[Explore Requiem of Everything](https://thisnamewasnottaken.github.io/requiem-of-everything/)** — no account or API key needed.
 
-![Concert Hall screenshot showing the cello selected on an orchestral seating plan.](docs/rebuild/screenshots/new-hall-cello.png)
+![Variations Through Time screenshot showing Frédéric Chopin's life arc alongside historical events.](docs/rebuild/screenshots/new-river-chopin.png)
 
-Requiem began with a discussion of Verdi’s *Dies Irae* and the lack of a good way to see how his *Requiem* fit its time, differed from other requiems and works of the period, and stood apart from his own earlier music. The site invites you to follow questions like that at your own pace, whether you’re new to classical music or already know it well. That approach comes from the project’s [first principles](.specify/memory/constitution.md).
+Requiem started with a question: what did Verdi do differently with the *Dies Irae* in his *Requiem* and how can it be made accessible and interesting to newcomers and aficionados alike? The site invites you to explore the trail of these types of questions at your own pace and discover how classical music has changed across centuries and places. That approach comes from the project's [first principles](.specify/memory/constitution.md).
 
 ## What to explore
 
@@ -18,7 +18,7 @@ The site is available in English (UK), Afrikaans, Spanish, French, and Polish. O
 
 ## How Requiem is built
 
-GitHub Pages delivers the site as files, including the musical and historical data the core experience needs. The views link to one another and run in your browser, without an application server or user data stored by Requiem. If future versions add saved progress or accounts, your data stays in a service you control; any future AI features use a provider or key you supply.
+The site runs in your browser and is served with GitHub Pages. Requiem doesn't store any information or data as it doesn't have a server. If future versions add saved progress or accounts, your data stays in a service you control; any future AI features use a provider or key you supply.
 
 The current experience opens at the site's root. Each rebuild preserves the previous experience at a numbered `/legacy/vN/` address, so you can compare how different rebuilds interpret the same principles. [Try the original edition](https://thisnamewasnottaken.github.io/requiem-of-everything/legacy/v1/) to see its Timeline, composer comparisons, glossary, and orchestra.
 
@@ -26,7 +26,7 @@ The current experience opens at the site's root. Each rebuild preserves the prev
 
 Start with the [contribution guide](CONTRIBUTING.md) to report an issue, propose a change, or find build and test commands. For deeper work:
 
-- **Architecture and design:** [Architecture index](docs/architecture/generated/index.md) · [Architecture reference](docs/architecture/generated/arc42.md) · [V2 design input pack](docs/design-input-pack/v2/README.md) · [Decision records](docs/adr/README.md)
+- **Architecture and design:** [Code map](ARCHITECTURE.md) · [Architecture index](docs/architecture/generated/index.md) · [Architecture reference](docs/architecture/generated/arc42.md) · [V2 design input pack](docs/design-input-pack/v2/README.md) · [Decision records](docs/adr/README.md)
 - **Specifications:** [Spec Kit workflow](.specify/README.md) · [Current experience](docs/specs/features/rebuild-v2.md) · [Rebuild spec](specs/001-clean-room-rebuild/spec.md)
 
 ### Run locally
@@ -42,4 +42,4 @@ Open [localhost:5173](http://localhost:5173/) for the current edition or [localh
 
 ## Credits and license
 
-See [site credits](https://thisnamewasnottaken.github.io/requiem-of-everything/#credits) for acknowledgements and separately licensed assets, and the [fact-check log](public/tools/factcheck-log.md) for sources behind historical corrections. The [repository license](LICENSE) is CC0 1.0; audio samples and other third-party assets can have their own terms. The [changelog](CHANGELOG.md) tracks releases.
+See [CREDITS.md](CREDITS.md) for contributors, inspiration, editorial sources, and third-party licenses. The [repository license](LICENSE) is CC0 1.0; third-party assets can have their own terms. The [changelog](CHANGELOG.md) tracks releases.

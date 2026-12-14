@@ -66,11 +66,25 @@ export function renderArc42(template, model, readSource, targetExists, adrFiles)
   return normalizeLineEndings(template);
 }
 
+export function renderDataSchema(document, readSource) {
+  const start = "<!-- BEGIN GENERATED DATA ARCHITECTURE -->";
+  const end = "<!-- END GENERATED DATA ARCHITECTURE -->";
+  const lines = normalizeLineEndings(document).split("\n");
+  const first = lines.indexOf(start);
+  const last = lines.indexOf(end);
+  if (first === -1 || last <= first || first !== lines.lastIndexOf(start) || last !== lines.lastIndexOf(end)) {
+    throw new Error("Expected one generated data architecture block in DATA_SCHEMA.md.");
+  }
+  lines.splice(first + 1, last - first - 1, "", renderDataArchitecture(readSource, ""), "");
+  return lines.join("\n");
+}
+
 function main(mode) {
   if (mode !== "--write" && mode !== "--check") throw new Error("Use --write or --check.");
   const model = JSON.parse(readFileSync(modelFile, "utf8"));
   checkIndex(model, (path) => existsSync(join(root, path)));
   const output = mkdtempSync(join(tmpdir(), "requiem-architecture-"));
+  const readSource = (path) => readFileSync(join(root, path), "utf8");
   try {
     const require = createRequire(import.meta.url);
     const calm = require.resolve("@finos/calm-cli");
@@ -79,11 +93,13 @@ function main(mode) {
     writeFileSync(arc42, renderArc42(
       readFileSync(arc42, "utf8"),
       model,
-      (path) => readFileSync(join(root, path), "utf8"),
+      readSource,
       (path) => existsSync(join(root, path)),
       readdirSync(join(root, "docs/adr")),
     ));
     const drift = findDrift(committed, output);
+    const schema = readSource("DATA_SCHEMA.md");
+    const updatedSchema = renderDataSchema(schema, readSource);
     if (mode === "--write") {
       mkdirSync(committed, { recursive: true });
       for (const name of drift) {
@@ -92,7 +108,9 @@ function main(mode) {
         if (existsSync(nextFile)) cpSync(nextFile, currentFile);
         else rmSync(currentFile);
       }
-    } else if (drift.length) {
+      if (normalizeLineEndings(schema) !== updatedSchema) writeFileSync(join(root, "DATA_SCHEMA.md"), updatedSchema);
+    } else if (drift.length || normalizeLineEndings(schema) !== updatedSchema) {
+      if (normalizeLineEndings(schema) !== updatedSchema) drift.push("DATA_SCHEMA.md");
       console.error(`Generated architecture drift: ${drift.join(", ")}. Run npm run architecture:generate.`);
       process.exitCode = 1;
       return;

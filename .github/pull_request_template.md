@@ -1,26 +1,34 @@
 ## Summary
 
-<!-- Describe the change and whether it affects V2 (/), the React app (/legacy/v1/), both, or neither. Link any relevant spec or issue. -->
+<!-- What changed and why? Which edition is affected: V2 (/), React V1 (/legacy/v1/), both, or neither? Link the issue, if any. -->
 
-## Specs and architecture
+## Change type
 
-<!-- Link the updated spec and any numbered ADR. If a guarded change leaves architecture intact, link the ADR recording that disposition. See CONTRIBUTING.md#architecture-review. -->
+<!-- State the Conventional Commits type used in the PR title and any suggested label. -->
 
-- [ ] Specs and acceptance criteria reflect the change, or are not affected.
-- [ ] Architecture changes are recorded in an ADR and reflected in the model and design where applicable.
+## Specs and ADRs
 
-## Verification
+<!-- Link the affected spec and acceptance criteria and any numbered ADR. If not applicable, explain why. -->
 
-<!-- Describe what you verified. For docs-only changes, note the links or instructions you checked. -->
+## Architecture impact
 
-<!-- Major rebuilds: include or link the before-and-after artifact, report the supporting test results, and obtain maintainer approval. Passing checks alone do not approve a major rebuild. Minor fixes and additions use focused tests and normal review without the full artifact. See docs/specs/rebuild.md#rebuild-acceptance. -->
+<!-- Describe the impact and model/design updates, or say what remains unchanged. For a guarded change with no impact, link the ADR recording that disposition. -->
 
-### UI acceptance (UI changes only)
+## Verification and evidence
 
-<!-- For UI changes, complete the checklist and include relevant tests or screenshots. Otherwise, mark this section N/A. -->
+<!-- List tests, results, and manual checks. For docs-only changes, note the links or instructions checked. Include screenshots or other evidence where useful. -->
+<!-- Major rebuilds: link the before-and-after artifact, report tests, and obtain maintainer approval. Tests alone do not approve the rebuild. See specs/001-clean-room-rebuild/spec.md#rebuild-acceptance. -->
+
+## UI acceptance
+
+<!-- Record the widths and interactions checked, and link tests or evidence above. If this is not a UI change, write N/A and why. -->
 
 - [ ] Desktop, tablet, and phone layouts verified at relevant widths.
 - [ ] Touch targets and applicable gestures verified; essential actions don't require hover.
 - [ ] Keyboard interactions, focus order, visible focus, and affected shortcuts verified.
 
 See the [UI acceptance checklist](https://github.com/thisnamewasnottaken/requiem-of-everything/blob/main/CONTRIBUTING.md#ui-acceptance-checklist) for details.
+
+## Credits
+
+<!-- Link contributor, inspiration, or source/license updates in CREDITS.md, or say why no update is needed. -->

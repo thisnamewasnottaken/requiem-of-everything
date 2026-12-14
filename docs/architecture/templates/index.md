@@ -10,7 +10,7 @@ Start with the [constitution](../../../.specify/memory/constitution.md). Pick th
 - [CALM model](../current-state.calm.json)
 - [V2 design input pack](../../design-input-pack/v2/README.md) (shipped reference, not a rebuild mandate)
 - [Decision index](../../adr/README.md)
-- [Owner interview decision index](../open-questions.md)
+- [Owner interview outcome (ADR-0015)](../../adr/0015-complete-the-owner-interview.md)
 
 | Topic | CALM IDs | Read next |
 | --- | --- | --- |

@@ -1,0 +1,43 @@
+name: Pull request format
+
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, edited, reopened, synchronize]
+
+permissions: {}
+
+jobs:
+  pr-format:
+    name: PR format
+    runs-on: ubuntu-latest
+    steps:
+      - name: Validate title and template sections
+        run: |
+          node <<'NODE'
+          const { readFileSync } = require("node:fs");
+          const { title, body } = JSON.parse(readFileSync(process.env.GITHUB_EVENT_PATH, "utf8")).pull_request;
+          const conventional = /^(feat|fix|docs|style|refactor|perf|test|build|ci|chore|revert)(\([a-z0-9][a-z0-9._/-]*\))?!?: \S.*$/;
+          const required = ["Summary", "Change type", "Specs and ADRs", "Architecture impact", "Verification and evidence", "UI acceptance", "Credits"];
+          const sections = new Map();
+          let section;
+          for (const line of (body ?? "").replace(/<!--[\s\S]*?-->/g, "").split(/\r?\n/)) {
+            const heading = line.match(/^##[ \t]+(.+?)\s*$/);
+            if (heading) {
+              section = heading[1];
+              if (!sections.has(section)) sections.set(section, "");
+            } else if (section && !/^\s*(?:- \[ \]|See the \[UI acceptance checklist\])/.test(line)) {
+              sections.set(section, sections.get(section) + line.trim());
+            }
+          }
+          const errors = [];
+          if (!conventional.test(title)) errors.push("Use a Conventional Commits title, for example: docs: explain the data model.");
+          const incomplete = required.filter(heading => !sections.get(heading));
+          if (incomplete.length) errors.push("Missing or empty template sections: " + incomplete.join(", ") + ".");
+          if (errors.length) {
+            for (const error of errors) console.error(error);
+            process.exitCode = 1;
+          } else {
+            console.log("PR title and template sections are valid.");
+          }
+          NODE

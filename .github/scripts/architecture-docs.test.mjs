@@ -3,7 +3,7 @@ import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, 
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
-import { checkIndex, findDrift, renderArc42, renderDecisions } from "./architecture-docs.mjs";
+import { checkIndex, findDrift, renderArc42, renderDataSchema, renderDecisions } from "./architecture-docs.mjs";
 import { renderDiagrams } from "./architecture-docs-diagrams.mjs";
 
 test("detects modified, stale and missing generated docs", (t) => {
@@ -78,4 +78,19 @@ test("arc42 covers all twelve sections and dataset shape changes produce documen
   writeFileSync(join(generated, "arc42.md"), changed);
   assert.deepEqual(findDrift(expected, generated), ["arc42.md"]);
   assert.throws(() => renderDecisions("", files), /Missing ADR summary: 0001/);
+});
+
+test("DATA_SCHEMA embeds the same generated ER diagrams as arc42 and preserves manual sections", () => {
+  const root = new URL("../../", import.meta.url);
+  const source = (path) => readFileSync(new URL(path, root), "utf8");
+  const schema = source("DATA_SCHEMA.md").replaceAll("\r\n", "\n");
+  const updated = renderDataSchema(schema, source);
+  assert.equal(updated, schema);
+  const blocks = (text) => (text.match(/```mermaid\n[\s\S]*?\n```/g) || []).filter((block) => block.includes("\nerDiagram\n"));
+  assert.equal(blocks(updated).length, 3);
+  assert.deepEqual(blocks(updated), blocks(source("docs/architecture/generated/arc42.md").replaceAll("\r\n", "\n")));
+  assert.match(updated, /\]\(public\/common\/data\.js\)/);
+  assert.equal(renderDataSchema(schema.replace("Locale overlays", "Stale section"), source), schema);
+  assert.equal(renderDataSchema(schema.replace("## 1. Composer", "## 1. Manual edit"), source),
+    schema.replace("## 1. Composer", "## 1. Manual edit"));
 });

@@ -472,7 +472,7 @@ The [`public/samples/manifest.json`](../../../public/samples/manifest.json) supp
 
 ## 9. Architecture decisions
 
-See the [decision index](../../adr/README.md) for the review process and historical V1 decisions. The summaries below come from that index; [owner decisions](../open-questions.md) describe the accepted product baseline.
+See the [decision index](../../adr/README.md) for the review process and historical V1 decisions. The summaries below come from that index; [ADR-0015](../../adr/0015-complete-the-owner-interview.md) records the outcome of the owner interview.
 
 - [ADR-0001: Adopt CALM and spec-driven change control](../../adr/0001-adopt-calm-and-spec-driven-change-control.md) — Superseded by ADR-0012.
 - [ADR-0002: Organize progressive exploration around time](../../adr/0002-organize-progressive-exploration-around-time.md) — Accepted (product principle, no implementation commitment).

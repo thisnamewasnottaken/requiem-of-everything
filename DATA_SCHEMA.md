@@ -1,10 +1,160 @@
 # Data Schema — Requiem of Everything
 
-> Maintenance reference for the React app at `/legacy/v1/`, not the data contract for V2 or a future rebuild. Rebuild data invariants are in the [constitution](.specify/memory/constitution.md) and [rebuild spec](specs/001-clean-room-rebuild/spec.md).
+> Current V2 diagrams and record inventory, followed by the React V1 maintenance schema. Neither is a future rebuild contract. Rebuild data invariants are in the [constitution](.specify/memory/constitution.md) and [rebuild spec](specs/001-clean-room-rebuild/spec.md).
 
 The React app loads its core entities from `src/data/*.json`; the actual type definitions are in [`src/types/index.ts`](src/types/index.ts). Its data hooks overlay translations from `public/locales/`. V2 has a separate JavaScript data snapshot in [`public/common/data.js`](public/common/data.js), plus dedicated life-arc, instrument, Hall and Lexicon modules and its own locales. Changes to React data do not automatically propagate to v2; see the [v2 feature spec](docs/specs/features/rebuild-v2.md).
 
 ---
+
+## Shipped data model
+
+These diagrams describe logical references in bundled files, not database tables. This block shares its generator with the [arc42 data architecture](docs/architecture/generated/arc42.md#data-architecture). Regenerate it with `npm run architecture:generate`; do not edit the block by hand.
+
+<!-- BEGIN GENERATED DATA ARCHITECTURE -->
+
+#### Timeline, people and relationships
+
+The V2 timeline model is shown below; each life link refers to either an event or a composer according to its kind. Locale overlays translate records by ID rather than adding another identity. Places, traditions, confidence and rights are not shipped entities.
+
+```mermaid
+---
+config: {"theme":"base","themeCSS":".edgeLabel .labelBkg { background-color: #14100d !important; } .relationshipLabelBox { fill: #14100d; opacity: 1; }","themeVariables":{"fontFamily":"Georgia, serif","fontSize":"15px","lineColor":"#8f7150","primaryColor":"#14100d","primaryTextColor":"#e6d8bd","primaryBorderColor":"#8f7150","mainBkg":"#14100d","nodeBorder":"#8f7150","nodeTextColor":"#e6d8bd","rowOdd":"#61452c","rowEven":"#14100d","tertiaryColor":"#14100d","edgeLabelBackground":"#14100d"}}
+---
+erDiagram
+  direction LR
+  ERA o|..o{ COMPOSER : classifies
+  COMPOSER ||..o{ WORK : writes
+  COMPOSER ||..o| LIFE_ARC : has
+  LIFE_ARC ||--o{ LIFE_LINK : contains
+  LIFE_LINK }o..o| EVENT : references
+  LIFE_LINK }o..o| COMPOSER : references
+  COMPOSER {
+    string id PK
+    int birthYear
+    int deathYear
+    string nationality
+    string era FK
+  }
+  ERA {
+    string id PK
+    int startYear
+    int endYear
+  }
+  WORK {
+    string id PK
+    string composerId FK
+    int yearComposed
+  }
+  EVENT {
+    string id PK
+    int year
+    string region
+  }
+  LIFE_ARC {
+    string composerId PK, FK
+    array pts
+    array sources
+  }
+  LIFE_LINK {
+    int year
+    string kind
+    string ref
+  }
+```
+
+#### Lexicon, orchestration and audio
+
+The two clusters are separate: a Lexicon term can cite works, while Hall uses its own signature-piece and section definitions. Keys for Hall objects and audio patches are shown as logical names; the manifest does not contain the hosted fallback patches.
+
+```mermaid
+---
+config: {"theme":"base","themeCSS":".edgeLabel .labelBkg { background-color: #14100d !important; } .relationshipLabelBox { fill: #14100d; opacity: 1; }","themeVariables":{"fontFamily":"Georgia, serif","fontSize":"15px","lineColor":"#8f7150","primaryColor":"#14100d","primaryTextColor":"#e6d8bd","primaryBorderColor":"#8f7150","mainBkg":"#14100d","nodeBorder":"#8f7150","nodeTextColor":"#e6d8bd","rowOdd":"#61452c","rowEven":"#14100d","tertiaryColor":"#14100d","edgeLabelBackground":"#14100d"}}
+---
+erDiagram
+  direction LR
+  TERM }o..o{ WORK : illustrates
+  HALL_PIECE }o..|| HALL_LAYOUT : adapts
+  HALL_LAYOUT }o..o{ SECTION : places
+  SECTION }o..o| INSTRUMENT : describes
+  SECTION }o..o| AUDIO_PATCH : plays
+  AUDIO_PATCH ||--|{ SAMPLE_LAYER : contains
+  TERM {
+    string id PK
+    array exampleCompositionIds FK
+  }
+  WORK {
+    string id PK
+    string instrumentation
+  }
+  HALL_PIECE {
+    string id PK
+    string era FK
+  }
+  HALL_LAYOUT {
+    string era PK
+  }
+  SECTION {
+    string key PK
+    string patch
+  }
+  INSTRUMENT {
+    string id PK
+    string family
+  }
+  AUDIO_PATCH {
+    string name PK
+  }
+  SAMPLE_LAYER {
+    array vel
+    map notes
+  }
+```
+
+#### Locale overlays
+
+Non-English V2 bundles have a language tag and named dictionaries; a key identifies UI text or the ID of the base record being translated. The Spanish bundle ([`public/common/locales/es-ES.js`](public/common/locales/es-ES.js)) contains these namespaces: `composers`, `compositions`, `eras`, `events`, `hall`, `instrumentEras`, `instrumentExtra`, `instruments`, `lives`, `terms`, `ui`. The locale is not the identity of a composer or work.
+
+```mermaid
+---
+config: {"theme":"base","themeCSS":".edgeLabel .labelBkg { background-color: #14100d !important; } .relationshipLabelBox { fill: #14100d; opacity: 1; }","themeVariables":{"fontFamily":"Georgia, serif","fontSize":"15px","lineColor":"#8f7150","primaryColor":"#14100d","primaryTextColor":"#e6d8bd","primaryBorderColor":"#8f7150","mainBkg":"#14100d","nodeBorder":"#8f7150","nodeTextColor":"#e6d8bd","rowOdd":"#61452c","rowEven":"#14100d","tertiaryColor":"#14100d","edgeLabelBackground":"#14100d"}}
+---
+erDiagram
+  direction LR
+  LOCALE ||--|{ NAMESPACE : bundles
+  NAMESPACE ||--o{ TRANSLATED_ENTRY : contains
+  LOCALE {
+    string lang PK
+    map ui
+    map composers
+    map lives
+  }
+  NAMESPACE {
+    string name
+  }
+  TRANSLATED_ENTRY {
+    string key
+    value translation
+  }
+```
+
+#### Bundled record inventory
+
+Counts and field names are derived from the published datasets; a field can be optional. V2 term counts here cover the base records, not the separate Lexicon additions.
+
+| Entity | React V1 | Static V2 | Observed fields across all records |
+| --- | --- | --- | --- |
+| Composers | 51 · [`src/data/composers.json`](src/data/composers.json) | 51 · [`public/common/data.js`](public/common/data.js) | `biography`, `birthPlace`, `birthYear`, `compositionIds`, `deathYear`, `era`, `id`, `name`, `nationality`, `secondaryEras`, `shortName`, `tags`, `wikipediaSlug`; `portraitUrl` (V1 only) |
+| Works | 196 · [`src/data/compositions.json`](src/data/compositions.json) | 196 · [`public/common/data.js`](public/common/data.js) | `catalogueNumber`, `composerId`, `description`, `genre`, `id`, `instrumentation`, `key`, `significance`, `spotifyUrl`, `tags`, `title`, `wikipediaSlug`, `yearCompleted`, `yearComposed` |
+| Eras | 6 · [`src/data/eras.json`](src/data/eras.json) | 6 · [`public/common/data.js`](public/common/data.js) | `characteristics`, `color`, `description`, `endYear`, `id`, `name`, `startYear` |
+| Events | 47 · [`src/data/events.json`](src/data/events.json) | 47 · [`public/common/data.js`](public/common/data.js) | `category`, `description`, `endYear`, `id`, `musicalSignificance`, `region`, `title`, `wikipediaSlug`, `year` |
+| Instruments | 26 · [`src/data/instruments.json`](src/data/instruments.json) | 26 · [`public/common/data.js`](public/common/data.js) | `description`, `eraProminence`, `family`, `id`, `name`, `range`, `role`, `wikipediaSlug` |
+| Lexicon terms | 28 · [`src/data/terms.json`](src/data/terms.json) | 27 · [`public/common/terms-base.js`](public/common/terms-base.js) | `categories`, `eraOrigin`, `exampleCompositionIds`, `id`, `longDefinition`, `shortDefinition`, `term`, `wikipediaSlug` |
+
+The [`public/samples/manifest.json`](public/samples/manifest.json) supplies 23 bundled patches, 28 velocity layers and 377 distinct sample URLs. Sample data and locale overlays are separate from the core record inventory.
+
+<!-- END GENERATED DATA ARCHITECTURE -->
+
+The numbered sections below describe the React V1 types and file conventions.
 
 ## 1. Composer
 

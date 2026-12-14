@@ -1,0 +1,18 @@
+{
+  "projectName": "requiem-of-everything",
+  "projectOwner": "thisnamewasnottaken",
+  "repoType": "github",
+  "repoHost": "https://github.com",
+  "files": ["CREDITS.md"],
+  "imageSize": 80,
+  "contributorsPerLine": 7,
+  "contributors": [
+    {
+      "login": "thisnamewasnottaken",
+      "name": "thisnamewasnottaken",
+      "avatar_url": "https://avatars.githubusercontent.com/u/8645373",
+      "profile": "https://github.com/thisnamewasnottaken",
+      "contributions": ["ideas", "code", "content"]
+    }
+  ]
+}

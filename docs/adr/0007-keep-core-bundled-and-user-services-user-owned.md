@@ -18,4 +18,4 @@ Follow [H2](../../.specify/memory/constitution.md#architecture-constraints): ser
 
 ## Consequences
 
-Verify the core journey with no account, no inference credentials and no third-party data access. Any future enhancement must document and verify its storage or inference boundary; this decision does not mandate an implementation or provider. Whether to omit content or offer optional downloadable packs when the corpus grows remains [open](../architecture/open-questions.md).
+Verify the core journey with no account, no inference credentials and no third-party data access. Any future enhancement must document and verify its storage or inference boundary; this decision does not mandate an implementation or provider. [ADR-0015](0015-complete-the-owner-interview.md) resolves corpus growth with optional same-origin packs while keeping a complete bundled core.

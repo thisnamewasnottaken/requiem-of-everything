@@ -143,7 +143,7 @@ See [ADR-0015](../../docs/adr/0015-complete-the-owner-interview.md) for the sett
 
 ## From interview to specification
 
-The owner interview is complete; its [decision index](../../docs/architecture/open-questions.md) has no active questions. Update the affected specs and acceptance criteria before coding. Make an explicit [ADR](../../docs/adr/README.md) for an architectural commitment or a change to a settled baseline; a technology appearing in a current-state diagram does not make it mandatory. If later work discovers an ambiguity that would change what users get or how an architecture boundary works, ask the owner and record the answer before selecting a default.
+The owner interview is complete; its outcomes are recorded in [ADR-0015](../../docs/adr/0015-complete-the-owner-interview.md). Update the affected specs and acceptance criteria before coding. Make an explicit [ADR](../../docs/adr/README.md) for an architectural commitment or a change to a settled baseline; a technology appearing in a current-state diagram does not make it mandatory. If later work discovers an ambiguity that would change what users get or how an architecture boundary works, ask the owner and record the answer before selecting a default.
 
 
 **Version**: 1.3.0

@@ -31,9 +31,8 @@ function entity(name, record, fields) {
   return [`  ${name} {`, ...attributes, "  }"];
 }
 
-const link = (path) => `[\`${path}\`](../../../${path})`;
-
-export function renderDataArchitecture(readSource) {
+export function renderDataArchitecture(readSource, rootPrefix = "../../../") {
+  const link = (path) => `[\`${path}\`](${rootPrefix}${path})`;
   const v2 = readAssignment(readSource(dataPath), "ROE_DATA");
   const terms = readAssignment(readSource(termsPath), "ROE_TERMS_BASE");
   const locale = readAssignment(readSource(localePath), "ROE_LOCALE");

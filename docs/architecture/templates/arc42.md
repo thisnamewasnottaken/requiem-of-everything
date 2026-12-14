@@ -98,7 +98,7 @@ The diagrams show logical references in static files, not database tables or a s
 
 ## 9. Architecture decisions
 
-See the [decision index](../../adr/README.md) for the review process and historical V1 decisions. The summaries below come from that index; [owner decisions](../open-questions.md) describe the accepted product baseline.
+See the [decision index](../../adr/README.md) for the review process and historical V1 decisions. The summaries below come from that index; [ADR-0015](../../adr/0015-complete-the-owner-interview.md) records the outcome of the owner interview.
 
 <!-- ADR summaries -->
 

@@ -11,7 +11,7 @@
 
 ## Requirements
 
-- Apply the [constitution](../../.specify/memory/constitution.md) and the accepted outcomes below. The [owner interview decision index](../../docs/architecture/open-questions.md) summarizes the settled answers; ask the owner before resolving any newly discovered product ambiguity.
+- Apply the [constitution](../../.specify/memory/constitution.md) and the accepted outcomes below. [ADR-0015](../../docs/adr/0015-complete-the-owner-interview.md) records the settled interview answers; ask the owner before resolving any newly discovered product ambiguity.
 - Use the [plan](plan.md) and [tasks](tasks.md) to freeze inputs, including a versioned [design input pack](../../docs/design-input-pack/v2/README.md), and trace outcomes to review evidence. Withhold previous implementation source until the first candidate exists; any later inspection is only for compatibility fixes.
 - On the next rebuild, move V2 to `/legacy/v2/` before promotion; `/v2/` is a historical alias, not the legacy route. Keep earlier versions deployed unless the [retirement rule](../../docs/adr/0010-retain-rebuilds-at-versioned-legacy-routes.md) applies.
 
