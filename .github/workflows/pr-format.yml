@@ -21,7 +21,17 @@ jobs:
           const required = ["Summary", "Change type", "Specs and ADRs", "Architecture impact", "Verification and evidence", "UI acceptance", "Credits"];
           const sections = new Map();
           let section;
+          let fence;
           for (const line of (body ?? "").replace(/<!--[\s\S]*?-->/g, "").split(/\r?\n/)) {
+            const marker = line.match(/^ {0,3}(`{3,}|~{3,})(.*)$/);
+            if (fence) {
+              if (marker?.[1].startsWith(fence) && !marker[2].trim()) fence = undefined;
+              continue;
+            }
+            if (marker) {
+              fence = marker[1];
+              continue;
+            }
             const heading = line.match(/^##[ \t]+(.+?)\s*$/);
             if (heading) {
               section = heading[1];
