@@ -16,6 +16,12 @@ Recorded from the owner interview in [ADR-0002](../adr/0002-organize-progressive
 
 Recorded in [ADR-0008](../adr/0008-use-showmanship-to-reveal-relationships.md). The Verdi discussion explains the product's origin; it does not mandate a particular opening, visual effect or audio asset.
 
+### P3 — Put exploration before instruction (Accepted)
+
+> Requiem is exploration-first. Guidance should appear contextually around what the visitor is touching, teach the next possible action, and recede rather than force a prescribed tour.
+
+Recorded in [ADR-0009](../adr/0009-provide-contextual-guidance-without-a-required-tour.md). See the [derived acceptance criteria](../specs/rebuild.md#outcomes-and-invariants).
+
 ## Product outcomes
 
 ### O1 — First two minutes: an evolving movement (Accepted)
