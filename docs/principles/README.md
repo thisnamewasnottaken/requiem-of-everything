@@ -26,6 +26,20 @@ The two-minute target and takeaway are settled; how to measure comprehension and
 
 Recorded in [ADR-0003](../adr/0003-separate-editorial-scope-from-data-model.md). Extensibility does not commit the project to publishing other traditions now.
 
+### S2 — Keep the living classical tradition at the center (Accepted)
+
+> The core experience remains the living Western classical tradition. Film, game and similar music that descends from it belongs in a clearly labeled “influenced by classical” domain, with a deliberate visual transition and separate density or filtering rules so the larger modern corpus cannot crowd out classical music.
+
+See [ADR-0004](../adr/0004-separate-influenced-works-and-record-evidence.md) and the [derived rebuild invariants](../specs/rebuild.md#outcomes-and-invariants). A recent work is not outside the core solely because of its date (S1).
+
+## Evidence and reuse rights
+
+### E1 — Cite influence and track reuse rights separately (Accepted)
+
+> Influence claims must cite at least an open public editorial source such as Wikipedia or Grokipedia. The product constitution must also separate factual citation from reuse rights, especially for modern derivative works.
+
+See [ADR-0004](../adr/0004-separate-influenced-works-and-record-evidence.md). The [publication policy for modern descendants](../architecture/open-questions.md) is not yet settled.
+
 ## Non-goals
 
 Pending. Record exclusions and the reason for each; distinguish “not in this rebuild” from “must never be required.”
