@@ -26,7 +26,7 @@ The current experience opens at the site's root. Each rebuild preserves the prev
 
 Start with the [contribution guide](CONTRIBUTING.md) to report an issue, propose a change, or find build and test commands. For deeper work:
 
-- **Architecture:** [Architecture index](docs/architecture/generated/index.md) · [System diagrams](docs/architecture/generated/arc42.md) · [Decision records](docs/adr/README.md)
+- **Architecture and design:** [Architecture index](docs/architecture/generated/index.md) · [Architecture reference](docs/architecture/generated/arc42.md) · [V2 design input pack](docs/design-input-pack/v2/README.md) · [Decision records](docs/adr/README.md)
 - **Specifications:** [Spec Kit workflow](.specify/README.md) · [Current experience](docs/specs/features/rebuild-v2.md) · [Rebuild spec](specs/001-clean-room-rebuild/spec.md)
 
 ### Run locally

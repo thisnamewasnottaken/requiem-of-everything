@@ -29,6 +29,8 @@ For a major rebuild, include a before-and-after artifact and obtain maintainer a
 
 ## Architecture review
 
+For visual maintenance of the current edition, consult the [V2 design input pack](docs/design-input-pack/v2/README.md). It records shipped choices and gaps; it is neither a rebuild layout mandate nor proof of accessibility conformance.
+
 For changes to system boundaries, runtime dependencies, deployment, data ownership, or other architectural decisions, add or update a [numbered ADR](docs/adr/README.md), update the [design and CALM model](docs/architecture/README.md) as applicable, and link the record in your PR. Do this even when the changed code is outside the paths checked automatically.
 
 After changing the CALM model or Docify templates, run `npm run architecture:generate` and commit the generated views and index. The PR check rejects stale output and requires a substantive numbered ADR addition or update for changes to the constitution, rebuild package, Spec Kit scaffolding, shared agent instructions, model or design, dependency manifests, application entry and build/deployment boundaries, shared V2 runtime code and generators (not generated locale bundles), V1 data access, state, i18n or services, or the guard itself. It also covers adding/removing top-level V2 HTML routes and deleting decision records. A guarded change with no architecture impact still needs a recorded disposition in an ADR; there is no label or PR-text bypass. Reviewers confirm the disposition is justified and the model and specs remain accurate. The repository administrator can make the **Architecture check** required; the workflow alone does not configure GitHub rulesets.

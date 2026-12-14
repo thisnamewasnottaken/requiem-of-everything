@@ -8,6 +8,7 @@ Start with the [constitution](../../../.specify/memory/constitution.md). Pick th
 
 - [Human-readable architecture (arc42)](arc42.md) · [Data architecture](arc42.md#data-architecture) · [Runtime flows](arc42.md#6-runtime-view)
 - [CALM model](../current-state.calm.json)
+- [V2 design input pack](../../design-input-pack/v2/README.md) (shipped reference, not a rebuild mandate)
 - [Decision index](../../adr/README.md)
 - [Owner interview decision index](../open-questions.md)
 

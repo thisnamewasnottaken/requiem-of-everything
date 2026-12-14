@@ -10,6 +10,8 @@
 
 Record architecture-sensitive changes in a [numbered ADR](docs/adr/README.md), and keep the model, design and acceptance scenarios aligned. Do not infer an accepted implementation decision from a proposed ADR.
 
+For V2 design maintenance, consult the [shipped design input pack](docs/design-input-pack/v2/README.md). For a rebuild, follow its source-isolation guidance rather than following source links or treating the current design as mandatory.
+
 Always consider desktop, tablet, and phone layouts and both touch and keyboard input when planning, implementing, and reviewing changes.
 
 For every UI change, verify the affected experience at desktop, tablet, and phone widths using the affected UI's existing breakpoints. Check touch targets and applicable gestures, and make sure essential actions don't require hover. Check logical keyboard focus order, visible focus, and affected keyboard shortcuts. Record what you verified in the PR and include relevant tests or screenshots.

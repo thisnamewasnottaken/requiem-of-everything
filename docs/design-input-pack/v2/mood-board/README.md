@@ -1,6 +1,6 @@
 # Mood-board inputs
 
-Place approved visual inspiration for design input pack v1 in this directory. These images communicate atmosphere, material, light, color, scale, and emotional tone. They do not prescribe a page layout, component, or implementation.
+Place approved visual inspiration for the V2 design input pack in this directory. These images communicate atmosphere, material, light, color, scale, and emotional tone. They do not prescribe a page layout, component, or implementation. No approved images are bundled here.
 
 Do not add screenshots of an earlier Requiem implementation to the pre-candidate pack. Keep those for the after-candidate comparison and compatibility review.
 

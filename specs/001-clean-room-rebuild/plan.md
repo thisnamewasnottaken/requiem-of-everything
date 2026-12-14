@@ -4,7 +4,7 @@
 
 ## Summary
 
-Use the reference inventory to prepare a fixed, versioned input pack of approved specs, datasets, licensed assets, [design inputs](../../docs/design-input-pack/v1/README.md) and independent acceptance tests. Reuse the same evaluation for each model. Verify each approved requirement and its contracts are implementable without previous implementation source; raise missing inputs with the owner.
+Use the reference inventory to prepare a fixed, versioned input pack of approved specs, datasets, licensed assets, [design inputs](../../docs/design-input-pack/v2/README.md) and independent acceptance tests. Reuse the same evaluation for each model. Verify each approved requirement and its contracts are implementable without previous implementation source; raise missing inputs with the owner.
 
 ## Source access
 

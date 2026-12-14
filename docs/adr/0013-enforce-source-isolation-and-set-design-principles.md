@@ -18,6 +18,6 @@ Follow [A2](../../.specify/memory/constitution.md#a2--withhold-previous-source-u
 
 ## Consequences
 
-The rebuild plan separates pre-candidate inputs from the compatibility pass. Design review checks the accepted visual character, immediate feedback, appropriate use of cinematic transitions and an equivalent for every motion treatment when reduced motion is enabled. The first [design input pack](../../docs/design-input-pack/v1/README.md) records shipped examples for review; it does not approve those values or claim conformance.
+The rebuild plan separates pre-candidate inputs from the compatibility pass. Design review checks the accepted visual character, immediate feedback, appropriate use of cinematic transitions and an equivalent for every motion treatment when reduced motion is enabled. The first [design input pack](../../docs/design-input-pack/v2/README.md) records shipped examples for review; it does not approve those values or claim conformance.
 
 The owner clarified that the design principle should stand on its own without naming a reference work. The constitution and rebuild spec describe Requiem's original identity directly.

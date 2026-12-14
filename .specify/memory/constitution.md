@@ -42,7 +42,7 @@ Use layered natural textures, a warm earth-led palette and restrained cool accen
 
 Give controls immediate feedback. Use slower cinematic transitions only for major shifts in time, place or musical context. Provide a reduced-motion equivalent for every motion treatment.
 
-Record concrete colors, typography and motion values in a [versioned design input pack](../../docs/design-input-pack/v1/README.md), not in this constitution. See [ADR-0013](../../docs/adr/0013-enforce-source-isolation-and-set-design-principles.md).
+Record concrete colors, typography and motion values in a [versioned design input pack](../../docs/design-input-pack/v2/README.md), not in this constitution. See [ADR-0013](../../docs/adr/0013-enforce-source-isolation-and-set-design-principles.md).
 
 ## Product outcomes
 
