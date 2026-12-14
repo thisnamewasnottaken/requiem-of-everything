@@ -1,5 +1,7 @@
 # Component Spec: TimeRuler
 
+> [Legacy V1 maintenance reference](../README.md#legacy-v1-maintenance), not a requirement for future rebuilds.
+
 ## Purpose
 
 The horizontal axis at the top of the timeline that displays year tick marks and labels. Tick density and label detail adapt automatically to the current zoom level (viewport range) so the ruler is always readable — never overcrowded or sparse.

@@ -1,6 +1,6 @@
 # AI Integration API Contract
 
-> Proposed, provider-agnostic contract for a future AI backend for the React app. Neither the React UI nor v2 calls these endpoints today; the React service wrapper exists, but no AI backend ships with the static Pages deployment.
+> Historical V1 proposal, not an approved API contract. No AI backend ships with the app. [ADR-0006](../adr/0006-require-static-delivery-on-github-pages.md) and [ADR-0007](../adr/0007-keep-core-bundled-and-user-services-user-owned.md) govern current delivery and any future AI features: no operated application server or Requiem-hosted inference.
 
 ## Base URL
 

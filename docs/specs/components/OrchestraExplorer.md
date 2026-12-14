@@ -1,5 +1,7 @@
 # OrchestraExplorer
 
+> [Legacy V1 maintenance reference](../README.md#legacy-v1-maintenance), not a requirement for future rebuilds.
+
 This is the React app's Orchestra view. The v2 [Concert Hall](../features/rebuild-v2.md#pages) is a separate implementation with its own stage layouts and audio.
 
 ## Purpose

@@ -1,5 +1,7 @@
 # Component Spec: CompositionMarker
 
+> [Legacy V1 maintenance reference](../README.md#legacy-v1-maintenance), not a requirement for future rebuilds.
+
 ## Purpose
 
 A small dot marker positioned on the timeline at the year a composition was written. Sits visually above the composer's lifespan bar, providing a quick map of that composer's output. Hoverable for composition details.

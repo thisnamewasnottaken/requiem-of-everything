@@ -1,5 +1,7 @@
 # Component Spec: CommandPalette
 
+> [Legacy V1 maintenance reference](../README.md#legacy-v1-maintenance), not a requirement for future rebuilds.
+
 > **Status: Planned / Deferred** — This component has not yet been implemented. The spec below describes the intended design for future implementation.
 
 ## Purpose

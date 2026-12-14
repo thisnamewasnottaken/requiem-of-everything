@@ -1,5 +1,7 @@
 # Component Spec: ComposerCard
 
+> [Legacy V1 maintenance reference](../README.md#legacy-v1-maintenance), not a requirement for future rebuilds.
+
 ## Purpose
 
 A React detail panel for a selected composer. It shows a biography, key works and contemporaries when a composer bar is selected.

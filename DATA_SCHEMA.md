@@ -1,6 +1,6 @@
 # Data Schema — Requiem of Everything
 
-> Data and TypeScript contracts for the React app at `/legacy/v1/`.
+> Maintenance reference for the React app at `/legacy/v1/`, not the data contract for V2 or a future rebuild. Rebuild data invariants are in the [constitution](.specify/memory/constitution.md) and [rebuild spec](specs/001-clean-room-rebuild/spec.md).
 
 The React app loads its core entities from `src/data/*.json`; the actual type definitions are in [`src/types/index.ts`](src/types/index.ts). Its data hooks overlay translations from `public/locales/`. V2 has a separate JavaScript data snapshot in [`public/common/data.js`](public/common/data.js), plus dedicated life-arc, instrument, Hall and Lexicon modules and its own locales. Changes to React data do not automatically propagate to v2; see the [v2 feature spec](docs/specs/features/rebuild-v2.md).
 

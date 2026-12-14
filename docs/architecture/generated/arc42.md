@@ -28,11 +28,11 @@ C4Context
   System_Ext(google-fonts, "Google Fonts", "Optional fonts requested by shared V2 CSS.")
   System_Ext(soundfonts, "MusyngKite soundfonts", "Hosted fallback patches for V2 Web Audio.")
   System_Ext(spotify, "Spotify", "On-demand public embeds; search links are available as a fallback.")
-  System_Ext(wikipedia, "Wikipedia", "Optional article and biography enrichment for V1.")
+  System_Ext(wikipedia, "Wikipedia", "External destination for V1 article links.")
   Rel(requiem, google-fonts, "Loads optional fonts")
   Rel(requiem, soundfonts, "Loads fallback audio patches")
   Rel(requiem, spotify, "Loads public embeds on demand")
-  Rel(requiem, wikipedia, "Fetches optional biography enrichment")
+  Rel(requiem, wikipedia, "Links to Wikipedia articles")
 ```
 
 ## 5. Building blocks — C4 container view
@@ -54,7 +54,7 @@ C4Container
   System_Ext(google-fonts, "Google Fonts", "Optional fonts requested by shared V2 CSS.")
   System_Ext(soundfonts, "MusyngKite soundfonts", "Hosted fallback patches for V2 Web Audio.")
   System_Ext(spotify, "Spotify", "On-demand public embeds; search links are available as a fallback.")
-  System_Ext(wikipedia, "Wikipedia", "Optional article and biography enrichment for V1.")
+  System_Ext(wikipedia, "Wikipedia", "External destination for V1 article links.")
   Rel(visitor, v2, "Opens and explores the current edition.")
   Rel(visitor, v1, "Opens the original edition directly.")
   Rel(visitor, aliases, "Follows an older V2 link.")
@@ -68,7 +68,7 @@ C4Container
   Rel(v2, google-fonts, "Fetches optional typography.", "HTTPS")
   Rel(v2, soundfonts, "Fetches fallback audio patches.", "HTTPS")
   Rel(v2, spotify, "Loads public embeds when requested.", "HTTPS")
-  Rel(v1, wikipedia, "Fetches optional article content.", "HTTPS")
+  Rel(v1, wikipedia, "Links to articles; the visitor opens them outside the site.", "HTTPS")
 ```
 
 ## 6. Runtime view — C4 dynamic diagrams

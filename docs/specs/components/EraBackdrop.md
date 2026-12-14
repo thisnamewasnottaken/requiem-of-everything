@@ -1,5 +1,7 @@
 # Component Spec: EraBackdrop
 
+> [Legacy V1 maintenance reference](../README.md#legacy-v1-maintenance), not a requirement for future rebuilds.
+
 ## Purpose
 
 Renders the musical era bands as semi-transparent colored rectangles behind the timeline content. Each era spans its approximate year range and uses a distinct color, providing visual context for the time period.

@@ -1,6 +1,6 @@
 # Guide: retire the old site and make v2 the only site
 
-> Historical proposal, not the retirement procedure. The current site retains the original app at `/legacy/v1/`. Follow [ADR-0010](../adr/0010-retain-rebuilds-at-versioned-legacy-routes.md) for version retention and retirement.
+> Superseded historical proposal. Do not follow the steps below. The current site retains the original app at `/legacy/v1/`; [ADR-0010](../adr/0010-retain-rebuilds-at-versioned-legacy-routes.md) governs retention and retirement.
 
 ## Current state (verify first)
 - **Old site:** a React 19 + TypeScript + Vite app. Its code is `index.html`, `src/` (components, hooks, stores, i18n, `src/data/*.json`), `src/__tests__/` and `public/locales/<lang>/*.json` (i18next). It also uses `public/favicon.svg`, `vite.config.ts`, `vitest.config.ts`, `tsconfig.json`, `.githooks/pre-commit` and `.github/skills/i18n-completeness`. `eslint.config.js` (`npm run lint`) is shared: it lints `src/` and also `public/v2/common/**/*.js` and the `*.mjs` tools. Its docs are `ARCHITECTURE.md`, `PROJECT_SPEC.md`, `DATA_SCHEMA.md`, `docs/specs/components/*`, the old feature specs in `docs/specs/features/*` and `.github/copilot-instructions.md`.

@@ -1,5 +1,7 @@
 # Component Spec: Timeline
 
+> [Legacy V1 maintenance reference](../README.md#legacy-v1-maintenance), not a requirement for future rebuilds.
+
 ## Purpose
 
 The React app's interactive, zoomable, pannable timeline. It composes the era, composer, composition and event layers. The V2 timeline, Variations Through Time, is a [separate implementation](../features/rebuild-v2.md).

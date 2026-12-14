@@ -1,5 +1,7 @@
 # Component Spec: ComposerBar
 
+> [Legacy V1 maintenance reference](../README.md#legacy-v1-maintenance), not a requirement for future rebuilds.
+
 ## Purpose
 
 A single horizontal bar representing a composer's lifespan on the timeline. Positioned by birth and death year using the D3 scale. Visually encodes era, selection state, comparison state, and dimming/collapse for focus and comparison modes.

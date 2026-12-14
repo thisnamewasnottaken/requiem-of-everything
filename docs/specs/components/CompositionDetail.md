@@ -1,5 +1,7 @@
 # Component Spec: CompositionDetail
 
+> [Legacy V1 maintenance reference](../README.md#legacy-v1-maintenance), not a requirement for future rebuilds.
+
 ## Purpose
 
 Display full details of a selected composition in a compact floating card anchored to the bottom of the viewport. Appears when `selectedCompositionId` is set in `useSelectionStore`.

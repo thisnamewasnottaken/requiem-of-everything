@@ -10,12 +10,12 @@ See the [current-state design](README.md) for both experiences and the [V2 spec]
 
 The default terminal is a bash terminal.
 
-## Architecture (Critical)
+## Legacy V1 architecture
 
-- **D3 is math-only** (ADR-002): D3 computes scales/positions via `src/utils/scales.ts`. React owns all DOM rendering. Never use D3 to manipulate the DOM directly.
-- **Zustand stores** (not Context/Redux): 4 stores in `src/stores/` — `useTimelineStore` (viewport), `useSelectionStore`, `useFilterStore`, `useComparisonStore`. Access via hooks directly; no Providers needed.
-- **Static JSON data layer** (ADR-004): Data lives in `src/data/*.json`. Access through hooks in `src/hooks/useData.ts` which cast JSON to typed interfaces. These hooks are synchronous today but designed with the same interface shape for future async API swap.
-- **AI features are additive stubs**: `src/services/AIService.ts` is a no-op stub gated by `VITE_AI_ENABLED`. Core app must always function without AI. Contract defined in `docs/api/ai-contract.md`.
+- **D3 and React**: D3 computes scales and positions via `src/utils/scales.ts`. React owns DOM rendering.
+- **Zustand**: V1's four stores in `src/stores/` handle the viewport, selection, filtering, and comparison. It accesses them through hooks without providers.
+- **Static JSON data layer**: V1 uses `src/data/*.json` through synchronous hooks in `src/hooks/useData.ts`.
+- **Unused AI wrapper**: `src/services/AIService.ts` is gated by `VITE_AI_ENABLED`. The [historical API draft](../history/ai-contract.md) is not approved for implementation. Follow [ADR-0007](../adr/0007-keep-core-bundled-and-user-services-user-owned.md) for future AI.
 
 ## Key Patterns
 
@@ -45,12 +45,9 @@ All x-positioning derives from `createTimeScale(startYear, endYear, width)` in `
 
 Composer IDs are kebab-case full names (`johann-sebastian-bach`). Composition IDs are prefixed with composer shortname (`bach-mass-in-b-minor`). Event IDs are kebab-case descriptive (`french-revolution`).
 
-## GitHub Workflow & Changelog
+## GitHub workflow
 
-- **Changelog is mandatory**: every user-visible change gets an entry in `CHANGELOG.md` following [Keep a Changelog](https://keepachangelog.com/en/1.0.0/). Update the `[Unreleased]` section in the same PR as the code change.
-- **Commit messages**: imperative mood, prefixed with area — `timeline: add zoom-to-era shortcut`, `data: add Dvořák compositions`, `fix: prevent XSS in wiki summary render`.
-- **Branch naming**: `feat/<short-desc>`, `fix/<short-desc>`, `docs/<short-desc>`.
-- **PRs**: reference the spec file when touching a component. Keep PRs focused — one component or feature per PR.
+Follow the [contribution guide](../../CONTRIBUTING.md#workflow) for change workflow and [Spec Kit](../../.specify/README.md) for new feature specs.
 
 ## Commands
 
@@ -98,7 +95,7 @@ Both experiences support English (en-GB, default), Afrikaans (af-ZA), Spanish (e
 
 ### Artifact discipline
 
-All test outputs go to ignored directories — **never commit test artifacts**:
+Routine test outputs go to ignored directories:
 
 - Vitest coverage → `coverage/`
 - Playwright reports → `playwright-report/`, `test-results/`
@@ -106,22 +103,24 @@ All test outputs go to ignored directories — **never commit test artifacts**:
 
 All of these are listed in `.gitignore`. If you create a test helper script (e.g. a Playwright screenshot tool), place it in `test-artifacts/`, not the project root.
 
+Major rebuild comparison evidence follows the [rebuild acceptance procedure](../../specs/001-clean-room-rebuild/spec.md#rebuild-acceptance).
+
 ### Security anti-patterns to test against
 
 Unit tests should include negative cases that verify these are NOT happening:
 
 - **No `innerHTML` / `dangerouslySetInnerHTML`** on user-facing or Wikipedia-sourced content without sanitization. The `WikipediaService` returns raw API data — always treat it as untrusted.
 - **No `eval()`, `Function()`, or dynamic script injection** anywhere.
-- **No secrets in client bundle** — `VITE_AI_API_KEY` must only be used server-side or in proxy config, never shipped to the browser.
+- **No secrets in client bundle** — do not put repository or maintainer credentials in `VITE_*` variables; Vite exposes them to the browser.
 - **External links must use `rel="noopener noreferrer"`** and `target="_blank"` together.
 
 When writing tests, include at least one `it('should not ...')` per component that handles external data (Wikipedia summaries, AI responses).
 
-## User Manual
+## V1 help panel
 
-The app should include an in-app help/guide accessible from the UI (e.g. a `?` button or Help panel). Spec this at `docs/specs/components/HelpPanel.md` before implementing. Content should cover keyboard shortcuts, navigation, filter usage, and comparison mode. This is discoverable documentation — not a separate site.
+V1's [Help Panel](../specs/components/HelpPanel.md) documents keyboard shortcuts, navigation, filters and comparison mode.
 
 ## External Services
 
 - **Wikipedia**: `src/services/WikipediaService.ts` — REST API with localStorage caching (24h TTL) and in-flight request deduplication. Uses `wikipediaSlug` field from entities.
-- **AI**: Stub service. When enabled, proxied via Vite to `VITE_AI_SERVICE_URL` (see `vite.config.ts` proxy config).
+- **AI**: The unused V1 wrapper has a Vite development proxy in `vite.config.ts`; it is not a production service.

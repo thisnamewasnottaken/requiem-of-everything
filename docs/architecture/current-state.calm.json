@@ -149,7 +149,7 @@
       "unique-id": "wikipedia",
       "node-type": "service",
       "name": "Wikipedia",
-      "description": "Optional article and biography enrichment for V1.",
+      "description": "External destination for V1 article links.",
       "metadata": { "external": true }
     }
   ],
@@ -326,8 +326,8 @@
     },
     {
       "unique-id": "v1-to-wikipedia",
-      "description": "Fetches optional article content.",
-      "metadata": { "context-label": "Fetches optional biography enrichment" },
+      "description": "Links to articles; the visitor opens them outside the site.",
+      "metadata": { "context-label": "Links to Wikipedia articles" },
       "relationship-type": {
         "connects": {
           "source": {

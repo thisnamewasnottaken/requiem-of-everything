@@ -1,5 +1,7 @@
 # Feature: Guided Walkthrough / Onboarding Tour
 
+> [Legacy V1 maintenance reference](../README.md#legacy-v1-maintenance), not a requirement for future rebuilds.
+
 ## Purpose
 
 Guide new and returning users through the app's features with an interactive walkthrough tour.

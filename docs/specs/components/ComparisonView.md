@@ -1,5 +1,7 @@
 # Component Spec: ComparisonView
 
+> [Legacy V1 maintenance reference](../README.md#legacy-v1-maintenance), not a requirement for future rebuilds.
+
 > **Implementation note:** There is no separate `ComparisonView` component. Comparison functionality is implemented as a **mode within the `Timeline` component** (`src/components/Timeline/Timeline.tsx`). This avoids duplicating the Timeline's rendering logic (scales, layout, panning, zoom, event/composition layers). The `Timeline` reads `comparisonComposerIds` and `isComparisonMode` from `useComparisonStore` and adjusts its rendering accordingly — dimming/collapsing non-compared composers, auto-zooming to the compared set, and saving/restoring the pre-comparison viewport. The behavioural spec below describes the intended (and actual) behaviour of this mode.
 
 ## Purpose

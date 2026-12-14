@@ -1,5 +1,7 @@
 # Component Spec: ComparisonBar
 
+> [Legacy V1 maintenance reference](../README.md#legacy-v1-maintenance), not a requirement for future rebuilds.
+
 ## Purpose
 
 A persistent header toolbar that appears whenever one or more composers have been added to the comparison set. Displays the currently selected composers as removable chips and provides a "Clear" action. Provides at-a-glance visibility into the comparison state and quick controls without opening a separate panel.
