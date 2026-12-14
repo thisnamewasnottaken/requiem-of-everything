@@ -66,7 +66,7 @@ for check in i18n river-nationality hall instrument-eras lives; do
 done
 ```
 
-`node public/tools/check-spotify.mjs` additionally checks the Spotify IDs via the public oEmbed endpoint and requires network access. The v2 validators are not part of the current Pages workflow.
+`(cd public && node tools/check-spotify.mjs)` additionally checks the Spotify IDs via the public oEmbed endpoint and requires network access; it must run from `public/`. The v2 validators are not part of the current Pages workflow.
 
 ## Comparison
 See `docs/rebuild/README.md`.
