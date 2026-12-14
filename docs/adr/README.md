@@ -14,6 +14,7 @@ Use [Markdown Architectural Decision Records (MADR)](https://adr.github.io/madr/
 - [ADR-0010: Retain rebuilds at versioned legacy routes](0010-retain-rebuilds-at-versioned-legacy-routes.md) — Accepted (deployment and retirement policy).
 - [ADR-0011: Require maintainer approval for major rebuilds](0011-require-maintainer-approval-for-major-rebuilds.md) — Accepted (rebuild acceptance policy).
 - [ADR-0012: Adopt Spec Kit and generated architecture views](0012-adopt-spec-kit-and-generated-architecture-views.md) — Accepted (Spec Kit, CALM Docify and agent reading order).
+- [ADR-0013: Enforce source isolation and set design principles for rebuilds](0013-enforce-source-isolation-and-set-design-principles.md) — Accepted (source access, visual identity and motion).
 - [ADR-001 through ADR-007](../../ARCHITECTURE.md#2-key-architecture-decisions) — Historical V1 decisions; their original IDs are unchanged. None constitutes a mandate for future rebuilds.
 
 ## Make a decision

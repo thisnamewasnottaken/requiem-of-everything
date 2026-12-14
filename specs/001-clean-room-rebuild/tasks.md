@@ -2,9 +2,9 @@
 
 **Inputs**: [Specification](spec.md), [plan](plan.md). These are future rebuild tasks, not work completed by the tooling adoption.
 
-- [ ] T001 Confirm scope and evaluation protocol; freeze and version the agreed input pack.
+- [ ] T001 Confirm scope and evaluation protocol; freeze the approved input and design pack versions with previous implementation source withheld.
 - [ ] T002 Trace approved outcomes to scenarios, data contracts, fixture IDs, and review evidence.
-- [ ] T003 Implement the core journey within the accepted hosting, data and service boundaries.
-- [ ] T004 Stage the outgoing edition at its numbered legacy route and verify its assets and core interactions.
-- [ ] T005 Verify the outcome matrix and applicable form factors, keyboard, touch and reduced motion; report coverage gaps.
+- [ ] T003 Produce the first candidate within the accepted hosting, data and service boundaries, without inspecting previous implementation source.
+- [ ] T004 Stage the outgoing edition at its numbered legacy route and verify its assets and core interactions. Inspect previous source only for recorded compatibility fixes.
+- [ ] T005 Verify the outcome matrix, visual identity, immediate control feedback, cinematic transitions and reduced-motion equivalents across applicable form factors, keyboard and touch; report gaps.
 - [ ] T006 Submit the before-and-after artifact and test evidence, obtain maintainer approval, then promote the rebuild.

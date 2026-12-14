@@ -22,6 +22,18 @@ Recorded in [ADR-0008](../../docs/adr/0008-use-showmanship-to-reveal-relationshi
 
 Recorded in [ADR-0009](../../docs/adr/0009-provide-contextual-guidance-without-a-required-tour.md). See the [derived acceptance criteria](../../specs/001-clean-room-rebuild/spec.md#outcomes-and-invariants).
 
+## Visual identity and motion
+
+### D1 — Make the visual identity tactile, atmospheric and grounded (Accepted)
+
+Use layered natural textures, a warm earth-led palette and restrained cool accents for depth. Convey historical weight and cinematic scale without copying Dune imagery, typography or branding.
+
+### D2 — Give motion weight and occasion (Accepted)
+
+Give controls immediate feedback. Use slower cinematic transitions only for major shifts in time, place or musical context. Provide a reduced-motion equivalent for every motion treatment.
+
+Record concrete colors, typography and motion values in a [versioned design input pack](../../docs/design-input-pack/v1/README.md), not in this constitution. See [ADR-0013](../../docs/adr/0013-enforce-source-isolation-and-set-design-principles.md).
+
 ## Product outcomes
 
 ### O1 — First two minutes: an evolving movement (Accepted)
@@ -86,6 +98,12 @@ See [ADR-0010](../../docs/adr/0010-retain-rebuilds-at-versioned-legacy-routes.md
 
 See [ADR-0011](../../docs/adr/0011-require-maintainer-approval-for-major-rebuilds.md) and the [rebuild acceptance procedure](../../specs/001-clean-room-rebuild/spec.md#rebuild-acceptance).
 
+### A2 — Withhold previous source until the first candidate (Accepted)
+
+During a major rebuild, withhold the previous implementation source until the first candidate exists. After that, agents may inspect it only for compatibility fixes.
+
+See [ADR-0013](../../docs/adr/0013-enforce-source-isolation-and-set-design-principles.md) and the [rebuild plan](../../specs/001-clean-room-rebuild/plan.md#source-access).
+
 ## Non-goals
 
 Pending. Record exclusions and the reason for each; distinguish “not in this rebuild” from “must never be required.”
@@ -95,4 +113,4 @@ Pending. Record exclusions and the reason for each; distinguish “not in this r
 Record confirmed answers here; leave unresolved questions in the [interview queue](../../docs/architecture/open-questions.md). Update the affected specs and acceptance criteria before coding. Make an explicit [ADR](../../docs/adr/README.md) for an architectural commitment or a change to a settled baseline; a technology appearing in a current-state diagram does not make it mandatory. If a missing answer would change what users get or how an architecture boundary works, ask the owner before selecting a default.
 
 
-**Version**: 1.0.0
+**Version**: 1.1.0
