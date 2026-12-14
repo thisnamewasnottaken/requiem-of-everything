@@ -1,0 +1,27 @@
+# First principles and product outcomes
+
+**Status: owner interview in progress.** This page is the starting point for a future clean-room rebuild. Accepted product principles guide the rebuild; they do not authorize implementation constraints. The [current-state design](../architecture/README.md) and existing specs describe the shipped reference, not requirements for a successor.
+
+## First principles
+
+### P1 — Make classical music approachable through relationships (Accepted)
+
+> Requiem was created to make classical music approachable by showing the complex relationships among composers, time, major events, works and orchestration. It starts at a high level and supports progressive exploration as each answer creates deeper questions. Time is the stable organizing dimension; orchestra views ground a point in time and support comparisons across eras and composers.
+
+Recorded from the owner interview in [ADR-0002](../adr/0002-organize-progressive-exploration-around-time.md). Disconnected encyclopedic entries or orchestra views without historical context do not satisfy this principle.
+
+## Product outcomes
+
+### O1 — First two minutes: an evolving movement (Accepted)
+
+> Visitors should realize classical music is an evolving historical movement shaped across time and geography, not a fixed genre from one period like '80s music'.
+
+The two-minute target and takeaway are settled; how to measure comprehension and what device/input and audience guarantees apply are still open. See the [derived invariants and candidate acceptance scenarios](../specs/rebuild.md#outcomes-and-invariants).
+
+## Non-goals
+
+Pending. Record exclusions and the reason for each; distinguish “not in this rebuild” from “must never be required.”
+
+## From interview to specification
+
+Record confirmed answers here; leave unresolved questions in the [interview queue](../architecture/open-questions.md). Update the affected specs and acceptance criteria before coding. Make an explicit [ADR](../adr/README.md) for an architectural commitment or a change to a settled baseline; a technology appearing in a current-state diagram does not make it mandatory. If a missing answer would change what users get or how an architecture boundary works, ask the owner before selecting a default.

@@ -1,6 +1,6 @@
 # Requiem of Everything
 
-Requiem of Everything is an interactive guide to Western classical music. Explore composers and their works in historical context, see where instruments sit in an orchestra, and look up musical terms.
+Requiem of Everything is an interactive guide to Western classical music. Start with a historical overview and follow connections among composers, major events, works, and orchestration. Explore how orchestras differ across eras, or look up and listen to examples of musical terms.
 
 The repository contains two experiences, served side by side:
 
@@ -9,7 +9,7 @@ The repository contains two experiences, served side by side:
 | [`/`](http://localhost:5173/) | V2: follow composers' lives in Variations Through Time, listen to instrument samples in the Concert Hall, and hear examples of musical terms in the Lexicon. |
 | [`/legacy/v1/`](http://localhost:5173/legacy/v1/) | The original React app: pan and zoom the Timeline, search or compare composers, browse the Terms glossary, and explore orchestral instruments. |
 
-Both offer English (UK), Afrikaans, Spanish, French, and Polish. The React app uses TypeScript, React, Vite, Zustand for state, D3 for scales and positioning, and i18next for translations. The rebuild uses plain HTML, CSS, and JavaScript with Web Audio for sound. The core site does not require a backend or API keys.
+Both offer English (UK), Afrikaans, Spanish, French, and Polish. The core site does not require an account or API keys.
 
 ## Run locally
 
@@ -22,23 +22,6 @@ npm run dev
 
 Open [localhost:5173](http://localhost:5173/) for V2 or [localhost:5173/legacy/v1/](http://localhost:5173/legacy/v1/) for the original React app. If port 5173 is occupied, use the port Vite prints. Stop the server with **Ctrl+C**.
 
-## Build and check
+## Contributing and rebuilding
 
-| Command | What it does |
-| --- | --- |
-| `npm run build` | Compiles TypeScript and builds the site into `dist/`, including the static rebuild. |
-| `npm run type-check` | Checks TypeScript without producing build output. |
-| `npm run lint` | Lints JavaScript and TypeScript with ESLint. |
-| `npm run test:run` | Runs the Vitest unit and component tests once. |
-| `npm run test:e2e` | Builds the site and checks both routes in Chromium. Install the browser first with `npx playwright install chromium`. |
-
-## Repository map
-
-| Path | Contents |
-| --- | --- |
-| [`src/`](src/) | React app, including components, hooks, stores, and tests. |
-| [`src/data/`](src/data/) and [`public/locales/`](public/locales/) | React app data and translation namespaces. |
-| [`public/`](public/) | Static V2 pages, shared code, audio samples, locale sources, and build and validation helpers. |
-| [`docs/`](docs/) | Feature and component specs, the rebuild comparison, and past PR notes. |
-
-Start with the [contribution guide](CONTRIBUTING.md), [project spec](PROJECT_SPEC.md), [architecture notes](ARCHITECTURE.md), [data schema](DATA_SCHEMA.md), or the [rebuild comparison](docs/rebuild/README.md). See [CHANGELOG.md](CHANGELOG.md) for changes and [LICENSE](LICENSE) for the repository license. The v2 home page credits separately licensed samples and other assets.
+See the [contribution guide](CONTRIBUTING.md) for build and test commands, [system design](docs/architecture/README.md) for how the site works, and the [rebuild brief](docs/specs/rebuild.md) for the spec-driven workflow. The [changelog](CHANGELOG.md) records releases and [LICENSE](LICENSE) covers the repository. V2 Home credits separately licensed audio samples and other assets.

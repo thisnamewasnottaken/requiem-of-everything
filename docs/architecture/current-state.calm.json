@@ -1,0 +1,271 @@
+{
+  "$schema": "https://calm.finos.org/release/1.2/meta/calm.json",
+  "metadata": {
+    "scope": "Descriptive snapshot of the shipped reference; no rebuild constraints are implied."
+  },
+  "nodes": [
+    {
+      "unique-id": "visitor",
+      "node-type": "actor",
+      "name": "Site visitor",
+      "description": "Explores Western classical music using a browser."
+    },
+    {
+      "unique-id": "pages",
+      "node-type": "system",
+      "name": "GitHub Pages static origin",
+      "description": "Serves one dist artifact, at root or a configured subpath."
+    },
+    {
+      "unique-id": "v2",
+      "node-type": "webclient",
+      "name": "Static V2",
+      "description": "Home, Variations Through Time, Concert Hall and Lexicon; HTML, CSS, JavaScript and browser graphics/audio.",
+      "metadata": {
+        "repository-paths": "public/"
+      }
+    },
+    {
+      "unique-id": "v1",
+      "node-type": "webclient",
+      "name": "Original React app",
+      "description": "Original timeline, comparison, composition, terminology and orchestra features.",
+      "metadata": {
+        "repository-paths": "legacy/v1/; src/"
+      }
+    },
+    {
+      "unique-id": "aliases",
+      "node-type": "webclient",
+      "name": "V2 compatibility pages",
+      "description": "Redirect old /v2/ URLs to V2, preserving query and fragment.",
+      "metadata": {
+        "repository-paths": "public/v2/"
+      }
+    },
+    {
+      "unique-id": "v2-content",
+      "node-type": "data-asset",
+      "name": "V2 content and media",
+      "description": "V2 datasets, script locale bundles and first-party audio samples.",
+      "metadata": {
+        "repository-paths": "public/common/; public/locales-src/; public/samples/"
+      }
+    },
+    {
+      "unique-id": "v1-content",
+      "node-type": "data-asset",
+      "name": "V1 content and locales",
+      "description": "JSON data built into V1 and locale namespaces served as files.",
+      "metadata": {
+        "repository-paths": "src/data/; public/locales/"
+      }
+    },
+    {
+      "unique-id": "browser-storage",
+      "node-type": "data-asset",
+      "name": "Same-origin browser storage",
+      "description": "V1 and V2 share i18nextLng. V2 has separate sound and graphics notice preferences."
+    },
+    {
+      "unique-id": "google-fonts",
+      "node-type": "service",
+      "name": "Google Fonts",
+      "description": "Optional fonts requested by shared V2 CSS."
+    },
+    {
+      "unique-id": "soundfonts",
+      "node-type": "service",
+      "name": "MusyngKite soundfonts",
+      "description": "Hosted fallback patches for V2 Web Audio."
+    },
+    {
+      "unique-id": "spotify",
+      "node-type": "service",
+      "name": "Spotify",
+      "description": "On-demand public embeds; search links are available as a fallback."
+    },
+    {
+      "unique-id": "wikipedia",
+      "node-type": "service",
+      "name": "Wikipedia",
+      "description": "Optional article and biography enrichment for V1."
+    }
+  ],
+  "relationships": [
+    {
+      "unique-id": "visitor-explores-site",
+      "description": "Site visitors open V2, V1 or a compatibility URL.",
+      "relationship-type": {
+        "interacts": {
+          "actor": "visitor",
+          "nodes": [
+            "v2",
+            "v1",
+            "aliases"
+          ]
+        }
+      }
+    },
+    {
+      "unique-id": "v2-to-pages",
+      "description": "Loads static HTML, JS, CSS and local assets.",
+      "relationship-type": {
+        "connects": {
+          "source": {
+            "node": "v2"
+          },
+          "destination": {
+            "node": "pages"
+          }
+        }
+      },
+      "protocol": "HTTPS"
+    },
+    {
+      "unique-id": "v1-to-pages",
+      "description": "Loads the legacy entry, bundled JS/CSS and locale files.",
+      "relationship-type": {
+        "connects": {
+          "source": {
+            "node": "v1"
+          },
+          "destination": {
+            "node": "pages"
+          }
+        }
+      },
+      "protocol": "HTTPS"
+    },
+    {
+      "unique-id": "aliases-to-v2",
+      "description": "Redirects with the original query string and fragment.",
+      "relationship-type": {
+        "connects": {
+          "source": {
+            "node": "aliases"
+          },
+          "destination": {
+            "node": "v2"
+          }
+        }
+      }
+    },
+    {
+      "unique-id": "v2-to-v2-content",
+      "description": "Consumes V2-only data, locale scripts and audio.",
+      "relationship-type": {
+        "connects": {
+          "source": {
+            "node": "v2"
+          },
+          "destination": {
+            "node": "v2-content"
+          }
+        }
+      }
+    },
+    {
+      "unique-id": "v1-to-v1-content",
+      "description": "Consumes V1-only data and locale namespaces.",
+      "relationship-type": {
+        "connects": {
+          "source": {
+            "node": "v1"
+          },
+          "destination": {
+            "node": "v1-content"
+          }
+        }
+      }
+    },
+    {
+      "unique-id": "v2-to-browser-storage",
+      "description": "Reads and writes locale and V2 preferences.",
+      "relationship-type": {
+        "connects": {
+          "source": {
+            "node": "v2"
+          },
+          "destination": {
+            "node": "browser-storage"
+          }
+        }
+      }
+    },
+    {
+      "unique-id": "v1-to-browser-storage",
+      "description": "Reads and writes locale and V1 preferences.",
+      "relationship-type": {
+        "connects": {
+          "source": {
+            "node": "v1"
+          },
+          "destination": {
+            "node": "browser-storage"
+          }
+        }
+      }
+    },
+    {
+      "unique-id": "v2-to-google-fonts",
+      "description": "Fetches optional typography.",
+      "relationship-type": {
+        "connects": {
+          "source": {
+            "node": "v2"
+          },
+          "destination": {
+            "node": "google-fonts"
+          }
+        }
+      },
+      "protocol": "HTTPS"
+    },
+    {
+      "unique-id": "v2-to-soundfonts",
+      "description": "Fetches fallback audio patches.",
+      "relationship-type": {
+        "connects": {
+          "source": {
+            "node": "v2"
+          },
+          "destination": {
+            "node": "soundfonts"
+          }
+        }
+      },
+      "protocol": "HTTPS"
+    },
+    {
+      "unique-id": "v2-to-spotify",
+      "description": "Loads public embeds when requested.",
+      "relationship-type": {
+        "connects": {
+          "source": {
+            "node": "v2"
+          },
+          "destination": {
+            "node": "spotify"
+          }
+        }
+      },
+      "protocol": "HTTPS"
+    },
+    {
+      "unique-id": "v1-to-wikipedia",
+      "description": "Fetches optional article content.",
+      "relationship-type": {
+        "connects": {
+          "source": {
+            "node": "v1"
+          },
+          "destination": {
+            "node": "wikipedia"
+          }
+        }
+      },
+      "protocol": "HTTPS"
+    }
+  ]
+}

@@ -5,9 +5,15 @@ Follow the [README](README.md#run-locally) to get both experiences running. In y
 ## Workflow
 
 1. Start from `main` on a focused branch: `feat/<short-desc>`, `fix/<short-desc>`, or `docs/<short-desc>`. These are the conventions in the [repository's contributor instructions](.github/copilot-instructions.md#github-workflow--changelog).
-2. Before changing code, read and update the relevant [component](docs/specs/components/) or [feature](docs/specs/features/) spec. For new features, consult the [project spec](PROJECT_SPEC.md); for changes to architectural decisions, consult the [architecture notes](ARCHITECTURE.md). The [v2 spec](docs/specs/features/rebuild-v2.md) covers the static rebuild.
+2. Before changing code, read and update the relevant [component](docs/specs/components/) or [feature](docs/specs/features/) spec. Use the [feature template](docs/specs/feature-template.md) to specify outcomes, constraints, and acceptance scenarios. The [V2 spec](docs/specs/features/rebuild-v2.md) covers the current static site; the [project spec](PROJECT_SPEC.md) covers V1. For a clean-room rebuild, start at [first principles](docs/principles/README.md) and the [rebuild brief](docs/specs/rebuild.md). Ask the owner about unresolved choices rather than treating the reference implementation as a mandate.
 3. Add or update tests for behavior changes. For user-visible changes, add a [Keep a Changelog](https://keepachangelog.com/en/1.0.0/) entry under `[Unreleased]` in [CHANGELOG.md](CHANGELOG.md).
 4. Use imperative, area-prefixed commit messages, for example `timeline: add zoom-to-era shortcut`. Open a focused PR against `main`, link the relevant spec and any issue, and summarize what changed and how you tested it.
+
+## Architecture review
+
+For changes to system boundaries, runtime dependencies, deployment, data ownership, or other architectural decisions, add or update a [numbered ADR](docs/adr/README.md), update the [design and CALM model](docs/architecture/README.md) as applicable, and link the record in your PR. Do this even when the changed code is outside the paths checked automatically.
+
+The PR check requires a substantive numbered ADR addition or update for changes to principles, the model or design, dependency manifests, application entry and build/deployment boundaries, shared V2 runtime code and generators (not generated locale bundles), V1 data access, state, i18n or services, or the guard itself. It also covers adding/removing top-level V2 HTML routes and deleting decision records. For this policy, a guarded change with no architecture impact still needs a recorded disposition in an ADR; there is no label or PR-text bypass. Reviewers confirm the disposition is justified and the model and specs remain accurate. The repository administrator can make the **Architecture check** a required check on the default branch; the workflow alone does not configure GitHub rulesets.
 
 ## Verify before opening a PR
 
@@ -18,10 +24,14 @@ npm run lint
 npm run type-check
 npm run test:run
 npm run build
+npm run architecture:check
+npm run architecture:guard -- origin/main HEAD
 bash .githooks/pre-commit
 ```
 
 The [GitHub Pages workflow](.github/workflows/deploy.yml) runs type checking, the Vitest suite, and the build on pushes to `main`. Keep unit and component tests under `src/` as `*.test.ts`, `*.test.tsx`, `*.spec.ts`, or `*.spec.tsx`.
+
+`architecture:check` validates the CALM model and runs the drift guard's tests. `architecture:guard` compares committed changes from the base/head merge base, like a PR; fetch the latest target branch and commit your changes before running it. For browser acceptance, install Chromium with `npx playwright install chromium`, then run `npm run test:e2e`.
 
 The pre-commit script runs `npm run i18n:strict` first. By default it runs related Vitest tests when staged source or test-relevant config files match its filters. With `CI=true` or `PRECOMMIT_TEST_SCOPE=full`, it runs the full unit suite. The `hooks:install` npm script sets Git's hook path but does not make files executable. Since the checked-in hook is not executable, run it explicitly with Bash as shown above; do not assume Git ran it automatically.
 

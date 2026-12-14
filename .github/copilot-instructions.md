@@ -2,7 +2,7 @@
 
 ## Project Overview
 
-Interactive timeline of Western classical music (1400–1970). React 18 + TypeScript + Vite. Dark-themed, data-rich SPA — no backend. Composers, compositions, and historical events displayed on a zoomable/pannable horizontal timeline.
+Interactive guide to Western classical music. Static V2 is served at the site root; the original React app is served at `legacy/v1/`. See the [current-state design](../docs/architecture/README.md) for both. The React patterns below apply to V1, not to V2 or to a future clean-room rebuild.
 
 The default terminal is a bash terminal.
 
@@ -34,14 +34,12 @@ Do not skip to step 3. If there is no spec yet for the component or feature bein
 | New component           | Create `docs/specs/components/ComponentName.md` first                     |
 | Modifying a component   | Update its spec in `docs/specs/components/`                               |
 | New feature / behaviour | Update `docs/specs/features/` and `PROJECT_SPEC.md` milestones            |
-| API / store change      | Update `docs/specs/features/` and `ARCHITECTURE.md` if an ADR is affected |
+| Architectural change  | Update affected specs and the [design and CALM model](../docs/architecture/README.md) as applicable; record a [numbered ADR](../docs/adr/README.md) |
 | Any user-visible change | Update `CHANGELOG.md`                                                     |
 
 ### Source of truth hierarchy
 
-`PROJECT_SPEC.md` → `docs/specs/components/*.md` → `docs/specs/features/*.md` → code
-
-If code and spec disagree, the spec wins — fix the code, not the spec (unless the spec itself is being deliberately changed, in which case update the spec first, then the code).
+For a rebuild, start at the [first principles](../docs/principles/README.md) and [rebuild brief](../docs/specs/rebuild.md). Separate approved outcomes and accepted implementation decisions from descriptions of today's code. For changes to the current product, apply the relevant spec and approved decisions. Ask the owner about unresolved conflicts or outcomes instead of silently choosing an interpretation.
 
 ## Key Patterns
 
@@ -104,11 +102,11 @@ When adding new data sets, or entries to existing sets remember to add translati
 
 ## Localisation / i18n
 
-The app is fully localised in three languages: English (en-GB, default), French (fr-FR), and Afrikaans (af-ZA). i18next handles translations via the HTTP backend, loading JSON files from `public/locales/{lng}/{ns}.json`.
+V1 supports English (en-GB, default), French (fr-FR), Afrikaans (af-ZA), Spanish (es-ES) and Polish (pl-PL). i18next loads JSON files from `public/locales/{lng}/{ns}.json` via the HTTP backend. V2 uses [its own locale pipeline](../CONTRIBUTING.md#static-v2-).
 
 ### Rules
 
-- **Always translate new content.** When adding any user-facing string — UI labels, data definitions, descriptions — provide translations for all three supported languages in the same PR.
+- **Always translate new content.** When adding any user-facing string — UI labels, data definitions, descriptions — provide translations for all five supported languages in the same PR.
 - **UI strings** go in the `translation` namespace (`public/locales/{lng}/translation.json`). Use `t('section.key')` in components.
 - **Data content** (composer bios, composition descriptions, term definitions, instrument descriptions, etc.) goes in dedicated namespaces (`composers`, `compositions`, `events`, `eras`, `terms`, `instruments`). The data hooks in `src/hooks/useData.ts` merge base JSON from `src/data/` with translations using `useTranslation(namespace)`.
 - **Translation file structure**: Data namespace files use the entity `id` as the top-level key, with translatable field names nested inside:

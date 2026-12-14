@@ -2,7 +2,7 @@
 
 > An interactive timeline of classical music: composers, compositions, and the world that shaped them.
 
-The deployment root serves the [V2 rebuild](docs/specs/features/rebuild-v2.md), with its Home, Variations Through Time, Concert Hall and Lexicon. The original goals and milestones below describe the React app served under `legacy/v1/`. See [Architecture](ARCHITECTURE.md) for how both sites are built and deployed.
+The deployment root serves the [V2 rebuild](docs/specs/features/rebuild-v2.md), with its Home, Variations Through Time, Concert Hall and Lexicon. The original goals and milestones below describe the React app served under `legacy/v1/`. See [system design](docs/architecture/README.md) for both sites and the [rebuild brief](docs/specs/rebuild.md) for the next implementation.
 
 ## 1. Vision
 
@@ -99,14 +99,14 @@ Every feature begins as a specification (this document + component specs), not a
 ### 6.2 Workflow
 
 1. **Spec** → Write or update the spec for a feature in `docs/specs/`.
-2. **Test** → Write failing tests that validate the spec in `src/__tests__/`.
+2. **Test** → Write failing tests that validate the spec in the applicable Vitest or Playwright suite.
 3. **Implement** → Write the minimum code to make tests pass.
 4. **Review** → Verify against spec, refine, and complete the [UI acceptance checklist](CONTRIBUTING.md#ui-acceptance-checklist) for UI changes.
 5. **Document** → Update `CHANGELOG.md` and component docs.
 
 ### 6.3 Rebuilding
 
-The specs capture design intent. For current behavior, check the corresponding implementation and tests; planned features below are not available in the app.
+The [rebuild brief](docs/specs/rebuild.md) indexes the shipped reference and how to prepare standalone rebuild inputs. The project's [first principles and outcomes](docs/principles/README.md) determine what a successor must preserve. Planned features below are not available in the app.
 
 ## 7. AI Integration Architecture (Future-Ready)
 

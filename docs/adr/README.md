@@ -1,0 +1,13 @@
+# Architecture decision records
+
+Use [Markdown Architectural Decision Records (MADR)](https://adr.github.io/madr/). Architecture decisions need stable, reviewable records alongside the specs and model; implementation notes alone do not record the alternatives and trade-offs.
+
+- [ADR-0001: Adopt CALM and spec-driven change control](0001-adopt-calm-and-spec-driven-change-control.md) — Accepted (tooling and process).
+- [ADR-0002: Organize progressive exploration around time](0002-organize-progressive-exploration-around-time.md) — Accepted (product principle, no implementation commitment).
+- [ADR-001 through ADR-007](../../ARCHITECTURE.md#2-key-architecture-decisions) — Historical V1 decisions; their original IDs are unchanged. None constitutes a mandate for future rebuilds.
+
+## Make a decision
+
+1. Start from [the template](template.md) in a new `NNNN-short-title.md` file. Choose the next unused four-digit ID; keep that ID after merge and cross-link related specs, model nodes and principles.
+2. Record a **Proposed** decision and give reviewers the context, viable options, choice and downsides. Use **Accepted** only for a decision with explicit approval; a proposed implementation choice is not a rebuild constraint. Use **Rejected** for a declined proposal and **Superseded** when a later accepted decision replaces it; link both records. Do not rewrite an accepted trade-off in place.
+3. Architecture-sensitive changes need a real ADR addition or update in the PR. If a check is triggered but no boundary changes, record that explicit disposition and why in an applicable ADR or a new scoped record. A label, PR checkbox, deletion, template edit or filename-only change is not a substitute. Outside the automated paths, reviewers still require an ADR for architecture decisions.

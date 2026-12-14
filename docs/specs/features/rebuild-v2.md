@@ -1,5 +1,7 @@
 # Feature: Rebuild v2 (static site in `public/`)
 
+This spec describes the shipped V2 reference. See the [clean-room rebuild brief](../rebuild.md) for what remains to be settled before a future rebuild.
+
 ## Purpose
 V2 is a static HTML/CSS/JavaScript experience served at the application root (on GitHub Pages, `/requiem-of-everything/`). Vite copies `public/` into `dist/` without bundling the static files and builds the original React app at `/legacy/v1/` relative to that root. The old `/v2/` home and feature-page links redirect to the corresponding new URLs and retain their query strings and fragments.
 

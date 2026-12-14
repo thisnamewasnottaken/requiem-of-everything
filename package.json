@@ -14,6 +14,8 @@
     "test:ui": "vitest --ui",
     "test:e2e": "playwright test",
     "lint": "eslint .",
+    "architecture:check": "calm validate --architecture docs/architecture/current-state.calm.json --strict --format pretty && node --test .github/scripts/architecture-guard.test.mjs",
+    "architecture:guard": "node .github/scripts/architecture-guard.mjs",
     "type-check": "tsc --noEmit",
     "i18n:check": "node ./.github/skills/i18n-completeness/scripts/check-and-fill.mjs --check",
     "i18n:strict": "node ./.github/skills/i18n-completeness/scripts/check-and-fill.mjs --check --strict",
@@ -33,6 +35,7 @@
   },
   "devDependencies": {
     "@eslint/js": "^9.39.4",
+    "@finos/calm-cli": "1.35.0",
     "@playwright/test": "^1.59.1",
     "@testing-library/dom": "^10.4.1",
     "@testing-library/jest-dom": "^6.6.0",
