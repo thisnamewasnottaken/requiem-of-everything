@@ -30,7 +30,7 @@ Recorded in [ADR-0009](../../docs/adr/0009-provide-contextual-guidance-without-a
 
 ### D1 — Make the visual identity tactile, atmospheric and grounded (Accepted)
 
-Use layered natural textures, a warm earth-led palette and restrained cool accents for depth. Convey historical weight and cinematic scale without copying Dune imagery, typography or branding.
+Use layered natural textures, a warm earth-led palette and restrained cool accents for depth. Convey historical weight and cinematic scale with an original identity that does not borrow another franchise's imagery, typography or branding.
 
 ### D2 — Give motion weight and occasion (Accepted)
 
@@ -117,4 +117,4 @@ Pending. Record exclusions and the reason for each; distinguish “not in this r
 Record confirmed answers here; leave unresolved questions in the [interview queue](../../docs/architecture/open-questions.md). Update the affected specs and acceptance criteria before coding. Make an explicit [ADR](../../docs/adr/README.md) for an architectural commitment or a change to a settled baseline; a technology appearing in a current-state diagram does not make it mandatory. If a missing answer would change what users get or how an architecture boundary works, ask the owner before selecting a default.
 
 
-**Version**: 1.2.0
+**Version**: 1.2.1
