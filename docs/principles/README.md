@@ -10,6 +10,12 @@
 
 Recorded from the owner interview in [ADR-0002](../adr/0002-organize-progressive-exploration-around-time.md). Disconnected encyclopedic entries or orchestra views without historical context do not satisfy this principle.
 
+### P2 — Stage discoveries that reveal the evidence (Accepted)
+
+> Requiem began from a discussion of Verdi's Requiem, especially Dies Irae, and how Verdi treated it differently from other requiems. The product should stage classical music as surprising, interactive discovery with that sense of showmanship, rather than a textbook procession through famous composers. Spectacle must reveal relationships and evidence, never obscure them.
+
+Recorded in [ADR-0008](../adr/0008-use-showmanship-to-reveal-relationships.md). The Verdi discussion explains the product's origin; it does not mandate a particular opening, visual effect or audio asset.
+
 ## Product outcomes
 
 ### O1 — First two minutes: an evolving movement (Accepted)
