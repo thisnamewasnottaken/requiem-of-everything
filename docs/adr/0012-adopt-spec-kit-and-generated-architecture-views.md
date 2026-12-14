@@ -22,7 +22,9 @@ Accepted
 
 Supersede ADR-0001's tooling decision. Retain FINOS CALM 1.2 and MADR; adopt the official Spec Kit v0.16.5 generic integration for specs, plans, and tasks. Move accepted principles to its [canonical constitution](../../.specify/memory/constitution.md), keeping existing behavior specs as reference.
 
-CALM is the machine-readable architecture source. Use stable model IDs and topic metadata to link targeted specs and decisions. The lockfile-pinned CALM CLI's Docify generates a [short architecture index](../architecture/generated/index.md) and [trimmed arc42 documentation](../architecture/generated/arc42.md) with C4 context, container and runtime sequence views. All harnesses start at [AGENTS.md](../../AGENTS.md): constitution, index, relevant spec, decisions, then code.
+CALM is the machine-readable architecture source. Use stable model IDs and topic metadata to link targeted specs and decisions. The lockfile-pinned CALM CLI's Docify and repository generator produce the [architecture index](../architecture/generated/index.md) and [arc42 reference](../architecture/generated/arc42.md). The original scope was a trimmed arc42 with context, container and runtime views; the accepted updates below expand the diagrams and cover all twelve arc42 sections. All harnesses start at [AGENTS.md](../../AGENTS.md): constitution, index, relevant spec, decisions, then code.
+
+The post-merge documentation pass aligns the rebuild spec with accepted ADRs and corrects references to shipped behavior and generated docs. It introduces no architecture or scope decision: the model, runtime and deployment boundaries, and accepted rebuild baseline are unchanged.
 
 ## Consequences
 

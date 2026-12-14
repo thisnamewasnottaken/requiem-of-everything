@@ -413,7 +413,9 @@ interface TimelineState {
 }
 ```
 
-## 7. AI Integration Types (Future)
+## 7. Historical V1 AI Integration Types
+
+These types describe the unused V1 wrapper, not a shipped API or a rebuild requirement. See the [historical API draft](docs/history/ai-contract.md) and [ADR-0007](docs/adr/0007-keep-core-bundled-and-user-services-user-owned.md) for the accepted service boundary.
 
 ```typescript
 /** Request to the AI service */

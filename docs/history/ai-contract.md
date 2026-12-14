@@ -8,7 +8,7 @@
 /api/ai/
 ```
 
-In development, Vite proxies `/api/ai` to `http://localhost:3001` by default. A future production integration would need a separately deployed backend or reverse proxy.
+For local V1 development, Vite proxies `/api/ai` to `http://localhost:3001` by default. The static Pages deployment does not run this proxy or expose these endpoints.
 
 ---
 

@@ -109,12 +109,12 @@ Major rebuild comparison evidence follows the [rebuild acceptance procedure](../
 
 Unit tests should include negative cases that verify these are NOT happening:
 
-- **No `innerHTML` / `dangerouslySetInnerHTML`** on user-facing or Wikipedia-sourced content without sanitization. The `WikipediaService` returns raw API data — always treat it as untrusted.
+- **No `innerHTML` / `dangerouslySetInnerHTML`** on user-facing or Wikipedia-sourced content without sanitization. Treat any external content as untrusted.
 - **No `eval()`, `Function()`, or dynamic script injection** anywhere.
 - **No secrets in client bundle** — do not put repository or maintainer credentials in `VITE_*` variables; Vite exposes them to the browser.
 - **External links must use `rel="noopener noreferrer"`** and `target="_blank"` together.
 
-When writing tests, include at least one `it('should not ...')` per component that handles external data (Wikipedia summaries, AI responses).
+When writing tests, include at least one `it('should not ...')` per component that handles external data.
 
 ## V1 help panel
 
@@ -122,5 +122,5 @@ V1's [Help Panel](../specs/components/HelpPanel.md) documents keyboard shortcuts
 
 ## External Services
 
-- **Wikipedia**: `src/services/WikipediaService.ts` — REST API with localStorage caching (24h TTL) and in-flight request deduplication. Uses `wikipediaSlug` field from entities.
+- **Wikipedia**: Shipped V1 opens outbound article links via [`getWikipediaUrl`](../../src/utils/wikipedia.ts). The cached REST helper is not wired into the UI.
 - **AI**: The unused V1 wrapper has a Vite development proxy in `vite.config.ts`; it is not a production service.

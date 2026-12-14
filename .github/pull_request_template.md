@@ -17,7 +17,7 @@
 ## Verification and evidence
 
 <!-- List tests, results, and manual checks. For docs-only changes, note the links or instructions checked. Include screenshots or other evidence where useful. -->
-<!-- Major rebuilds: link the before-and-after artifact, report tests, and obtain maintainer approval. Tests alone do not approve the rebuild. See specs/001-clean-room-rebuild/spec.md#rebuild-acceptance. -->
+<!-- Major rebuilds: link the before-and-after artifact and supporting test results. Include the frozen input-pack version, outcome matrix, compressed key screenshots, accessibility and performance results, deviations, questions, and the maintainer's explicit approval or rejection. Record any post-candidate source access and why it was needed for compatibility. Attach short recordings only for critical interactions that screenshots and tests cannot prove; never commit or deploy them. Tests alone do not approve the rebuild. See specs/001-clean-room-rebuild/spec.md#rebuild-acceptance and specs/001-clean-room-rebuild/plan.md#source-access. -->
 
 ## UI acceptance
 
