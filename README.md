@@ -6,7 +6,7 @@ Requiem of Everything is an interactive guide to Western classical music. Follow
 
 ![Concert Hall screenshot showing the cello selected on an orchestral seating plan.](docs/rebuild/screenshots/new-hall-cello.png)
 
-Requiem started with a question: what did Verdi do differently with the *Dies Irae* in his *Requiem*? The site invites you to follow questions like that at your own pace and discover how classical music has changed across centuries and places. That approach comes from the project's [first principles](.specify/memory/constitution.md).
+Requiem began with a discussion of Verdi’s *Dies Irae* and the lack of a good way to see how his *Requiem* fit its time, differed from other requiems and works of the period, and stood apart from his own earlier music. The site invites you to follow questions like that at your own pace, whether you’re new to classical music or already know it well. That approach comes from the project’s [first principles](.specify/memory/constitution.md).
 
 ## What to explore
 

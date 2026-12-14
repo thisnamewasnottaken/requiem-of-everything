@@ -14,7 +14,11 @@ Recorded from the owner interview in [ADR-0002](../../docs/adr/0002-organize-pro
 
 > Requiem began from a discussion of Verdi's Requiem, especially Dies Irae, and how Verdi treated it differently from other requiems. The product should stage classical music as surprising, interactive discovery with that sense of showmanship, rather than a textbook procession through famous composers. Spectacle must reveal relationships and evidence, never obscure them.
 
-Recorded in [ADR-0008](../../docs/adr/0008-use-showmanship-to-reveal-relationships.md). The Verdi discussion explains the product's origin; it does not mandate a particular opening, visual effect or audio asset.
+The owner clarified the problem behind that discussion:
+
+> Yes, it started with Verdi's Dies Irae as a discussion point. The bigger story is that there were no real good resources to show visually what was going on at the same time, and how it was different from other requiems or works at the same time or even THAT it was different from Verdi's other works and really an odd choice to tackle a requiem based on his previous works. The additional challenge was making this accessible to people unfamiliar with classical music and rich enough for people who have deep knowledge at the same time.
+
+Make the historical context and musical contrasts visible. Let newcomers understand why a choice stands out without prior knowledge, while knowledgeable listeners can follow the same comparison into its details and evidence. See [ADR-0008](../../docs/adr/0008-use-showmanship-to-reveal-relationships.md) and the [derived acceptance criteria](../../specs/001-clean-room-rebuild/spec.md#outcomes-and-invariants). The Verdi example does not mandate a particular opening, visual effect or audio asset.
 
 ### P3 — Put exploration before instruction (Accepted)
 
@@ -113,4 +117,4 @@ Pending. Record exclusions and the reason for each; distinguish “not in this r
 Record confirmed answers here; leave unresolved questions in the [interview queue](../../docs/architecture/open-questions.md). Update the affected specs and acceptance criteria before coding. Make an explicit [ADR](../../docs/adr/README.md) for an architectural commitment or a change to a settled baseline; a technology appearing in a current-state diagram does not make it mandatory. If a missing answer would change what users get or how an architecture boundary works, ask the owner before selecting a default.
 
 
-**Version**: 1.1.0
+**Version**: 1.2.0
