@@ -37,3 +37,5 @@ GitHub's Mermaid C4 renderer produced overlapping lines and labels in the contai
 ## Accepted arc42 coverage update
 
 Generate all twelve arc42 sections so the document explains the system beyond topology, including data architecture, cross-cutting concepts, quality requirements and risks. CALM remains the machine-readable topology; the template describes the shipped design separately from rebuild requirements. Generate the core data inventory from the bundled records and sample manifest, and the decision summaries from the ADR index. The same drift check covers these inputs without introducing a second model or a production dependency.
+
+The drift check compares generated Markdown content without treating a checkout's LF or CRLF line endings as a content change. Arc42 renders with LF so inserted sections and the surrounding template use the same line endings.

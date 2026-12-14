@@ -15,6 +15,8 @@ test("detects modified, stale and missing generated docs", (t) => {
   mkdirSync(generated);
   for (const folder of [expected, generated]) writeFileSync(join(folder, "index.md"), "# Architecture\n");
   assert.deepEqual(findDrift(expected, generated), []);
+  writeFileSync(join(expected, "index.md"), "# Architecture\r\n");
+  assert.deepEqual(findDrift(expected, generated), []);
   writeFileSync(join(expected, "index.md"), "# Hand-edited\n");
   writeFileSync(join(expected, "obsolete.md"), "");
   writeFileSync(join(generated, "arc42.md"), "");
@@ -58,6 +60,11 @@ test("arc42 covers all twelve sections and dataset shape changes produce documen
   assert.equal(result.match(/^erDiagram$/gm).length, 3);
   assert.match(result, /LIFE_LINK }o\.\.o\| EVENT : references/);
   assert.match(result, /\[ADR-0015: .+\]\(\.\.\/\.\.\/adr\//);
+  const toCrlf = (text) => text.replace(/\r?\n/g, "\r\n");
+  const windowsResult = renderArc42(
+    toCrlf(template), model, (path) => toCrlf(source(path)), (path) => existsSync(new URL(path, root)), files,
+  );
+  assert.equal(windowsResult, result.replaceAll("\r\n", "\n"));
   const changed = render((path) => path === "src/data/events.json"
     ? JSON.stringify([...JSON.parse(source(path)), { id: "test-event", newField: "example" }])
     : source(path));

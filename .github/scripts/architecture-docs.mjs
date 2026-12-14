@@ -12,13 +12,15 @@ const architecture = join(root, "docs/architecture");
 const modelFile = join(architecture, "current-state.calm.json");
 const committed = join(architecture, "generated");
 
+const normalizeLineEndings = (text) => text.replaceAll("\r\n", "\n");
+
 export function findDrift(expected, generated) {
   const names = (dir) => existsSync(dir) ? readdirSync(dir) : [];
   return [...new Set([...names(expected), ...names(generated)])].sort().filter((name) => {
     const before = join(expected, name);
     const after = join(generated, name);
     return !existsSync(before) || !existsSync(after) ||
-      !readFileSync(before).equals(readFileSync(after));
+      normalizeLineEndings(readFileSync(before, "utf8")) !== normalizeLineEndings(readFileSync(after, "utf8"));
   });
 }
 
@@ -61,7 +63,7 @@ export function renderArc42(template, model, readSource, targetExists, adrFiles)
     if (template.split(marker).length !== 2) throw new Error(`Expected one ${section} marker in arc42.`);
     template = template.replace(marker, () => content);
   }
-  return template;
+  return normalizeLineEndings(template);
 }
 
 function main(mode) {
