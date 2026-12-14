@@ -11,6 +11,7 @@ Use [Markdown Architectural Decision Records (MADR)](https://adr.github.io/madr/
 - [ADR-0007: Keep core data bundled and user services user-owned](0007-keep-core-bundled-and-user-services-user-owned.md) — Accepted (data, persistence and inference boundaries).
 - [ADR-0008: Use showmanship to reveal relationships](0008-use-showmanship-to-reveal-relationships.md) — Accepted (emotional and interaction principle).
 - [ADR-0009: Provide contextual guidance without a required tour](0009-provide-contextual-guidance-without-a-required-tour.md) — Accepted (exploration and guidance principle).
+- [ADR-0010: Retain rebuilds at versioned legacy routes](0010-retain-rebuilds-at-versioned-legacy-routes.md) — Accepted (deployment and retirement policy).
 - [ADR-001 through ADR-007](../../ARCHITECTURE.md#2-key-architecture-decisions) — Historical V1 decisions; their original IDs are unchanged. None constitutes a mandate for future rebuilds.
 
 ## Make a decision

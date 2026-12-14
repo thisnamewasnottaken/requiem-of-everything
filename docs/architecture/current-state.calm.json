@@ -16,6 +16,13 @@
         "node": "pages",
         "requirement": "Use repository-bundled data for the core journey. Requiem must not store user data or host inference. Future login or saved-state data belongs in user-owned systems, and future AI inference must use a user-supplied provider or key.",
         "decision-record": "../adr/0007-keep-core-bundled-and-user-services-user-owned.md"
+      },
+      {
+        "id": "H3",
+        "status": "accepted",
+        "node": "pages",
+        "requirement": "Preserve the outgoing experience at /legacy/vN/ on each rebuild. Keep versions live until repository or GitHub Pages limits become material; retire the oldest deployed version through an ADR and preserve its source in a tagged release.",
+        "decision-record": "../adr/0010-retain-rebuilds-at-versioned-legacy-routes.md"
       }
     ]
   },

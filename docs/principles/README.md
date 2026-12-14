@@ -72,6 +72,12 @@ See [ADR-0006](../adr/0006-require-static-delivery-on-github-pages.md) and the [
 
 See [ADR-0007](../adr/0007-keep-core-bundled-and-user-services-user-owned.md). This sets a boundary for potential enhancements; it does not require adding accounts, saved state or AI.
 
+### H3 — Keep earlier rebuilds available for comparison (Accepted)
+
+> Each rebuild should preserve the previous experience at `/legacy/vN/` so visitors can compare how different model generations interpreted the same constitution. Default retirement rule: keep versions live until repository or GitHub Pages limits become material, then retire the oldest deployed version through an ADR while preserving its source in a tagged release.
+
+See [ADR-0010](../adr/0010-retain-rebuilds-at-versioned-legacy-routes.md) and the [rebuild handoff steps](../specs/rebuild.md).
+
 ## Non-goals
 
 Pending. Record exclusions and the reason for each; distinguish “not in this rebuild” from “must never be required.”
