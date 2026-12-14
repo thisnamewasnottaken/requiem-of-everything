@@ -36,6 +36,80 @@
         "adr": "docs/adr/0010-retain-rebuilds-at-versioned-legacy-routes.md"
       }
     ],
+    "diagram-views": [
+      {
+        "title": "C1 · System context",
+        "description": "Requiem serves the visitor through a browser. The services below the system are external, and none owns the core journey.",
+        "nodes": ["visitor", "requiem", "google-fonts", "soundfonts", "spotify", "wikipedia"],
+        "elements": [
+          { "id": "requiem", "name": "Requiem of Everything", "type": "Software system", "description": "Static exploration of classical music" }
+        ],
+        "links": [
+          ["visitor", "requiem"], ["requiem", "google-fonts"], ["requiem", "soundfonts"], ["requiem", "spotify"], ["requiem", "wikipedia"]
+        ]
+      },
+      {
+        "title": "C2 · Containers — delivery and routing",
+        "description": "The boundary groups the delivered system, not co-located processes. GitHub Pages serves files; the browser runs the two editions and compatibility redirects.",
+        "boundary": { "name": "Requiem of Everything", "nodes": ["pages", "v2", "v1", "aliases"] },
+        "nodes": ["aliases", "v2", "v1", "pages"],
+        "relationships": ["aliases-to-v2", "v2-to-pages", "v1-to-pages"]
+      },
+      {
+        "title": "C2 · Containers — content and preferences",
+        "description": "Each edition has its own content. The editions share the locale preference in same-origin browser storage, not a user-data backend.",
+        "nodes": ["v2", "v1", "v2-content", "browser-storage", "v1-content"],
+        "relationships": ["v2-to-v2-content", "v2-to-browser-storage", "v1-to-browser-storage", "v1-to-v1-content"]
+      },
+      {
+        "title": "C3 · Components — Static V2",
+        "description": "The four pages are independent documents, not React routes. Only selected dependencies are shown; the Hall and Lexicon also share the audio engine.",
+        "container": "v2",
+        "nodes": ["v2-home", "v2-river", "v2-hall", "v2-lexicon", "v2-shared"],
+        "elements": [
+          { "id": "v2-home", "name": "Home", "type": "Page", "description": "Entry scene and navigation", "path": "public/index.html" },
+          { "id": "v2-river", "name": "Variations Through Time", "type": "Page", "description": "Timeline and composer life cards", "path": "public/river.html" },
+          { "id": "v2-hall", "name": "Concert Hall", "type": "Page", "description": "Orchestra layout and audio", "path": "public/hall.html" },
+          { "id": "v2-lexicon", "name": "Lexicon", "type": "Page", "description": "Terms and listening examples", "path": "public/terms.html" },
+          { "id": "v2-shared", "name": "Shared browser modules", "type": "JavaScript", "description": "Content, locale, graphics and sound", "path": "public/common/" }
+        ],
+        "links": [
+          ["v2-home", "v2-river"], ["v2-home", "v2-hall"], ["v2-home", "v2-lexicon"],
+          ["v2-river", "v2-shared"], ["v2-hall", "v2-shared"], ["v2-lexicon", "v2-shared"]
+        ]
+      },
+      {
+        "title": "C3 · Components — Original React app",
+        "description": "The shell switches views. The timeline reads Zustand state and localized bundled content through React hooks. The diagram omits support panels for readability.",
+        "container": "v1",
+        "nodes": ["v1-shell", "v1-timeline", "v1-terms", "v1-orchestra", "v1-state", "v1-data"],
+        "elements": [
+          { "id": "v1-shell", "name": "App shell", "type": "React component", "description": "View switching and shared controls", "path": "src/App.tsx" },
+          { "id": "v1-timeline", "name": "Timeline", "type": "React component", "description": "Timeline layers and viewport", "path": "src/components/Timeline/Timeline.tsx" },
+          { "id": "v1-terms", "name": "Terms", "type": "React component", "description": "Browse musical terms", "path": "src/components/TermExplorer/TermExplorer.tsx" },
+          { "id": "v1-orchestra", "name": "Orchestra", "type": "React component", "description": "Explore the orchestra", "path": "src/components/OrchestraExplorer/OrchestraExplorer.tsx" },
+          { "id": "v1-state", "name": "View state", "type": "Zustand stores", "description": "Viewport, selection, filters and comparison", "path": "src/stores/" },
+          { "id": "v1-data", "name": "Data hooks", "type": "React hooks", "description": "Overlay i18n on bundled JSON", "path": "src/hooks/useData.ts" }
+        ],
+        "links": [
+          ["v1-shell", "v1-timeline"], ["v1-shell", "v1-terms"], ["v1-shell", "v1-orchestra"],
+          ["v1-timeline", "v1-state"], ["v1-timeline", "v1-data"]
+        ]
+      },
+      {
+        "title": "C4 · Code — composer selection in Variations Through Time",
+        "description": "This code view covers the core transition from search to a life card: it crosses URL state, data validation, DOM detail and canvas rendering. These are functions within one page, not deployable components; the diagram omits incidental helpers.",
+        "container": "v2-river",
+        "nodes": ["river-choose", "river-life", "river-events", "river-seis"],
+        "elements": [
+          { "id": "river-choose", "name": "chooseComposer(c)", "type": "Function", "description": "Checks the ID and sets the focus URL", "path": "public/river.html" },
+          { "id": "river-life", "name": "openLife(c)", "type": "Function", "description": "Sets focus and fills the life panel", "path": "public/river.html" },
+          { "id": "river-events", "name": "renderLifetimeEvents(c)", "type": "Function", "description": "Builds the event list", "path": "public/river.html" },
+          { "id": "river-seis", "name": "drawSeis(c)", "type": "Function", "description": "Draws the life arc on the next frame", "path": "public/river.html" }
+        ],
+        "links": [["river-choose", "river-life"], ["river-life", "river-events"], ["river-life", "river-seis"]]
+      }
+    ],
     "accepted-constraints": [
       {
         "id": "H1",
@@ -279,7 +353,6 @@
     {
       "unique-id": "v2-to-google-fonts",
       "description": "Fetches optional typography.",
-      "metadata": { "context-label": "Loads optional fonts" },
       "relationship-type": {
         "connects": {
           "source": {
@@ -295,7 +368,6 @@
     {
       "unique-id": "v2-to-soundfonts",
       "description": "Fetches fallback audio patches.",
-      "metadata": { "context-label": "Loads fallback audio patches" },
       "relationship-type": {
         "connects": {
           "source": {
@@ -311,7 +383,6 @@
     {
       "unique-id": "v2-to-spotify",
       "description": "Loads public embeds when requested.",
-      "metadata": { "context-label": "Loads public embeds on demand" },
       "relationship-type": {
         "connects": {
           "source": {
@@ -327,7 +398,6 @@
     {
       "unique-id": "v1-to-wikipedia",
       "description": "Links to articles; the visitor opens them outside the site.",
-      "metadata": { "context-label": "Links to Wikipedia articles" },
       "relationship-type": {
         "connects": {
           "source": {

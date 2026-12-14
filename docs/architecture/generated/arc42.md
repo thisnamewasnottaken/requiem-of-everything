@@ -18,73 +18,198 @@ Snapshot of the shipped reference. Only the explicitly accepted constraints belo
 | `H2` (`pages`) | Use repository-bundled data for the core journey. Requiem must not store user data or host inference. Future login or saved-state data belongs in user-owned systems, and future AI inference must use a user-supplied provider or key. | [ADR](../../adr/0007-keep-core-bundled-and-user-services-user-owned.md) |
 | `H3` (`pages`) | Preserve the outgoing experience at /legacy/vN/ on each rebuild. Keep versions live until repository or GitHub Pages limits become material; retire the oldest deployed version through an ADR and preserve its source in a tagged release. | [ADR](../../adr/0010-retain-rebuilds-at-versioned-legacy-routes.md) |
 
-## 3. Context and scope — C4 system context
+## 3. Context and scope
+
+### C1 · System context
+
+Requiem serves the visitor through a browser. The services below the system are external, and none owns the core journey.
 
 ```mermaid
-C4Context
-  Person(visitor, "Site visitor", "Explores classical music in a browser")
-  System(requiem, "Requiem of Everything", "Static site and browser experiences")
-  Rel(visitor, requiem, "Explores the current or an earlier edition")
-  System_Ext(google-fonts, "Google Fonts", "Optional fonts requested by shared V2 CSS.")
-  System_Ext(soundfonts, "MusyngKite soundfonts", "Hosted fallback patches for V2 Web Audio.")
-  System_Ext(spotify, "Spotify", "On-demand public embeds; search links are available as a fallback.")
-  System_Ext(wikipedia, "Wikipedia", "External destination for V1 article links.")
-  Rel(requiem, google-fonts, "Loads optional fonts")
-  Rel(requiem, soundfonts, "Loads fallback audio patches")
-  Rel(requiem, spotify, "Loads public embeds on demand")
-  Rel(requiem, wikipedia, "Links to Wikipedia articles")
+---
+config: {"theme":"base","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":36,"padding":12,"diagramPadding":12},"themeVariables":{"fontFamily":"Georgia, serif","fontSize":"15px","lineColor":"#8f7150"}}
+---
+flowchart TD
+  n_visitor["<b>Site visitor</b><br/>[Person]<br/>Explores Western classical<br/>music using a browser."]:::actor
+  n_requiem["<b>Requiem of Everything</b><br/>[Software system]<br/>Static exploration of<br/>classical music"]:::core
+  n_google_fonts["<b>Google Fonts</b><br/>[External system]<br/>Optional fonts requested by<br/>shared V2 CSS."]:::external
+  n_soundfonts["<b>MusyngKite soundfonts</b><br/>[External system]<br/>Hosted fallback patches for<br/>V2 Web Audio."]:::external
+  n_spotify["<b>Spotify</b><br/>[External system]<br/>On-demand public embeds;<br/>search links are available as<br/>a fallback."]:::external
+  n_wikipedia["<b>Wikipedia</b><br/>[External system]<br/>External destination for V1<br/>article links."]:::external
+  n_visitor --> n_requiem
+  n_requiem --> n_google_fonts
+  n_requiem --> n_soundfonts
+  n_requiem --> n_spotify
+  n_requiem --> n_wikipedia
+  classDef core fill:#14100d,stroke:#c9a55c,color:#e6d8bd,stroke-width:2px;
+  classDef actor fill:#61452c,stroke:#8f7150,color:#fff8ea,stroke-width:2px;
+  classDef external fill:#26343f,stroke:#a9c4ff,color:#e0eaff,stroke-width:2px;
+  linkStyle default stroke:#8f7150,stroke-width:2px;
 ```
 
-## 5. Building blocks — C4 container view
+## 5. Building blocks
 
-The boundary contains Requiem's delivered apps, resources and browser preferences. The browser runs the apps; GitHub Pages only serves files.
+These diagrams show selected dependencies. Refer to CALM for the complete model.
+
+### C2 · Containers — delivery and routing
+
+The boundary groups the delivered system, not co-located processes. GitHub Pages serves files; the browser runs the two editions and compatibility redirects.
 
 ```mermaid
-C4Container
-  Person(visitor, "Site visitor", "Uses a browser")
-  System_Boundary(requiem, "Requiem of Everything") {
-    Container(pages, "GitHub Pages static origin", "system", "Serves one dist artifact, at root or a configured subpath.")
-    Container(v2, "Static V2", "webclient", "Home, Variations Through Time, Concert Hall and Lexicon; HTML, CSS, JavaScript and browser graphics/audio.")
-    Container(v1, "Original React app", "webclient", "Original timeline, comparison, composition, terminology and orchestra features.")
-    Container(aliases, "V2 compatibility pages", "webclient", "Redirect old /v2/ URLs to V2, preserving query and fragment.")
-    Container(v2-content, "V2 content and media", "data-asset", "V2 datasets, script locale bundles and first-party audio samples.")
-    Container(v1-content, "V1 content and locales", "data-asset", "JSON data built into V1 and locale namespaces served as files.")
-    Container(browser-storage, "Same-origin browser storage", "data-asset", "V1 and V2 share i18nextLng. V2 has separate sound and graphics notice preferences.")
-  }
-  System_Ext(google-fonts, "Google Fonts", "Optional fonts requested by shared V2 CSS.")
-  System_Ext(soundfonts, "MusyngKite soundfonts", "Hosted fallback patches for V2 Web Audio.")
-  System_Ext(spotify, "Spotify", "On-demand public embeds; search links are available as a fallback.")
-  System_Ext(wikipedia, "Wikipedia", "External destination for V1 article links.")
-  Rel(visitor, v2, "Opens and explores the current edition.")
-  Rel(visitor, v1, "Opens the original edition directly.")
-  Rel(visitor, aliases, "Follows an older V2 link.")
-  Rel(v2, pages, "Loads static HTML, JS, CSS and local assets.", "HTTPS")
-  Rel(v1, pages, "Loads the legacy entry, bundled JS/CSS and locale files.", "HTTPS")
-  Rel(aliases, v2, "Redirects with the original query string and fragment.")
-  Rel(v2, v2-content, "Consumes V2-only data, locale scripts and audio.")
-  Rel(v1, v1-content, "Consumes V1-only data and locale namespaces.")
-  Rel(v2, browser-storage, "Reads and writes locale and V2 preferences.")
-  Rel(v1, browser-storage, "Reads and writes locale and V1 preferences.")
-  Rel(v2, google-fonts, "Fetches optional typography.", "HTTPS")
-  Rel(v2, soundfonts, "Fetches fallback audio patches.", "HTTPS")
-  Rel(v2, spotify, "Loads public embeds when requested.", "HTTPS")
-  Rel(v1, wikipedia, "Links to articles; the visitor opens them outside the site.", "HTTPS")
+---
+config: {"theme":"base","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":36,"padding":12,"diagramPadding":12},"themeVariables":{"fontFamily":"Georgia, serif","fontSize":"15px","lineColor":"#8f7150"}}
+---
+flowchart TD
+  subgraph scope["Requiem of Everything"]
+  n_pages["<b>GitHub Pages static origin</b><br/>[Static origin]<br/>Serves one dist artifact, at<br/>root or a configured subpath."]:::core
+  n_v2["<b>Static V2</b><br/>[Web client]<br/>Home, Variations Through<br/>Time, Concert Hall and<br/>Lexicon; HTML, CSS,<br/>JavaScript and browser<br/>graphics/audio."]:::core
+  n_v1["<b>Original React app</b><br/>[Web client]<br/>Original timeline,<br/>comparison, composition,<br/>terminology and orchestra<br/>features."]:::core
+  n_aliases["<b>V2 compatibility pages</b><br/>[Web client]<br/>Redirect old /v2/ URLs to V2,<br/>preserving query and<br/>fragment."]:::core
+  end
+  style scope fill:#fbf3e4,stroke:#8f7150,color:#14100d,stroke-width:1.5px;
+  n_aliases --> n_v2
+  n_v2 --> n_pages
+  n_v1 --> n_pages
+  classDef core fill:#14100d,stroke:#c9a55c,color:#e6d8bd,stroke-width:2px;
+  classDef actor fill:#61452c,stroke:#8f7150,color:#fff8ea,stroke-width:2px;
+  classDef external fill:#26343f,stroke:#a9c4ff,color:#e0eaff,stroke-width:2px;
+  linkStyle default stroke:#8f7150,stroke-width:2px;
 ```
+
+### C2 · Containers — content and preferences
+
+Each edition has its own content. The editions share the locale preference in same-origin browser storage, not a user-data backend.
+
+```mermaid
+---
+config: {"theme":"base","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":36,"padding":12,"diagramPadding":12},"themeVariables":{"fontFamily":"Georgia, serif","fontSize":"15px","lineColor":"#8f7150"}}
+---
+flowchart TD
+  n_v2["<b>Static V2</b><br/>[Web client]<br/>Home, Variations Through<br/>Time, Concert Hall and<br/>Lexicon; HTML, CSS,<br/>JavaScript and browser<br/>graphics/audio."]:::core
+  n_v1["<b>Original React app</b><br/>[Web client]<br/>Original timeline,<br/>comparison, composition,<br/>terminology and orchestra<br/>features."]:::core
+  n_v2_content["<b>V2 content and media</b><br/>[Data asset]<br/>V2 datasets, script locale<br/>bundles and first-party audio<br/>samples."]:::core
+  n_browser_storage["<b>Same-origin browser storage</b><br/>[Data asset]<br/>V1 and V2 share i18nextLng.<br/>V2 has separate sound and<br/>graphics notice preferences."]:::core
+  n_v1_content["<b>V1 content and locales</b><br/>[Data asset]<br/>JSON data built into V1 and<br/>locale namespaces served as<br/>files."]:::core
+  n_v2 --> n_v2_content
+  n_v2 --> n_browser_storage
+  n_v1 --> n_browser_storage
+  n_v1 --> n_v1_content
+  classDef core fill:#14100d,stroke:#c9a55c,color:#e6d8bd,stroke-width:2px;
+  classDef actor fill:#61452c,stroke:#8f7150,color:#fff8ea,stroke-width:2px;
+  classDef external fill:#26343f,stroke:#a9c4ff,color:#e0eaff,stroke-width:2px;
+  linkStyle default stroke:#8f7150,stroke-width:2px;
+```
+
+### C3 · Components — Static V2
+
+The four pages are independent documents, not React routes. Only selected dependencies are shown; the Hall and Lexicon also share the audio engine.
+
+```mermaid
+---
+config: {"theme":"base","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":36,"padding":12,"diagramPadding":12},"themeVariables":{"fontFamily":"Georgia, serif","fontSize":"15px","lineColor":"#8f7150"}}
+---
+flowchart TD
+  subgraph scope["Static V2"]
+  n_v2_home["<b>Home</b><br/>[Page]<br/>Entry scene and navigation"]:::core
+  n_v2_river["<b>Variations Through Time</b><br/>[Page]<br/>Timeline and composer life<br/>cards"]:::core
+  n_v2_hall["<b>Concert Hall</b><br/>[Page]<br/>Orchestra layout and audio"]:::core
+  n_v2_lexicon["<b>Lexicon</b><br/>[Page]<br/>Terms and listening examples"]:::core
+  n_v2_shared["<b>Shared browser modules</b><br/>[JavaScript]<br/>Content, locale, graphics and<br/>sound"]:::core
+  end
+  style scope fill:#fbf3e4,stroke:#8f7150,color:#14100d,stroke-width:1.5px;
+  n_v2_home --> n_v2_river
+  n_v2_home --> n_v2_hall
+  n_v2_home --> n_v2_lexicon
+  n_v2_river --> n_v2_shared
+  n_v2_hall --> n_v2_shared
+  n_v2_lexicon --> n_v2_shared
+  classDef core fill:#14100d,stroke:#c9a55c,color:#e6d8bd,stroke-width:2px;
+  classDef actor fill:#61452c,stroke:#8f7150,color:#fff8ea,stroke-width:2px;
+  classDef external fill:#26343f,stroke:#a9c4ff,color:#e0eaff,stroke-width:2px;
+  linkStyle default stroke:#8f7150,stroke-width:2px;
+```
+
+Source: [Home](../../../public/index.html) · [Variations Through Time](../../../public/river.html) · [Concert Hall](../../../public/hall.html) · [Lexicon](../../../public/terms.html) · [Shared browser modules](../../../public/common/).
+
+### C3 · Components — Original React app
+
+The shell switches views. The timeline reads Zustand state and localized bundled content through React hooks. The diagram omits support panels for readability.
+
+```mermaid
+---
+config: {"theme":"base","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":36,"padding":12,"diagramPadding":12},"themeVariables":{"fontFamily":"Georgia, serif","fontSize":"15px","lineColor":"#8f7150"}}
+---
+flowchart TD
+  subgraph scope["Original React app"]
+  n_v1_shell["<b>App shell</b><br/>[React component]<br/>View switching and shared<br/>controls"]:::core
+  n_v1_timeline["<b>Timeline</b><br/>[React component]<br/>Timeline layers and viewport"]:::core
+  n_v1_terms["<b>Terms</b><br/>[React component]<br/>Browse musical terms"]:::core
+  n_v1_orchestra["<b>Orchestra</b><br/>[React component]<br/>Explore the orchestra"]:::core
+  n_v1_state["<b>View state</b><br/>[Zustand stores]<br/>Viewport, selection, filters<br/>and comparison"]:::core
+  n_v1_data["<b>Data hooks</b><br/>[React hooks]<br/>Overlay i18n on bundled JSON"]:::core
+  end
+  style scope fill:#fbf3e4,stroke:#8f7150,color:#14100d,stroke-width:1.5px;
+  n_v1_shell --> n_v1_timeline
+  n_v1_shell --> n_v1_terms
+  n_v1_shell --> n_v1_orchestra
+  n_v1_timeline --> n_v1_state
+  n_v1_timeline --> n_v1_data
+  classDef core fill:#14100d,stroke:#c9a55c,color:#e6d8bd,stroke-width:2px;
+  classDef actor fill:#61452c,stroke:#8f7150,color:#fff8ea,stroke-width:2px;
+  classDef external fill:#26343f,stroke:#a9c4ff,color:#e0eaff,stroke-width:2px;
+  linkStyle default stroke:#8f7150,stroke-width:2px;
+```
+
+Source: [App shell](../../../src/App.tsx) · [Timeline](../../../src/components/Timeline/Timeline.tsx) · [Terms](../../../src/components/TermExplorer/TermExplorer.tsx) · [Orchestra](../../../src/components/OrchestraExplorer/OrchestraExplorer.tsx) · [View state](../../../src/stores/) · [Data hooks](../../../src/hooks/useData.ts).
+
+### C4 · Code — composer selection in Variations Through Time
+
+This code view covers the core transition from search to a life card: it crosses URL state, data validation, DOM detail and canvas rendering. These are functions within one page, not deployable components; the diagram omits incidental helpers.
+
+```mermaid
+---
+config: {"theme":"base","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":36,"padding":12,"diagramPadding":12},"themeVariables":{"fontFamily":"Georgia, serif","fontSize":"15px","lineColor":"#8f7150"}}
+---
+flowchart TD
+  subgraph scope["Variations Through Time"]
+  n_river_choose["<b>chooseComposer(c)</b><br/>[Function]<br/>Checks the ID and sets the<br/>focus URL"]:::core
+  n_river_life["<b>openLife(c)</b><br/>[Function]<br/>Sets focus and fills the life<br/>panel"]:::core
+  n_river_events["<b>renderLifetimeEvents(c)</b><br/>[Function]<br/>Builds the event list"]:::core
+  n_river_seis["<b>drawSeis(c)</b><br/>[Function]<br/>Draws the life arc on the<br/>next frame"]:::core
+  end
+  style scope fill:#fbf3e4,stroke:#8f7150,color:#14100d,stroke-width:1.5px;
+  n_river_choose --> n_river_life
+  n_river_life --> n_river_events
+  n_river_life --> n_river_seis
+  classDef core fill:#14100d,stroke:#c9a55c,color:#e6d8bd,stroke-width:2px;
+  classDef actor fill:#61452c,stroke:#8f7150,color:#fff8ea,stroke-width:2px;
+  classDef external fill:#26343f,stroke:#a9c4ff,color:#e0eaff,stroke-width:2px;
+  linkStyle default stroke:#8f7150,stroke-width:2px;
+```
+
+Source: [Page source](../../../public/river.html).
 
 ## 6. Runtime view — C4 dynamic diagrams
 
-The dynamic views use sequence notation. Participants are CALM node IDs from the container view; numbered messages come from CALM flow transitions.
+Read the numbered interactions top to bottom. Each step identifies its sender and recipient; the connectors show the order of the CALM transitions.
 
 ### Explore the current edition
 
 The visitor can enter from Home or open a view directly; the sequence illustrates one possible path, not a required tour. [Spec](../../../docs/specs/features/rebuild-v2.md)
 
 ```mermaid
-sequenceDiagram
-  autonumber
-  visitor ->> v2: Open Home
-  visitor ->> v2: Choose Variations Through Time and inspect a composer
-  visitor ->> v2: Follow navigation to the Concert Hall or Lexicon
+---
+config: {"theme":"base","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":36,"padding":12,"diagramPadding":12},"themeVariables":{"fontFamily":"Georgia, serif","fontSize":"15px","lineColor":"#8f7150"}}
+---
+flowchart TD
+  s0["<b>1. Site visitor → Static V2</b><br/>Open Home"]:::core
+  s1["<b>2. Site visitor → Static V2</b><br/>Choose Variations Through Time and<br/>inspect a composer"]:::core
+  s0 --> s1
+  s2["<b>3. Site visitor → Static V2</b><br/>Follow navigation to the Concert Hall<br/>or Lexicon"]:::core
+  s1 --> s2
+  classDef core fill:#14100d,stroke:#c9a55c,color:#e6d8bd,stroke-width:2px;
+  classDef actor fill:#61452c,stroke:#8f7150,color:#fff8ea,stroke-width:2px;
+  classDef external fill:#26343f,stroke:#a9c4ff,color:#e0eaff,stroke-width:2px;
+  linkStyle default stroke:#8f7150,stroke-width:2px;
 ```
 
 ### Load bundled content
@@ -92,11 +217,19 @@ sequenceDiagram
 Current pages use bundled data first; optional services are not on the core data path. [Spec](../../../docs/specs/features/rebuild-v2.md#data-and-translations)
 
 ```mermaid
-sequenceDiagram
-  autonumber
-  visitor ->> v2: Open a current page
-  v2 ->> pages: Load the page and its static assets
-  v2 ->> v2-content: Use bundled data, locale resources and local audio where available
+---
+config: {"theme":"base","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":36,"padding":12,"diagramPadding":12},"themeVariables":{"fontFamily":"Georgia, serif","fontSize":"15px","lineColor":"#8f7150"}}
+---
+flowchart TD
+  s0["<b>1. Site visitor → Static V2</b><br/>Open a current page"]:::core
+  s1["<b>2. Static V2 → GitHub Pages</b><br/>Load the page and its static assets"]:::core
+  s0 --> s1
+  s2["<b>3. Static V2 → V2 content and media</b><br/>Use bundled data, locale resources and<br/>local audio where available"]:::core
+  s1 --> s2
+  classDef core fill:#14100d,stroke:#c9a55c,color:#e6d8bd,stroke-width:2px;
+  classDef actor fill:#61452c,stroke:#8f7150,color:#fff8ea,stroke-width:2px;
+  classDef external fill:#26343f,stroke:#a9c4ff,color:#e0eaff,stroke-width:2px;
+  linkStyle default stroke:#8f7150,stroke-width:2px;
 ```
 
 ### Open the numbered legacy edition
@@ -104,11 +237,19 @@ sequenceDiagram
 The original edition at /legacy/v1/ has its own entry point, bundle and content. [Spec](../../../specs/001-clean-room-rebuild/spec.md#requirements)
 
 ```mermaid
-sequenceDiagram
-  autonumber
-  visitor ->> v1: Open /legacy/v1/ under the deployment base
-  v1 ->> pages: Load the legacy entry and bundled assets
-  v1 ->> v1-content: Use the original edition's own data and locale files
+---
+config: {"theme":"base","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":36,"padding":12,"diagramPadding":12},"themeVariables":{"fontFamily":"Georgia, serif","fontSize":"15px","lineColor":"#8f7150"}}
+---
+flowchart TD
+  s0["<b>1. Site visitor → React V1</b><br/>Open /legacy/v1/ under the deployment<br/>base"]:::core
+  s1["<b>2. React V1 → GitHub Pages</b><br/>Load the legacy entry and bundled<br/>assets"]:::core
+  s0 --> s1
+  s2["<b>3. React V1 → V1 content and locales</b><br/>Use the original edition's own data<br/>and locale files"]:::core
+  s1 --> s2
+  classDef core fill:#14100d,stroke:#c9a55c,color:#e6d8bd,stroke-width:2px;
+  classDef actor fill:#61452c,stroke:#8f7150,color:#fff8ea,stroke-width:2px;
+  classDef external fill:#26343f,stroke:#a9c4ff,color:#e0eaff,stroke-width:2px;
+  linkStyle default stroke:#8f7150,stroke-width:2px;
 ```
 
 ### Resolve an older V2 link
@@ -116,10 +257,17 @@ sequenceDiagram
 A /v2/ alias points to the corresponding current page, not the numbered legacy directory. [Spec](../../../docs/specs/features/rebuild-v2.md)
 
 ```mermaid
-sequenceDiagram
-  autonumber
-  visitor ->> aliases: Follow an older /v2/ link
-  aliases ->> v2: Redirect to the current page with its original query and fragment
+---
+config: {"theme":"base","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":36,"padding":12,"diagramPadding":12},"themeVariables":{"fontFamily":"Georgia, serif","fontSize":"15px","lineColor":"#8f7150"}}
+---
+flowchart TD
+  s0["<b>1. Site visitor → V2 aliases</b><br/>Follow an older /v2/ link"]:::core
+  s1["<b>2. V2 aliases → Static V2</b><br/>Redirect to the current page with its<br/>original query and fragment"]:::core
+  s0 --> s1
+  classDef core fill:#14100d,stroke:#c9a55c,color:#e6d8bd,stroke-width:2px;
+  classDef actor fill:#61452c,stroke:#8f7150,color:#fff8ea,stroke-width:2px;
+  classDef external fill:#26343f,stroke:#a9c4ff,color:#e0eaff,stroke-width:2px;
+  linkStyle default stroke:#8f7150,stroke-width:2px;
 ```
 
 ## 7. Deployment view

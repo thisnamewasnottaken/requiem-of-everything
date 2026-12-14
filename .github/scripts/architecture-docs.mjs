@@ -1,9 +1,10 @@
 import { execFileSync } from "node:child_process";
-import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync } from "node:fs";
+import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
+import { renderDiagrams } from "./architecture-docs-diagrams.mjs";
 
 const root = fileURLToPath(new URL("../..", import.meta.url));
 const architecture = join(root, "docs/architecture");
@@ -44,6 +45,11 @@ function main(mode) {
     const require = createRequire(import.meta.url);
     const calm = require.resolve("@finos/calm-cli");
     execFileSync(process.execPath, [calm, "docify", "-a", modelFile, "-d", join(architecture, "templates"), "-o", output], { stdio: "pipe" });
+    const arc42 = join(output, "arc42.md");
+    const marker = "<!-- CALM diagram views -->";
+    const template = readFileSync(arc42, "utf8");
+    if (template.split(marker).length !== 2) throw new Error("Expected one CALM diagram marker in arc42.");
+    writeFileSync(arc42, template.replace(marker, () => renderDiagrams(model, (path) => existsSync(join(root, path)))));
     const drift = findDrift(committed, output);
     if (mode === "--write") {
       mkdirSync(committed, { recursive: true });

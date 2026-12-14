@@ -29,3 +29,7 @@ CALM is the machine-readable architecture source. Use stable model IDs and topic
 - Change the model or templates, regenerate, and commit the output; CI validates CALM, rejects stale output, and requires an ADR for guarded changes.
 - Keep the Spec Kit CLI and generation entirely out of production. A particular AI agent, additional diagram workspace, or hosted documentation service is not required.
 - Generated views describe the shipped implementation unless they explicitly link accepted constraints. A green check does not establish product parity or approve a rebuild.
+
+## Accepted diagram presentation update
+
+GitHub's Mermaid C4 renderer produced overlapping lines and labels in the container view. Keep the C4 abstraction levels, but render with Mermaid flowcharts using explicit node types, compact dependency views and numbered flow steps instead of crowded edge labels. CALM metadata defines the component and selected code views, and generation checks them with the rest of arc42. Use a Requiem-derived palette with opaque node fills and colors that remain legible on both GitHub backgrounds. CALM and Docify remain the generation inputs; there is no new diagram runtime dependency in the repository.
