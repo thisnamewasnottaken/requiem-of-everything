@@ -1,12 +1,19 @@
 # Clean-room rebuild brief
 
-**Status: reference inventory and initial derived outcomes; detailed scope and acceptance pending the owner interview.** This is the input index for a future model, not a declaration that source-independent parity has already been achieved.
+**Status: reference inventory, initial derived outcomes, and accepted approval policy; detailed scope and evaluation protocol remain open.** This is the input index for a future model, not a declaration that source-independent parity has already been achieved.
 
 1. Read [first principles and outcomes](../principles/README.md). If a decision would change a user outcome or system boundary and the answer is not recorded, raise it in [open questions](../architecture/open-questions.md) before implementation.
 2. Use the inventory below to prepare a fixed input pack of approved specs, data, assets, and independent acceptance tests. Use the [system design and CALM model](../architecture/README.md) to distinguish current implementation from explicitly accepted rebuild constraints. Do not resolve gaps by copying production implementation.
 3. Before coding, trace each approved outcome to a [feature spec](feature-template.md), check that its data and dependency contracts can be implemented without reading current application code, and write or select acceptance tests. Resolve contradictions with the owner; do not silently promote old behavior or planned features to requirements.
-4. Report acceptance against the test matrix and list any remaining deviations or coverage gaps. Keep a versioned input pack and repeat the same evaluation for each model.
+4. Report results against the test matrix and list any remaining deviations or coverage gaps. Keep a versioned input pack and repeat the same evaluation for each model. Submit the [before-and-after artifact](#rebuild-acceptance) and obtain maintainer approval before promoting a major rebuild.
 5. Before promoting the rebuild to the application root, move the outgoing experience to the next numbered `/legacy/vN/` path relative to the deployment base and verify it still works alongside the rebuild. The current V2 experience moves to `/legacy/v2/` on the next rebuild; `/v2/` is a historical alias, not that legacy route. Keep previously deployed versions live unless the [retirement rule](../adr/0010-retain-rebuilds-at-versioned-legacy-routes.md) applies.
+
+## Rebuild acceptance
+
+- **Major rebuilds:** Include or link a before-and-after artifact in the PR that compares the outgoing experience and the proposed rebuild against the accepted outcomes. Submit automated test results as supporting evidence and obtain explicit maintainer approval. A green suite alone does not approve a rebuild, and a fundamentally different interface can be accepted if it preserves the outcomes.
+- **Minor fixes and additions:** Use focused tests for the affected behavior and normal review. The full comparison artifact is not required.
+
+[ADR-0011](../adr/0011-require-maintainer-approval-for-major-rebuilds.md) records the decision. [Q9](../architecture/open-questions.md) tracks the remaining artifact and evaluation details.
 
 ## Outcomes and invariants
 

@@ -78,6 +78,14 @@ See [ADR-0007](../adr/0007-keep-core-bundled-and-user-services-user-owned.md). T
 
 See [ADR-0010](../adr/0010-retain-rebuilds-at-versioned-legacy-routes.md) and the [rebuild handoff steps](../specs/rebuild.md).
 
+## Rebuild acceptance
+
+### A1 — Require comparison and maintainer approval for major rebuilds (Accepted)
+
+> A major rebuild requires a before-and-after artifact and maintainer approval. Automated tests support the decision but cannot approve a major rebuild alone because the interface may be fundamentally reinterpreted while preserving outcomes. Minor fixes and additions use focused tests and review without the full comparison artifact.
+
+See [ADR-0011](../adr/0011-require-maintainer-approval-for-major-rebuilds.md) and the [rebuild acceptance procedure](../specs/rebuild.md#rebuild-acceptance).
+
 ## Non-goals
 
 Pending. Record exclusions and the reason for each; distinguish “not in this rebuild” from “must never be required.”

@@ -25,6 +25,8 @@ Search the [existing issues](https://github.com/thisnamewasnottaken/requiem-of-e
 
 For a docs-only PR that doesn't change site behavior, use a `docs/` branch, check links and any changed instructions, and describe those checks in the PR. You don't need to update unrelated specs, add a changelog entry for a non-user-visible change, or run app tests or the UI checklist for prose-only edits.
 
+For a major rebuild, include a before-and-after artifact and obtain maintainer approval. Automated checks support that review but do not replace it. For minor fixes and additions, use focused tests and normal review without the full comparison artifact. See [rebuild acceptance](docs/specs/rebuild.md#rebuild-acceptance).
+
 ## Architecture review
 
 For changes to system boundaries, runtime dependencies, deployment, data ownership, or other architectural decisions, add or update a [numbered ADR](docs/adr/README.md), update the [design and CALM model](docs/architecture/README.md) as applicable, and link the record in your PR. Do this even when the changed code is outside the paths checked automatically.

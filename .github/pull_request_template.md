@@ -13,6 +13,8 @@
 
 <!-- Describe what you verified. For docs-only changes, note the links or instructions you checked. -->
 
+<!-- Major rebuilds: include or link the before-and-after artifact, report the supporting test results, and obtain maintainer approval. Passing checks alone do not approve a major rebuild. Minor fixes and additions use focused tests and normal review without the full artifact. See docs/specs/rebuild.md#rebuild-acceptance. -->
+
 ### UI acceptance (UI changes only)
 
 <!-- For UI changes, complete the checklist and include relevant tests or screenshots. Otherwise, mark this section N/A. -->
