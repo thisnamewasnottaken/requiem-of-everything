@@ -29,7 +29,7 @@ When `onStartTour` is provided, a "Take a Tour" button is shown below the panel 
 - Located between the panel header and the keyboard shortcuts section.
 - Full-width button with gold accent border (`--accent-gold-dim`), transparent background, and `--text-accent` text.
 - Hover: background becomes a subtle gold tint, border brightens to `--accent-gold`.
-- Label: `walkthrough.helpPanel.takeTour` (i18n key, all 3 languages supported).
+- Label: `walkthrough.helpPanel.takeTour` (i18n key, all 5 languages supported).
 
 ## Layout
 

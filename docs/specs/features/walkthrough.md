@@ -104,7 +104,7 @@ Steps 10–12 switch the active view to `"terms"` and then `"orchestra"` mid-tou
 ## i18n
 
 - All strings in `public/locales/{lng}/translation.json` under `walkthrough.*`.
-- 3 languages: en-GB, fr-FR, af-ZA.
+- 5 languages: en-GB, fr-FR, af-ZA, es-ES, pl-PL.
 
 ## Implementation
 
