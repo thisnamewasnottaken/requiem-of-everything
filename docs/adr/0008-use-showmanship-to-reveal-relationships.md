@@ -14,8 +14,8 @@ A textbook procession of famous composers provides order but does not invite the
 
 ## Decision outcome
 
-Follow [P2](../principles/README.md#p2--stage-discoveries-that-reveal-the-evidence-accepted). Stage surprising, interactive discovery; use showmanship to reveal musical or historical relationships and their evidence, never to obscure them.
+Follow [P2](../../.specify/memory/constitution.md#p2--stage-discoveries-that-reveal-the-evidence-accepted). Stage surprising, interactive discovery; use showmanship to reveal musical or historical relationships and their evidence, never to obscure them.
 
 ## Consequences
 
-Use the [derived rebuild criteria](../specs/rebuild.md#outcomes-and-invariants) to review what each discovery effect reveals and how visitors reach the facts and citations. This is not a decision about a specific animation, recording, interface layout, or placement of citations.
+Use the [derived rebuild criteria](../../specs/001-clean-room-rebuild/spec.md#outcomes-and-invariants) to review what each discovery effect reveals and how visitors reach the facts and citations. This is not a decision about a specific animation, recording, interface layout, or placement of citations.

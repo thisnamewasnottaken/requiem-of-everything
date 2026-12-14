@@ -14,8 +14,8 @@ A server-backed application would require operating application infrastructure. 
 
 ## Decision outcome
 
-Follow [H1](../principles/README.md#architecture-constraints): publish the application through GitHub Pages as static files, with application runtime logic in the browser. Do not require an operated application server or server-side runtime. Build-time generation does not change this runtime boundary.
+Follow [H1](../../.specify/memory/constitution.md#architecture-constraints): publish the application through GitHub Pages as static files, with application runtime logic in the browser. Do not require an operated application server or server-side runtime. Build-time generation does not change this runtime boundary.
 
 ## Consequences
 
-Verify the rebuild's deployable artifact and browser runtime against the [system design](../architecture/README.md#required-deployment-boundary) and [acceptance criteria](../specs/rebuild.md#outcomes-and-invariants). The framework, build tooling and deployment prefix are not decided here. [ADR-0007](0007-keep-core-bundled-and-user-services-user-owned.md) sets the additional data and service boundaries.
+Verify the rebuild's deployable artifact and browser runtime against the [system design](../architecture/README.md#required-deployment-boundary) and [acceptance criteria](../../specs/001-clean-room-rebuild/spec.md#outcomes-and-invariants). The framework, build tooling and deployment prefix are not decided here. [ADR-0007](0007-keep-core-bundled-and-user-services-user-owned.md) sets the additional data and service boundaries.

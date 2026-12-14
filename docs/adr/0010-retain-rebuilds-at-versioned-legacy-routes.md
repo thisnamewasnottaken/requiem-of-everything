@@ -14,8 +14,8 @@ Replacing each experience in place makes earlier interpretations unavailable to 
 
 ## Decision outcome
 
-Follow [H3](../principles/README.md#h3--keep-earlier-rebuilds-available-for-comparison-accepted). Each new rebuild takes over the application root and preserves the outgoing experience at its numbered `/legacy/vN/` route relative to the deployment base. Keep versions live by default until repository or GitHub Pages limits are material. Before retiring the oldest deployed version, record the decision and its reason in an ADR and preserve that version's source in a tagged release.
+Follow [H3](../../.specify/memory/constitution.md#h3--keep-earlier-rebuilds-available-for-comparison-accepted). Each new rebuild takes over the application root and preserves the outgoing experience at its numbered `/legacy/vN/` route relative to the deployment base. Keep versions live by default until repository or GitHub Pages limits are material. Before retiring the oldest deployed version, record the decision and its reason in an ADR and preserve that version's source in a tagged release.
 
 ## Consequences
 
-The [rebuild handoff](../specs/rebuild.md) includes publishing and verifying the outgoing version as well as the replacement. The deployed version paths are distinct from historical aliases such as `/v2/`. The retirement ADR should document the material constraint, affected version, and source tag; the threshold and handling of retired URLs are not decided here.
+The [rebuild handoff](../../specs/001-clean-room-rebuild/spec.md) includes publishing and verifying the outgoing version as well as the replacement. The deployed version paths are distinct from historical aliases such as `/v2/`. The retirement ADR should document the material constraint, affected version, and source tag; the threshold and handling of retired URLs are not decided here.

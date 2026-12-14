@@ -2,7 +2,9 @@
 
 ## Status
 
-Accepted
+Superseded
+
+Superseded by [ADR-0012](0012-adopt-spec-kit-and-generated-architecture-views.md), which retains CALM and MADR and adopts Spec Kit and generated architecture views.
 
 ## Context and problem statement
 
@@ -20,7 +22,7 @@ The repository already uses Markdown specs and embedded V1 decisions. It now nee
 
 ## Decision outcome
 
-Use CALM 1.2 JSON and a lockfile-pinned official CLI to validate the [current-state topology](../architecture/current-state.calm.json), thin [MADR records](README.md) for decisions, and the existing Markdown specs with a [feature template](../specs/feature-template.md) and [rebuild brief](../specs/rebuild.md). Use a PR check and human review to require a decision record for architecture-sensitive changes. Keep the [first principles](../principles/README.md) distinct from descriptive designs; this decision adopts tooling, not the current stack or a commitment that V1 or V2 must be rebuilt as implemented.
+Use CALM 1.2 JSON and a lockfile-pinned official CLI to validate the [current-state topology](../architecture/current-state.calm.json), thin [MADR records](README.md) for decisions, and the existing Markdown specs with a [feature template](../../.specify/templates/spec-template.md) and [rebuild brief](../../specs/001-clean-room-rebuild/spec.md). Use a PR check and human review to require a decision record for architecture-sensitive changes. Keep the [first principles](../../.specify/memory/constitution.md) distinct from descriptive designs; this decision adopts tooling, not the current stack or a commitment that V1 or V2 must be rebuilt as implemented.
 
 ## Consequences
 

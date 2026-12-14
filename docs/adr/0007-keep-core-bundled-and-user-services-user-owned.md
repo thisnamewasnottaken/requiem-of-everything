@@ -14,7 +14,7 @@ A remotely supplied core corpus would make exploration depend on a separate serv
 
 ## Decision outcome
 
-Follow [H2](../principles/README.md#architecture-constraints): serve the full core journey with repository-bundled data, store no user data in Requiem hosting and provide no Requiem-hosted inference. If login or saved state is added, its data must live in a user-owned system, such as the visitor's own Google account. If AI tooling is added, inference must use a user-supplied provider or key.
+Follow [H2](../../.specify/memory/constitution.md#architecture-constraints): serve the full core journey with repository-bundled data, store no user data in Requiem hosting and provide no Requiem-hosted inference. If login or saved state is added, its data must live in a user-owned system, such as the visitor's own Google account. If AI tooling is added, inference must use a user-supplied provider or key.
 
 ## Consequences
 

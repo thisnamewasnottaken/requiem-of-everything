@@ -2,7 +2,7 @@
 
 > An interactive timeline of classical music: composers, compositions, and the world that shaped them.
 
-The deployment root serves the [V2 rebuild](docs/specs/features/rebuild-v2.md), with its Home, Variations Through Time, Concert Hall and Lexicon. The original goals and milestones below describe the React app served under `legacy/v1/`. See [system design](docs/architecture/README.md) for both sites and the [rebuild brief](docs/specs/rebuild.md) for the next implementation.
+The deployment root serves the [V2 rebuild](docs/specs/features/rebuild-v2.md), with its Home, Variations Through Time, Concert Hall and Lexicon. The original goals and milestones below describe the React app served under `legacy/v1/`. See [system design](docs/architecture/README.md) for both sites and the [rebuild brief](specs/001-clean-room-rebuild/spec.md) for the next implementation.
 
 ## 1. Vision
 
@@ -106,7 +106,7 @@ Every feature begins as a specification (this document + component specs), not a
 
 ### 6.3 Rebuilding
 
-The [rebuild brief](docs/specs/rebuild.md) indexes the shipped reference and how to prepare standalone rebuild inputs. The project's [first principles and outcomes](docs/principles/README.md) determine what a successor must preserve. Planned features below are not available in the app.
+The [rebuild brief](specs/001-clean-room-rebuild/spec.md) indexes the shipped reference and how to prepare standalone rebuild inputs. The project's [first principles and outcomes](.specify/memory/constitution.md) determine what a successor must preserve. Planned features below are not available in the app.
 
 ## 7. AI Integration Architecture (Future-Ready)
 

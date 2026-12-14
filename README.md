@@ -6,7 +6,7 @@ Requiem of Everything is an interactive guide to Western classical music. Follow
 
 ![Concert Hall screenshot showing the cello selected on an orchestral seating plan.](docs/rebuild/screenshots/new-hall-cello.png)
 
-Requiem started with a question: what did Verdi do differently with the *Dies Irae* in his *Requiem*? The site invites you to follow questions like that at your own pace and discover how classical music has changed across centuries and places. That approach comes from the project's [first principles](docs/principles/README.md).
+Requiem started with a question: what did Verdi do differently with the *Dies Irae* in his *Requiem*? The site invites you to follow questions like that at your own pace and discover how classical music has changed across centuries and places. That approach comes from the project's [first principles](.specify/memory/constitution.md).
 
 ## What to explore
 
@@ -26,8 +26,8 @@ The current experience opens at the site's root. Each rebuild preserves the prev
 
 Start with the [contribution guide](CONTRIBUTING.md) to report an issue, propose a change, or find build and test commands. For deeper work:
 
-- **Architecture:** [System design and architecture model](docs/architecture/README.md) · [Original app architecture](ARCHITECTURE.md) · [Decision records and process](docs/adr/README.md)
-- **Specifications:** [Current experience](docs/specs/features/rebuild-v2.md) · [Rebuild brief](docs/specs/rebuild.md)
+- **Architecture:** [Architecture index](docs/architecture/generated/index.md) · [System diagrams](docs/architecture/generated/arc42.md) · [Decision records](docs/adr/README.md)
+- **Specifications:** [Spec Kit workflow](.specify/README.md) · [Current experience](docs/specs/features/rebuild-v2.md) · [Rebuild spec](specs/001-clean-room-rebuild/spec.md)
 
 ### Run locally
 

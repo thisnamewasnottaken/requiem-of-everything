@@ -1,0 +1,31 @@
+# Adopt Spec Kit and generated architecture views
+
+## Status
+
+Accepted
+
+## Context and problem statement
+
+[ADR-0001](0001-adopt-calm-and-spec-driven-change-control.md) adopted CALM and lightweight Markdown change control. Future full rebuilds need a repeatable specification, planning, and task workflow, while engineers need readable design views and agents need to find the smallest relevant slice without walking the whole repository.
+
+## Considered options
+
+| Option | Trade-off |
+| --- | --- |
+| Bespoke Markdown specs and architecture diagrams | Low tooling overhead, but each team has to reconstruct the workflow and maintain parallel copies of diagrams and relationships. |
+| [Structurizr DSL](https://docs.structurizr.com/dsl) or [LikeC4](https://likec4.dev/) as a second architecture model | Both are strong diagram-first choices, but a second source would compete with CALM IDs and validation. |
+| [arc42](https://arc42.org/) and [MADR](https://adr.github.io/madr/) without a model | Good structure for readers and decisions, but does not validate topology or generate its views. |
+| [OpenAPI](https://www.openapis.org/) | Useful for owned HTTP contracts; it does not specify this browser-based product or its rebuild workflow. |
+| [GitHub Spec Kit](https://github.com/github/spec-kit) with CALM and Docify | Adds pinned scaffolding and a generation check. In return, specifications, plans and tasks follow a shared workflow, and Markdown readers get navigable architecture without a second model. |
+
+## Decision outcome
+
+Supersede ADR-0001's tooling decision. Retain FINOS CALM 1.2 and MADR; adopt the official Spec Kit v0.16.5 generic integration for specs, plans, and tasks. Move accepted principles to its [canonical constitution](../../.specify/memory/constitution.md), keeping existing behavior specs as reference.
+
+CALM is the machine-readable architecture source. Use stable model IDs and topic metadata to link targeted specs and decisions. The lockfile-pinned CALM CLI's Docify generates a [short architecture index](../architecture/generated/index.md) and [trimmed arc42 documentation](../architecture/generated/arc42.md) with C4 context, container and runtime sequence views. All harnesses start at [AGENTS.md](../../AGENTS.md): constitution, index, relevant spec, decisions, then code.
+
+## Consequences
+
+- Change the model or templates, regenerate, and commit the output; CI validates CALM, rejects stale output, and requires an ADR for guarded changes.
+- Keep the Spec Kit CLI and generation entirely out of production. A particular AI agent, additional diagram workspace, or hosted documentation service is not required.
+- Generated views describe the shipped implementation unless they explicitly link accepted constraints. A green check does not establish product parity or approve a rebuild.

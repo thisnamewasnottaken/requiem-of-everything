@@ -2,6 +2,40 @@
   "$schema": "https://calm.finos.org/release/1.2/meta/calm.json",
   "metadata": {
     "scope": "Snapshot of the shipped reference. Only the explicitly accepted constraints below are normative.",
+    "architecture-index": [
+      {
+        "id": "delivery",
+        "name": "Deployment and runtime boundaries",
+        "description": "One static artifact serves the current site, compatibility pages and the original edition.",
+        "model-ids": ["pages", "v2", "v1", "aliases"],
+        "spec": "specs/001-clean-room-rebuild/spec.md",
+        "adr": "docs/adr/0006-require-static-delivery-on-github-pages.md"
+      },
+      {
+        "id": "exploration",
+        "name": "Visitor exploration",
+        "description": "Home leads into the timeline, orchestra and lexicon without a prescribed tour.",
+        "model-ids": ["visitor", "v2", "visitor-journey"],
+        "spec": "docs/specs/features/rebuild-v2.md",
+        "adr": "docs/adr/0009-provide-contextual-guidance-without-a-required-tour.md"
+      },
+      {
+        "id": "data",
+        "name": "Content and browser data",
+        "description": "Bundled content supports the core; optional resources and browser preferences are separate.",
+        "model-ids": ["v2-content", "v1-content", "browser-storage", "load-bundled-data"],
+        "spec": "docs/specs/features/rebuild-v2.md#data-and-translations",
+        "adr": "docs/adr/0007-keep-core-bundled-and-user-services-user-owned.md"
+      },
+      {
+        "id": "versions",
+        "name": "Legacy versions and compatibility links",
+        "description": "The original edition is a separate app; /v2/ links redirect rather than serving a legacy app.",
+        "model-ids": ["v1", "aliases", "legacy-version-routing", "v2-alias-routing"],
+        "spec": "specs/001-clean-room-rebuild/spec.md#requirements",
+        "adr": "docs/adr/0010-retain-rebuilds-at-versioned-legacy-routes.md"
+      }
+    ],
     "accepted-constraints": [
       {
         "id": "H1",
@@ -94,41 +128,53 @@
       "unique-id": "google-fonts",
       "node-type": "service",
       "name": "Google Fonts",
-      "description": "Optional fonts requested by shared V2 CSS."
+      "description": "Optional fonts requested by shared V2 CSS.",
+      "metadata": { "external": true }
     },
     {
       "unique-id": "soundfonts",
       "node-type": "service",
       "name": "MusyngKite soundfonts",
-      "description": "Hosted fallback patches for V2 Web Audio."
+      "description": "Hosted fallback patches for V2 Web Audio.",
+      "metadata": { "external": true }
     },
     {
       "unique-id": "spotify",
       "node-type": "service",
       "name": "Spotify",
-      "description": "On-demand public embeds; search links are available as a fallback."
+      "description": "On-demand public embeds; search links are available as a fallback.",
+      "metadata": { "external": true }
     },
     {
       "unique-id": "wikipedia",
       "node-type": "service",
       "name": "Wikipedia",
-      "description": "Optional article and biography enrichment for V1."
+      "description": "Optional article and biography enrichment for V1.",
+      "metadata": { "external": true }
     }
   ],
   "relationships": [
     {
       "unique-id": "visitor-explores-site",
-      "description": "Site visitors open V2, V1 or a compatibility URL.",
+      "description": "Opens and explores the current edition.",
       "relationship-type": {
         "interacts": {
           "actor": "visitor",
           "nodes": [
-            "v2",
-            "v1",
-            "aliases"
+            "v2"
           ]
         }
       }
+    },
+    {
+      "unique-id": "visitor-opens-legacy",
+      "description": "Opens the original edition directly.",
+      "relationship-type": { "interacts": { "actor": "visitor", "nodes": ["v1"] } }
+    },
+    {
+      "unique-id": "visitor-opens-v2-alias",
+      "description": "Follows an older V2 link.",
+      "relationship-type": { "interacts": { "actor": "visitor", "nodes": ["aliases"] } }
     },
     {
       "unique-id": "v2-to-pages",
@@ -233,6 +279,7 @@
     {
       "unique-id": "v2-to-google-fonts",
       "description": "Fetches optional typography.",
+      "metadata": { "context-label": "Loads optional fonts" },
       "relationship-type": {
         "connects": {
           "source": {
@@ -248,6 +295,7 @@
     {
       "unique-id": "v2-to-soundfonts",
       "description": "Fetches fallback audio patches.",
+      "metadata": { "context-label": "Loads fallback audio patches" },
       "relationship-type": {
         "connects": {
           "source": {
@@ -263,6 +311,7 @@
     {
       "unique-id": "v2-to-spotify",
       "description": "Loads public embeds when requested.",
+      "metadata": { "context-label": "Loads public embeds on demand" },
       "relationship-type": {
         "connects": {
           "source": {
@@ -278,6 +327,7 @@
     {
       "unique-id": "v1-to-wikipedia",
       "description": "Fetches optional article content.",
+      "metadata": { "context-label": "Fetches optional biography enrichment" },
       "relationship-type": {
         "connects": {
           "source": {
@@ -289,6 +339,51 @@
         }
       },
       "protocol": "HTTPS"
+    }
+  ],
+  "flows": [
+    {
+      "unique-id": "visitor-journey",
+      "name": "Explore the current edition",
+      "description": "The visitor can enter from Home or open a view directly; the sequence illustrates one possible path, not a required tour.",
+      "requirement-url": "docs/specs/features/rebuild-v2.md",
+      "transitions": [
+        { "relationship-unique-id": "visitor-explores-site", "sequence-number": 1, "description": "Open Home" },
+        { "relationship-unique-id": "visitor-explores-site", "sequence-number": 2, "description": "Choose Variations Through Time and inspect a composer" },
+        { "relationship-unique-id": "visitor-explores-site", "sequence-number": 3, "description": "Follow navigation to the Concert Hall or Lexicon" }
+      ]
+    },
+    {
+      "unique-id": "load-bundled-data",
+      "name": "Load bundled content",
+      "description": "Current pages use bundled data first; optional services are not on the core data path.",
+      "requirement-url": "docs/specs/features/rebuild-v2.md#data-and-translations",
+      "transitions": [
+        { "relationship-unique-id": "visitor-explores-site", "sequence-number": 1, "description": "Open a current page" },
+        { "relationship-unique-id": "v2-to-pages", "sequence-number": 2, "description": "Load the page and its static assets" },
+        { "relationship-unique-id": "v2-to-v2-content", "sequence-number": 3, "description": "Use bundled data, locale resources and local audio where available" }
+      ]
+    },
+    {
+      "unique-id": "legacy-version-routing",
+      "name": "Open the numbered legacy edition",
+      "description": "The original edition at /legacy/v1/ has its own entry point, bundle and content.",
+      "requirement-url": "specs/001-clean-room-rebuild/spec.md#requirements",
+      "transitions": [
+        { "relationship-unique-id": "visitor-opens-legacy", "sequence-number": 1, "description": "Open /legacy/v1/ under the deployment base" },
+        { "relationship-unique-id": "v1-to-pages", "sequence-number": 2, "description": "Load the legacy entry and bundled assets" },
+        { "relationship-unique-id": "v1-to-v1-content", "sequence-number": 3, "description": "Use the original edition's own data and locale files" }
+      ]
+    },
+    {
+      "unique-id": "v2-alias-routing",
+      "name": "Resolve an older V2 link",
+      "description": "A /v2/ alias points to the corresponding current page, not the numbered legacy directory.",
+      "requirement-url": "docs/specs/features/rebuild-v2.md",
+      "transitions": [
+        { "relationship-unique-id": "visitor-opens-v2-alias", "sequence-number": 1, "description": "Follow an older /v2/ link" },
+        { "relationship-unique-id": "aliases-to-v2", "sequence-number": 2, "description": "Redirect to the current page with its original query and fragment" }
+      ]
     }
   ]
 }

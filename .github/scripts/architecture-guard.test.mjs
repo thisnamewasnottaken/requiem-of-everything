@@ -11,6 +11,13 @@ test("models, principles, deps, entrypoints and runtime boundaries are guarded",
   for (const path of [
     "docs/architecture/current-state.calm.json",
     "docs/principles/README.md",
+    "docs/architecture/generated/arc42.md",
+    "docs/architecture/templates/index.md",
+    ".github/scripts/architecture-docs.mjs",
+    ".specify/memory/constitution.md",
+    ".specify/templates/spec-template.md",
+    "specs/001-clean-room-rebuild/spec.md",
+    "AGENTS.md",
     "package-lock.json",
     ".github/workflows/deploy.yml",
     "legacy/v1/index.html",
@@ -29,6 +36,7 @@ test("routine component and content changes are not automatically guarded", () =
     "public/hall.html",
     "public/common/locales/fr-FR.js",
     "docs/specs/features/rebuild-v2.md",
+    "specs/042-feature/spec.md",
   ]) assert.equal(isGuarded(change(path)), false, path);
 });
 

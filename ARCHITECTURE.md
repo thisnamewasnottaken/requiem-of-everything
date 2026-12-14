@@ -1,6 +1,6 @@
 # Architecture — Requiem of Everything
 
-See the [current-state system design and CALM model](docs/architecture/README.md) for both experiences. The V1 design and embedded ADRs below are preserved as historical records, not mandates for a future rebuild. New decisions are tracked in [`docs/adr/`](docs/adr/README.md).
+Start with the [architecture index](docs/architecture/generated/index.md), [arc42 design and C4 views](docs/architecture/generated/arc42.md), and [CALM model and implementation notes](docs/architecture/README.md) for both experiences. The V1 design and embedded ADRs below are preserved as historical records, not mandates for a future rebuild. New decisions are tracked in [`docs/adr/`](docs/adr/README.md); the [constitution](.specify/memory/constitution.md) records accepted principles.
 
 GitHub Pages publishes two experiences from `main`: static V2 at the deployment root and the original React app under `legacy/v1/`. The old `v2/` page URLs redirect to V2's current routes.
 

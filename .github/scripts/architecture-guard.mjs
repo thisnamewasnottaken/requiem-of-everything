@@ -5,8 +5,11 @@ const decisionRecord = /^docs\/adr\/\d{4}-[a-z0-9]+(?:-[a-z0-9]+)*\.md$/;
 const outcomePlaceholder = "Record the choice and rationale, or explain the explicit disposition when a guarded change leaves boundaries intact.";
 const guardedDirectories = [
   ".github/scripts/architecture-guard",
+  ".github/scripts/architecture-docs",
+  ".specify/",
   "docs/architecture/",
   "docs/principles/",
+  "specs/001-clean-room-rebuild/",
   "legacy/",
   "public/tools/",
   "public/v2/",
@@ -17,6 +20,9 @@ const guardedDirectories = [
 const guardedFiles = new Set([
   ".github/workflows/architecture.yml",
   ".github/workflows/deploy.yml",
+  "AGENTS.md",
+  "CLAUDE.md",
+  ".github/copilot-instructions.md",
   "ARCHITECTURE.md",
   "package.json",
   "package-lock.json",

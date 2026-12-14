@@ -14,7 +14,7 @@ A date window is simple to communicate, but confuses today's corpus with what be
 
 ## Decision outcome
 
-Follow the owner's [S1 scope decision](../principles/README.md#s1--western-classical-music-bounded-by-tradition-rather-than-dates-accepted). Focus editorial coverage on Western classical music without fixed start or end dates. Preserve tradition and geography in the data model so adding connected traditions does not require a rewrite.
+Follow the owner's [S1 scope decision](../../.specify/memory/constitution.md#s1--western-classical-music-bounded-by-tradition-rather-than-dates-accepted). Focus editorial coverage on Western classical music without fixed start or end dates. Preserve tradition and geography in the data model so adding connected traditions does not require a rewrite.
 
 ## Consequences
 
