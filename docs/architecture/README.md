@@ -4,7 +4,10 @@ This document and [the FINOS CALM model](current-state.calm.json) describe the i
 
 ## Required deployment boundary
 
-[ADR-0006](../adr/0006-require-static-delivery-on-github-pages.md) requires a site served through GitHub Pages as static files, with application logic running in the browser and no operated application server. The CALM model's `metadata.accepted-constraints` records H1 against the `pages` node. This is a rebuild constraint; the rest of the topology below describes the shipped reference, not a required framework, build tool, or route map.
+- **H1 — Deployment:** [ADR-0006](../adr/0006-require-static-delivery-on-github-pages.md) requires a site served through GitHub Pages as static files, with application logic running in the browser and no operated application server.
+- **H2 — Data and services:** [ADR-0007](../adr/0007-keep-core-bundled-and-user-services-user-owned.md) requires repository-bundled data for the full core journey. Requiem does not store user data or host inference. If added, login or saved state must use user-owned storage, and AI inference must use the visitor's own provider or key.
+
+The CALM model's `metadata.accepted-constraints` records H1 and H2 against the `pages` node. The rest of the topology below describes the shipped reference, not a required framework, build tool, or route map.
 
 ## Build, deployment and runtime boundaries
 

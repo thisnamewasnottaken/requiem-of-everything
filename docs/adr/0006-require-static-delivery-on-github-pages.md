@@ -18,4 +18,4 @@ Follow [H1](../principles/README.md#architecture-constraints): publish the appli
 
 ## Consequences
 
-Verify the rebuild's deployable artifact and browser runtime against the [system design](../architecture/README.md#required-deployment-boundary) and [acceptance criteria](../specs/rebuild.md#outcomes-and-invariants). The framework, build tooling and deployment prefix are not decided here. Whether accounts, AI and external data must be optional for the full educational journey remains [open](../architecture/open-questions.md).
+Verify the rebuild's deployable artifact and browser runtime against the [system design](../architecture/README.md#required-deployment-boundary) and [acceptance criteria](../specs/rebuild.md#outcomes-and-invariants). The framework, build tooling and deployment prefix are not decided here. [ADR-0007](0007-keep-core-bundled-and-user-services-user-owned.md) sets the additional data and service boundaries.

@@ -9,6 +9,13 @@
         "node": "pages",
         "requirement": "Deliver a static client-side site through GitHub Pages without an operated application server.",
         "decision-record": "../adr/0006-require-static-delivery-on-github-pages.md"
+      },
+      {
+        "id": "H2",
+        "status": "accepted",
+        "node": "pages",
+        "requirement": "Use repository-bundled data for the core journey. Requiem must not store user data or host inference. Future login or saved-state data belongs in user-owned systems, and future AI inference must use a user-supplied provider or key.",
+        "decision-record": "../adr/0007-keep-core-bundled-and-user-services-user-owned.md"
       }
     ]
   },

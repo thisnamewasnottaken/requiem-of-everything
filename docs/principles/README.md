@@ -54,6 +54,12 @@ See [ADR-0005](../adr/0005-gate-modern-descendant-media-on-reuse-rights.md). The
 
 See [ADR-0006](../adr/0006-require-static-delivery-on-github-pages.md) and the [system design](../architecture/README.md#required-deployment-boundary). This does not mandate the current framework, data pipeline or route layout.
 
+### H2 — Bundle the core; don't host user data or inference (Accepted)
+
+> Requiem stores no user data and provides no hosted inference. The core journey uses repository-bundled data. Future login or saved-state features must store data in user-owned systems such as their Google account, never Requiem hosting. Future AI features may provide tooling, but inference must use a user-supplied provider or key.
+
+See [ADR-0007](../adr/0007-keep-core-bundled-and-user-services-user-owned.md). This sets a boundary for potential enhancements; it does not require adding accounts, saved state or AI.
+
 ## Non-goals
 
 Pending. Record exclusions and the reason for each; distinguish “not in this rebuild” from “must never be required.”
