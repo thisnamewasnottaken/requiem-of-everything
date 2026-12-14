@@ -4,7 +4,8 @@ import { createRequire } from "node:module";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
-import { renderDiagrams } from "./architecture-docs-diagrams.mjs";
+import { renderDiagrams, renderQualityTree } from "./architecture-docs-diagrams.mjs";
+import { renderDataArchitecture } from "./architecture-docs-data.mjs";
 
 const root = fileURLToPath(new URL("../..", import.meta.url));
 const architecture = join(root, "docs/architecture");
@@ -36,6 +37,33 @@ export function checkIndex(model, targetExists) {
   }
 }
 
+export function renderDecisions(index, files) {
+  const summaries = new Map([...index.matchAll(/^- \[ADR-(\d{4}): .+?\]\((\d{4}-[^/()]+\.md)\) — (.+)$/gm)].map((match) => [match[2], match]));
+  return files.filter((name) => /^\d{4}-.+\.md$/.test(name)).sort().map((file) => {
+    const summary = summaries.get(file);
+    if (!summary || !file.startsWith(`${summary[1]}-`)) throw new Error(`Missing ADR summary: ${file}`);
+    return summary[0].replace(`(${file})`, `(../../adr/${file})`);
+  }).join("\n");
+}
+
+export function renderArc42(template, model, readSource, targetExists, adrFiles) {
+  const { context, buildingBlocks, runtime } = renderDiagrams(model, targetExists);
+  const sections = new Map([
+    ["CALM context", context],
+    ["CALM building blocks", buildingBlocks],
+    ["CALM runtime", runtime],
+    ["Data diagrams and inventory", renderDataArchitecture(readSource)],
+    ["ADR summaries", renderDecisions(readSource("docs/adr/README.md"), adrFiles)],
+    ["Quality tree", renderQualityTree()],
+  ]);
+  for (const [section, content] of sections) {
+    const marker = `<!-- ${section} -->`;
+    if (template.split(marker).length !== 2) throw new Error(`Expected one ${section} marker in arc42.`);
+    template = template.replace(marker, () => content);
+  }
+  return template;
+}
+
 function main(mode) {
   if (mode !== "--write" && mode !== "--check") throw new Error("Use --write or --check.");
   const model = JSON.parse(readFileSync(modelFile, "utf8"));
@@ -46,10 +74,13 @@ function main(mode) {
     const calm = require.resolve("@finos/calm-cli");
     execFileSync(process.execPath, [calm, "docify", "-a", modelFile, "-d", join(architecture, "templates"), "-o", output], { stdio: "pipe" });
     const arc42 = join(output, "arc42.md");
-    const marker = "<!-- CALM diagram views -->";
-    const template = readFileSync(arc42, "utf8");
-    if (template.split(marker).length !== 2) throw new Error("Expected one CALM diagram marker in arc42.");
-    writeFileSync(arc42, template.replace(marker, () => renderDiagrams(model, (path) => existsSync(join(root, path)))));
+    writeFileSync(arc42, renderArc42(
+      readFileSync(arc42, "utf8"),
+      model,
+      (path) => readFileSync(join(root, path), "utf8"),
+      (path) => existsSync(join(root, path)),
+      readdirSync(join(root, "docs/adr")),
+    ));
     const drift = findDrift(committed, output);
     if (mode === "--write") {
       mkdirSync(committed, { recursive: true });

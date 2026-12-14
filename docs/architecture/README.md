@@ -1,6 +1,6 @@
 # System design
 
-Start at the [generated architecture index](generated/index.md) to pick a topic or open the [arc42 design and C4 diagrams](generated/arc42.md). The [FINOS CALM model](current-state.calm.json) is the source for both. This page gives supporting build and implementation notes; see the [constitution](../../.specify/memory/constitution.md) for accepted product decisions and [open questions](open-questions.md) for what remains undecided.
+Start at the [generated architecture index](generated/index.md) to pick a topic or open the [human-readable arc42 architecture](generated/arc42.md), including its [data architecture](generated/arc42.md#data-architecture). The [FINOS CALM model](current-state.calm.json) drives the topology, views and index. Arc42 also draws from the shipped datasets, the ADR index and its [template](templates/arc42.md). This page gives supporting build and implementation notes; see the [constitution](../../.specify/memory/constitution.md) for accepted product decisions.
 
 ## Required deployment boundary
 
@@ -29,4 +29,4 @@ The CALM model's `metadata.accepted-constraints` records H1–H3 against the `pa
 
 ## Change and review this model
 
-Use [the ADR process](../adr/README.md) for decisions. Update the model when topology, runtime ownership, external edges or build boundaries change. Keep topic IDs and referenced CALM IDs stable if their meaning is unchanged. Run `npm run architecture:generate` after changing the model or [templates](templates/), commit the regenerated files, and use `npm run architecture:check` to verify the model and detect drift. Do not edit `generated/` by hand. Use the [rebuild spec](../../specs/001-clean-room-rebuild/spec.md) and feature specs for behavior and acceptance; validated diagrams do not attest to runtime conformity or product completeness.
+Use [the ADR process](../adr/README.md) for decisions. Update the model when topology, runtime ownership, external edges or build boundaries change. Keep topic IDs and referenced CALM IDs stable if their meaning is unchanged. Run `npm run architecture:generate` after changing the model, [templates](templates/), ADR summaries or a dataset shape or count shown in arc42. Commit the regenerated files and use `npm run architecture:check` to verify the model and detect drift. Do not edit `generated/` by hand. Use the [rebuild spec](../../specs/001-clean-room-rebuild/spec.md) and feature specs for behavior and acceptance; validated diagrams do not attest to runtime conformity or product completeness.

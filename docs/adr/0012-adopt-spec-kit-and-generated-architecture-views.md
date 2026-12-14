@@ -33,3 +33,7 @@ CALM is the machine-readable architecture source. Use stable model IDs and topic
 ## Accepted diagram presentation update
 
 GitHub's Mermaid C4 renderer produced overlapping lines and labels in the container view. Keep the C4 abstraction levels, but render with Mermaid flowcharts using explicit node types, compact dependency views and numbered flow steps instead of crowded edge labels. CALM metadata defines the component and selected code views, and generation checks them with the rest of arc42. Use a Requiem-derived palette with opaque node fills and colors that remain legible on both GitHub backgrounds. CALM and Docify remain the generation inputs; there is no new diagram runtime dependency in the repository.
+
+## Accepted arc42 coverage update
+
+Generate all twelve arc42 sections so the document explains the system beyond topology, including data architecture, cross-cutting concepts, quality requirements and risks. CALM remains the machine-readable topology; the template describes the shipped design separately from rebuild requirements. Generate the core data inventory from the bundled records and sample manifest, and the decision summaries from the ADR index. The same drift check covers these inputs without introducing a second model or a production dependency.

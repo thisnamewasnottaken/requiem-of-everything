@@ -117,14 +117,42 @@ export function renderDiagrams(model, targetExists) {
     return [`### ${flow.name}`, `${flow.description} [Spec](../../../${flow["requirement-url"]})`, diagram(lines)].join("\n\n");
   });
 
-  return [
-    "## 3. Context and scope",
-    staticViews[0],
-    "## 5. Building blocks",
-    "These diagrams show selected dependencies. Refer to CALM for the complete model.",
-    ...staticViews.slice(1),
-    "## 6. Runtime view — C4 dynamic diagrams",
-    "Read the numbered interactions top to bottom. Each step identifies its sender and recipient; the connectors show the order of the CALM transitions.",
-    ...dynamics,
-  ].join("\n\n");
+  return {
+    context: staticViews[0],
+    buildingBlocks: staticViews.slice(1).join("\n\n"),
+    runtime: dynamics.join("\n\n"),
+  };
+}
+
+export function renderQualityTree() {
+  return diagram([
+    '  quality["Architectural quality goals"]:::core',
+    '  discovery["Discovery and trust<br/>Learnability · evidence"]:::core',
+    '  interaction["Inclusive interaction<br/>Accessibility · responsiveness"]:::core',
+    '  delivery["Durable delivery<br/>Resilience · compatibility"]:::core',
+    "  quality --> discovery",
+    "  quality --> interaction",
+    "  quality --> delivery",
+  ]);
+}
+
+export function renderEntityDiagram(lines) {
+  const config = {
+    theme: "base",
+    themeCSS: `.edgeLabel .labelBkg { background-color: ${palette.ink} !important; } .relationshipLabelBox { fill: ${palette.ink}; opacity: 1; }`,
+    themeVariables: {
+      ...theme.themeVariables,
+      primaryColor: palette.ink,
+      primaryTextColor: palette.parchment,
+      primaryBorderColor: palette.edge,
+      mainBkg: palette.ink,
+      nodeBorder: palette.edge,
+      nodeTextColor: palette.parchment,
+      rowOdd: palette.earth,
+      rowEven: palette.ink,
+      tertiaryColor: palette.ink,
+      edgeLabelBackground: palette.ink,
+    },
+  };
+  return [`${fence}mermaid`, "---", `config: ${JSON.stringify(config)}`, "---", "erDiagram", "  direction LR", ...lines, fence].join("\n");
 }

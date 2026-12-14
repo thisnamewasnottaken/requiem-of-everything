@@ -1,9 +1,9 @@
 import assert from "node:assert/strict";
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
-import { checkIndex, findDrift } from "./architecture-docs.mjs";
+import { checkIndex, findDrift, renderArc42, renderDecisions } from "./architecture-docs.mjs";
 import { renderDiagrams } from "./architecture-docs-diagrams.mjs";
 
 test("detects modified, stale and missing generated docs", (t) => {
@@ -34,7 +34,7 @@ test("renders every CALM diagram level and flow and checks component references"
   const root = new URL("../../", import.meta.url);
   const model = JSON.parse(readFileSync(new URL("docs/architecture/current-state.calm.json", root), "utf8"));
   const targetExists = (path) => existsSync(new URL(path, root));
-  const result = renderDiagrams(model, targetExists);
+  const result = Object.values(renderDiagrams(model, targetExists)).join("\n\n");
   for (const view of model.metadata["diagram-views"]) assert.ok(result.includes(`### ${view.title}`));
   for (const flow of model.flows) assert.ok(result.includes(`### ${flow.name}`));
   for (const level of ["C1", "C2", "C3", "C4"]) assert.match(result, new RegExp(`### ${level} ·`));
@@ -44,4 +44,31 @@ test("renders every CALM diagram level and flow and checks component references"
   assert.throws(() => renderDiagrams(model, () => false), /Broken diagram source/);
   model.metadata["diagram-views"][0].links.push(["visitor", "missing"]);
   assert.throws(() => renderDiagrams(model, targetExists), /Unknown diagram ID: missing/);
+});
+
+test("arc42 covers all twelve sections and dataset shape changes produce documentation drift", (t) => {
+  const root = new URL("../../", import.meta.url);
+  const source = (path) => readFileSync(new URL(path, root), "utf8");
+  const model = JSON.parse(source("docs/architecture/current-state.calm.json"));
+  const template = source("docs/architecture/templates/arc42.md");
+  const files = readdirSync(new URL("docs/adr", root));
+  const render = (readSource) => renderArc42(template, model, readSource, (path) => existsSync(new URL(path, root)), files);
+  const result = render(source);
+  assert.deepEqual([...result.matchAll(/^## (\d+)\./gm)].map((match) => Number(match[1])), Array.from({ length: 12 }, (_, i) => i + 1));
+  assert.equal(result.match(/^erDiagram$/gm).length, 3);
+  assert.match(result, /LIFE_LINK }o\.\.o\| EVENT : references/);
+  assert.match(result, /\[ADR-0015: .+\]\(\.\.\/\.\.\/adr\//);
+  const changed = render((path) => path === "src/data/events.json"
+    ? JSON.stringify([...JSON.parse(source(path)), { id: "test-event", newField: "example" }])
+    : source(path));
+  assert.match(changed, /`newField` \(V1 only\)/);
+  const dir = mkdtempSync(join(tmpdir(), "requiem-data-drift-"));
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
+  const [expected, generated] = ["expected", "generated"].map((name) => join(dir, name));
+  mkdirSync(expected);
+  mkdirSync(generated);
+  writeFileSync(join(expected, "arc42.md"), result);
+  writeFileSync(join(generated, "arc42.md"), changed);
+  assert.deepEqual(findDrift(expected, generated), ["arc42.md"]);
+  assert.throws(() => renderDecisions("", files), /Missing ADR summary: 0001/);
 });

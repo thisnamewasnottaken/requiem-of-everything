@@ -6,7 +6,7 @@ architecture: ../current-state.calm.json
 
 Start with the [constitution](../../../.specify/memory/constitution.md). Pick the relevant topic, then read its spec and decision before inspecting code.
 
-- [C4 views and runtime flows](arc42.md)
+- [Human-readable architecture (arc42)](arc42.md) · [Data architecture](arc42.md#data-architecture) · [Runtime flows](arc42.md#6-runtime-view)
 - [CALM model](../current-state.calm.json)
 - [Decision index](../../adr/README.md)
 - [Owner interview decision index](../open-questions.md)

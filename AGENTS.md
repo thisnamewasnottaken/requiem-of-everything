@@ -3,7 +3,7 @@
 ## Reading order
 
 1. Read the [constitution](.specify/memory/constitution.md) for accepted outcomes and constraints.
-2. Open the [generated architecture index](docs/architecture/generated/index.md). Pick the affected topic; follow its stable CALM IDs and open the [C4 views](docs/architecture/generated/arc42.md) only when needed.
+2. Open the [generated architecture index](docs/architecture/generated/index.md). Pick the affected topic; follow its stable CALM IDs and consult the [arc42 architecture](docs/architecture/generated/arc42.md) or its [data architecture](docs/architecture/generated/arc42.md#data-architecture) as needed.
 3. Read the relevant spec. For a clean-room rebuild, start with the [rebuild spec](specs/001-clean-room-rebuild/spec.md). For a feature, use the [Spec Kit workflow](.specify/README.md); use the [edition-specific specs](docs/specs/README.md) for shipped behavior, not as rebuild mandates.
 4. Read the linked [decision records](docs/adr/README.md) and check their status. Ask the owner about unresolved outcomes or boundaries; the current implementation is not a rebuild mandate.
 5. Update the spec before editing implementation. For maintenance, follow the [contributor workflow](CONTRIBUTING.md#workflow) and consult the [implementation notes](docs/architecture/implementation-notes.md). For a major rebuild, follow the [source-access rules](specs/001-clean-room-rebuild/plan.md#source-access) instead: previous source is withheld until a first candidate exists and may then be inspected only for compatibility fixes.
