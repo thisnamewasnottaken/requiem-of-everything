@@ -1,6 +1,10 @@
 # System design
 
-**Current state, not a rebuild mandate.** This document and [the FINOS CALM model](current-state.calm.json) describe the implementation checked into the repository. [First principles](../principles/README.md) and [open questions](open-questions.md) track what the owner wants a future implementation to preserve. Only explicitly accepted decisions bind that future design.
+This document and [the FINOS CALM model](current-state.calm.json) describe the implementation checked into the repository and distinguish it from explicitly accepted rebuild constraints. See [first principles](../principles/README.md) and [open questions](open-questions.md) for product decisions still being defined.
+
+## Required deployment boundary
+
+[ADR-0006](../adr/0006-require-static-delivery-on-github-pages.md) requires a site served through GitHub Pages as static files, with application logic running in the browser and no operated application server. The CALM model's `metadata.accepted-constraints` records H1 against the `pages` node. This is a rebuild constraint; the rest of the topology below describes the shipped reference, not a required framework, build tool, or route map.
 
 ## Build, deployment and runtime boundaries
 

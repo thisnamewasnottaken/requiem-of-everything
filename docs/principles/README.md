@@ -1,6 +1,6 @@
 # First principles and product outcomes
 
-**Status: owner interview in progress.** This page is the starting point for a future clean-room rebuild. Accepted product principles guide the rebuild; they do not authorize implementation constraints. The [current-state design](../architecture/README.md) and existing specs describe the shipped reference, not requirements for a successor.
+**Status: owner interview in progress.** This page is the starting point for a future clean-room rebuild. Follow the accepted product outcomes and explicit architecture constraints. Do not infer other constraints from the [system design](../architecture/README.md) or its description of the shipped reference.
 
 ## First principles
 
@@ -38,7 +38,21 @@ See [ADR-0004](../adr/0004-separate-influenced-works-and-record-evidence.md) and
 
 > Influence claims must cite at least an open public editorial source such as Wikipedia or Grokipedia. The product constitution must also separate factual citation from reuse rights, especially for modern derivative works.
 
-See [ADR-0004](../adr/0004-separate-influenced-works-and-record-evidence.md). The [publication policy for modern descendants](../architecture/open-questions.md) is not yet settled.
+See [ADR-0004](../adr/0004-separate-influenced-works-and-record-evidence.md).
+
+### E2 — Gate modern descendant media on reuse rights (Accepted)
+
+> Modern descendants may show factual metadata, relationships and source links. Audio, score excerpts, lyrics and artwork require public-domain status or explicit licensing. Tooling must block violations visibly, explain why content is omitted, and name the evidence or licence needed to unblock it so agents and users do not mistake the guardrail for a development failure.
+
+See [ADR-0005](../adr/0005-gate-modern-descendant-media-on-reuse-rights.md). The gate is an accepted rebuild requirement, not a claim that the shipped site already enforces it.
+
+## Architecture constraints
+
+### H1 — Ship a static site on GitHub Pages (Accepted)
+
+> Requiem must be hosted through GitHub Pages because the owner has no application infrastructure. Treat static client-side delivery with no operated server as a core constraint.
+
+See [ADR-0006](../adr/0006-require-static-delivery-on-github-pages.md) and the [system design](../architecture/README.md#required-deployment-boundary). This does not mandate the current framework, data pipeline or route layout.
 
 ## Non-goals
 

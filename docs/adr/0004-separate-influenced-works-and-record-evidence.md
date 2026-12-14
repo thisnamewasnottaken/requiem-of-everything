@@ -18,4 +18,4 @@ Keep the living Western classical tradition at the center and put film, game and
 
 ## Consequences
 
-The rebuild's data contract must distinguish the domains, store a source URL for each influence claim, and represent reuse rights independently. Review the [acceptance invariants](../specs/rebuild.md#outcomes-and-invariants) with both corpora present. No implementation, UI design, or publication policy for modern descendant media is approved by this decision; the [media question](../architecture/open-questions.md) remains open.
+The rebuild's data contract must distinguish the domains, store a source URL for each influence claim, and represent reuse rights independently. Review the [acceptance invariants](../specs/rebuild.md#outcomes-and-invariants) with both corpora present. This decision does not specify implementation or UI design. The later [ADR-0005](0005-gate-modern-descendant-media-on-reuse-rights.md) establishes the publication policy for modern descendant media.

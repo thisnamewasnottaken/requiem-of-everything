@@ -1,6 +1,6 @@
 # Agent instructions
 
-Read the [contributor workflow](CONTRIBUTING.md#workflow) and update the relevant spec before code. For a clean-room rebuild start with the [first principles](docs/principles/README.md) and [rebuild brief](docs/specs/rebuild.md). Ask the owner about unresolved outcomes or system boundaries; the current implementation and CALM model are descriptive, not requirements for its replacement.
+Read the [contributor workflow](CONTRIBUTING.md#workflow) and update the relevant spec before code. For a clean-room rebuild start with the [first principles](docs/principles/README.md) and [rebuild brief](docs/specs/rebuild.md). Follow explicitly accepted constraints and ask the owner about unresolved outcomes or system boundaries; do not treat the current implementation as a mandate.
 
 Record architecture-sensitive changes in a [numbered ADR](docs/adr/README.md), and keep the model, design and acceptance scenarios aligned. Do not infer an accepted implementation decision from a proposed ADR.
 
