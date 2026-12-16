@@ -1,6 +1,7 @@
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import path from "path";
+import { copyRuntimePublicAssets } from "./.github/scripts/pages-dist.mjs";
 
 // VITE_BASE_PATH lets you configure the deployment sub-path.
 // GitHub Pages repos: set VITE_BASE_PATH=/repo-name/ in your CI environment.
@@ -26,8 +27,17 @@ export default defineConfig({
         });
       },
     },
+    {
+      name: "copy-runtime-public-assets",
+      apply: "build",
+      writeBundle(options) {
+        const outDir = options.dir ?? path.resolve(import.meta.dirname, "dist");
+        copyRuntimePublicAssets(path.resolve(import.meta.dirname, "public"), outDir);
+      },
+    },
   ],
   build: {
+    copyPublicDir: false,
     rollupOptions: {
       input: path.resolve(import.meta.dirname, "legacy/v1/index.html"),
     },

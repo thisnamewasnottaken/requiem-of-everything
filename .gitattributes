@@ -1,1 +1,2 @@
+/.githooks/* text eol=lf
 /.specify/scripts/bash/*.sh text eol=lf
