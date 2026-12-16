@@ -225,6 +225,12 @@ test("rejects mismatched current version, invalid legacy route, and missing form
   const missingPhone = createFixtureManifest();
   missingPhone.formFactors = missingPhone.formFactors.filter((ff) => ff.category !== "phone");
   assert.throws(() => validateManifest(missingPhone), /must cover "phone"/);
+
+  const missingLandingRoute = createFixtureManifest();
+  missingLandingRoute.versions.find((v) => v.id === "v2").routes = [
+    { path: "river.html", name: "River", readySelector: "#river" },
+  ];
+  assert.throws(() => validateManifest(missingLandingRoute), /must include its landing route/);
 });
 
 test("detects unregistered legacy dirs, missing dist outputs, and leftover retired dirs or missing retirement ADRs", () => {

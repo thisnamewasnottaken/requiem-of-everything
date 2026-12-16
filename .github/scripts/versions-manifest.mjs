@@ -210,6 +210,9 @@ export function validateManifest(manifest, options = {}) {
             }
           }
         }
+        if (!seenSubPaths.has("")) {
+          errors.push(`Version "${version.id}" must include its landing route (path: "").`);
+        }
       }
     }
 
