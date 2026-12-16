@@ -76,8 +76,10 @@ test("repaints static haze on display density change and WebGL context restorati
   await page.goto("terms.html?lang=en-GB");
   await expectStaticHaze(page, 1);
   const cdp = await context.newCDPSession(page);
-  const { width, height } = page.viewportSize()!;
-  await cdp.send("Emulation.setDeviceMetricsOverride", { width, height, mobile: false, deviceScaleFactor: 2 });
+  // Zero leaves the viewport size alone so Chromium delivers the resolution media query change.
+  await cdp.send("Emulation.setDeviceMetricsOverride", { width: 0, height: 0, mobile: false, deviceScaleFactor: 2 });
+  expect(await page.evaluate(() => ({ width: innerWidth, height: innerHeight, dpr: devicePixelRatio })))
+    .toEqual({ ...page.viewportSize(), dpr: 2 });
   await expectStaticHaze(page, 2);
 
   await page.locator("#haze").evaluate(async (canvas: HTMLCanvasElement) => {
