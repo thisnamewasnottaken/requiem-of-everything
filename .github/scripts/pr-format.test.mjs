@@ -16,7 +16,12 @@ test("prose-only PRs need only a populated Summary and a conventional title", ()
   assert.deepEqual(validatePr({ ...pr, title: "Clarify setup" }, paths), [
     "Use a Conventional Commits title, for example: docs: explain the data model.",
   ]);
-  for (const body of [null, "## Summary\n<!-- Add summary here -->", "```md\n" + summary + "\n```"]) {
+  for (const body of [
+    null,
+    "## Summary\n<!-- Add summary here -->",
+    summary.replace("##", "#<!-- comment -->#"),
+    "```md\n" + summary + "\n```",
+  ]) {
     assert.deepEqual(validatePr({ ...pr, body }, paths), ["Missing or empty template sections: Summary."]);
   }
 });

@@ -17,7 +17,7 @@ function parseSections(body) {
   const sections = new Map();
   let section;
   let fence;
-  for (const line of (body ?? "").replace(/<!--[\s\S]*?-->/g, "").split(/\r?\n/)) {
+  for (const line of (body ?? "").replace(/<!--[\s\S]*?-->/g, " ").split(/\r?\n/)) {
     const marker = line.match(/^ {0,3}(`{3,}|~{3,})(.*)$/);
     if (fence) {
       if (marker?.[1].startsWith(fence) && /^[ \t]*$/.test(marker[2])) {
