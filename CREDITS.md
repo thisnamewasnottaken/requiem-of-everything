@@ -29,7 +29,7 @@ The [in-app credits](https://thisnamewasnottaken.github.io/requiem-of-everything
 ## Data and editorial sources
 
 - Composer biographies are courtesy of Wikipedia contributors. Follow the article links in the edition's data for source and attribution.
-- The [fact-check log](public/tools/factcheck-log.md) lists sources behind historical corrections. The [data architecture](docs/architecture/generated/arc42.md#data-architecture) identifies the shipped record sets and their provenance limits.
+- The [fact-check log](tools/factcheck-log.md) lists sources behind historical corrections. The [data architecture](docs/architecture/generated/arc42.md#data-architecture) identifies the shipped record sets and their provenance limits.
 
 ## Media, audio, fonts, and licenses
 
@@ -46,4 +46,4 @@ The [repository license](LICENSE) is CC0 1.0. Third-party material keeps its own
 | Cormorant Garamond and Cinzel | [Cormorant Garamond](https://fonts.google.com/specimen/Cormorant+Garamond) and [Cinzel](https://fonts.google.com/specimen/Cinzel) via Google Fonts; SIL Open Font License 1.1. |
 | Spotify playback and artwork | Linked or embedded from Spotify; not licensed by the repository. |
 
-The [sample licence map](docs/sample-licences.md), [sample manifest](public/samples/manifest.json), and [sample builder](public/tools/build-hall-samples.py) link each bundled Hall audio file to its pinned upstream path, licence evidence, and any unresolved rights questions.
+The [sample licence map](docs/sample-licences.md), [sample manifest](public/samples/manifest.json), and [sample builder](tools/build-hall-samples.py) link each bundled Hall audio file to its pinned upstream path, licence evidence, and any unresolved rights questions.

@@ -194,7 +194,7 @@ The timeline viewport is defined by `(viewStartYear, viewEndYear)`. All position
 | Integration | Vitest                   | Store interactions, data flow                  |
 | Static      | ESLint + TypeScript      | `npm run lint` and `npm run type-check`          |
 
-React tests live in `src/__tests__/` and run with `npm run test:run`. The Playwright routing tests (`npm run test:e2e`) and the V2 Node validators under `public/tools/` are separate from Vitest and are not run by the Pages workflow.
+React tests live in `src/__tests__/` and run with `npm run test:run`. The Playwright routing tests (`npm run test:e2e`) and the V2 Node validators under `tools/` are separate from Vitest and are not run by the Pages workflow.
 
 ---
 

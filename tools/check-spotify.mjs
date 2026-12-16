@@ -3,7 +3,7 @@ import vm from "node:vm";
 
 function loadWindowScript(path) {
   const context = vm.createContext({ window: {} });
-  vm.runInContext(fs.readFileSync(path, "utf8"), context, { filename: path });
+  vm.runInContext(fs.readFileSync(new URL(`../public/${path}`, import.meta.url), "utf8"), context, { filename: path });
   return context.window;
 }
 

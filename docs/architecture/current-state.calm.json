@@ -180,7 +180,7 @@
       "name": "V2 content and media",
       "description": "V2 datasets, script locale bundles and bundled third-party audio samples.",
       "metadata": {
-        "repository-paths": "public/common/; public/locales-src/; public/samples/"
+        "repository-paths": "public/common/; locales-src/; public/samples/"
       }
     },
     {

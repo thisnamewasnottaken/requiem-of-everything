@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import vm from 'node:vm';
 
-const root=new URL('../',import.meta.url);
+const root=new URL('../public/',import.meta.url);
 const context={window:{}};
 for(const file of ['common/data.js','common/instrument-eras.js']){
   const path=fileURLToPath(new URL(file,root));

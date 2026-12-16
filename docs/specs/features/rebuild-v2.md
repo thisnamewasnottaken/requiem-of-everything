@@ -3,7 +3,7 @@
 This is a maintenance spec for the shipped V2 edition. Its pages, technology, routes and interaction details are not future rebuild requirements unless required by the [constitution](../../../.specify/memory/constitution.md), [accepted decisions](../../adr/README.md) or [clean-room rebuild spec](../../../specs/001-clean-room-rebuild/spec.md).
 
 ## Purpose
-V2 is a static HTML/CSS/JavaScript experience served at the application root (on GitHub Pages, `/requiem-of-everything/`). Vite copies only runtime site assets from `public/` into `dist/` without bundling the static files (excluding repository-only directories such as `public/tools/`, `public/locales-src/`, and `public/icons/`) and builds the original React app at `/legacy/v1/` relative to that root. The old `/v2/` home and feature-page links redirect to the corresponding new URLs and retain their query strings and fragments.
+V2 is a static HTML/CSS/JavaScript experience served at the application root (on GitHub Pages, `/requiem-of-everything/`). Vite copies the runtime-only `public/` directory into `dist/` using its default public asset copying and builds the original React app at `/legacy/v1/` relative to that root. Keep maintenance tools, locale sources and icon explorations outside `public/`. The Pages check verifies that runtime files and registered edition routes are present, and that maintenance directories and retired edition routes aren't published. The old `/v2/` home and feature-page links redirect to the corresponding new URLs and retain their query strings and fragments.
 
 ## Pages
 - `index.html`: Home. A hall of light with a dark floor, light columns, incense and three halo destinations. The scene tries WebGL 2 first, then WebGL 1 if initialization fails. If neither starts, or if the active WebGL context is lost, CSS draws the light shafts, pools of light and drifting motes, without animation under `prefers-reduced-motion: reduce`. The shader resumes if the WebGL context is successfully restored. On the 10th draw, the page samples four rows of pixels and switches to CSS if every sampled pixel is near black, regardless of opacity. This includes an untouched, transparent framebuffer. It also switches if no draw has completed when the 8-second timer fires and the page is visible at that point. If neither WebGL renderer initializes at page load, or either startup check switches to CSS, a notice suggests turning on hardware acceleration or allowing WebGL in privacy add-ons. Context loss alone does not show the notice. Dismissing the notice saves that choice in `localStorage` under `roe-gl-notice`. `#credits` opens the credits.
@@ -51,7 +51,7 @@ V2 is a static HTML/CSS/JavaScript experience served at the application root (on
 ## Data and translations
 - `common/data.js` exposes `ROE_DATA`; `common/lives.js`, `instrument-extra.js`, `instrument-eras.js`, `hall-layout.js`, `terms-base.js` and `terms.js` add v2-specific content. River keeps the English `nationalityKey` for geography; localized `nationality` is display-only.
 - `common/i18n.js` resolves `?lang=`, then the shared `i18nextLng` localStorage key, then browser languages, falling back to en-GB. A recognized query language is saved so it carries over to pages linked without the query.
-- For af-ZA, es-ES, fr-FR and pl-PL, edit `locales-src/<lang>/*.json`, then run `node public/tools/build-locales.mjs` from the repo root to regenerate `common/locales/<lang>.js`. The build script does not generate an en-GB bundle; English runtime defaults come from the pages and shared scripts.
+- For af-ZA, es-ES, fr-FR and pl-PL, edit `locales-src/<lang>/*.json`, then run `node tools/build-locales.mjs` from the repo root to regenerate `public/common/locales/<lang>.js`. The build script does not generate an en-GB bundle; English runtime defaults come from the pages and shared scripts.
 
 ## Sound
 - `common/sound.js` (`sound`) is the shared Web Audio engine. The Hall uses local samples when available and falls back to MusyngKite for other patches.
@@ -72,11 +72,11 @@ Run the offline v2 checks with Node:
 
 ```sh
 for check in i18n river-nationality hall instrument-eras lives samples; do
-  node "public/tools/check-$check.mjs" || exit 1
+  node "tools/check-$check.mjs" || exit 1
 done
 ```
 
-`(cd public && node tools/check-spotify.mjs)` additionally checks the Spotify IDs via the public oEmbed endpoint and requires network access; it must run from `public/`. The v2 validators are not part of the current Pages workflow.
+`node tools/check-spotify.mjs` additionally checks the Spotify IDs via the public oEmbed endpoint and requires network access. The v2 validators are not part of the current Pages workflow.
 
 ## Comparison
 See `docs/rebuild/README.md`.

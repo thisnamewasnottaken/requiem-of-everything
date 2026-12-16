@@ -4,7 +4,7 @@ import globals from "globals";
 import tseslint from "typescript-eslint";
 
 export default defineConfig(
-  // Locale bundles are generated from public/locales-src/.
+  // Locale bundles are generated from locales-src/.
   globalIgnores([
     "dist/",
     "coverage/",

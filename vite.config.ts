@@ -7,7 +7,6 @@ import {
   getViteBuildInputs,
   loadVersionsManifest,
 } from "./.github/scripts/versions-manifest.mjs";
-import { copyRuntimePublicAssets } from "./.github/scripts/pages-dist.mjs";
 
 // VITE_BASE_PATH lets you configure the deployment sub-path.
 // GitHub Pages repos: set VITE_BASE_PATH=/repo-name/ in your CI environment.
@@ -91,17 +90,8 @@ export default defineConfig({
         }
       },
     },
-    {
-      name: "copy-runtime-public-assets",
-      apply: "build",
-      writeBundle(options) {
-        const outDir = options.dir ?? path.resolve(import.meta.dirname, "dist");
-        copyRuntimePublicAssets(path.resolve(import.meta.dirname, "public"), outDir, { manifest });
-      },
-    },
   ],
   build: {
-    copyPublicDir: false,
     rollupOptions: {
       input: viteInputs,
     },

@@ -4,6 +4,8 @@
 
 Proposed
 
+This records the previous implementation. See [ADR-0021](0021-keep-development-assets-outside-public.md) for the replacement.
+
 ## Context and problem statement
 
 Vite's default `build.copyPublicDir: true` copies the entire `public/` directory into `dist/` during `npm run build`, and [the Pages workflow](../../.github/workflows/deploy.yml) uploads `dist/` directly to GitHub Pages. Because `public/` also contains repository-only maintenance tooling (`public/tools/`), V2 locale source trees (`public/locales-src/`), and icon exploration files (`public/icons/`), those non-runtime files are currently published to the public site alongside runtime assets.

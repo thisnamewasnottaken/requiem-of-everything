@@ -13,7 +13,7 @@ The same seven-note piano phrase (using E3, A3, E4 and A4) and the same four-par
 
 ## Current inventory
 
-Hall has **23 patch IDs, 28 velocity layers and 377 distinct MP3s**. Audio totals **34,442,938 bytes** (32.85 MiB). Its [builder](../public/tools/build-hall-samples.py) uses mono 44.1 kHz, 128 kbps MP3, at most six seconds per note. The [manifest](../public/samples/manifest.json) maps MIDI keys and dynamics to individual sample paths and records upstream provenance; see the [sample licence map](sample-licences.md) for evidence and unresolved rights. Counts and audio byte totals below cover the checked-in Hall media, not the audition candidates.
+Hall has **23 patch IDs, 28 velocity layers and 377 distinct MP3s**. Audio totals **34,442,938 bytes** (32.85 MiB). Its [builder](../tools/build-hall-samples.py) uses mono 44.1 kHz, 128 kbps MP3, at most six seconds per note. The [manifest](../public/samples/manifest.json) maps MIDI keys and dynamics to individual sample paths and records upstream provenance; see the [sample licence map](sample-licences.md) for evidence and unresolved rights. Counts and audio byte totals below cover the checked-in Hall media, not the audition candidates.
 
 | Path under `public/samples/` | MP3s | Bytes | Upstream |
 | --- | ---: | ---: | --- |
