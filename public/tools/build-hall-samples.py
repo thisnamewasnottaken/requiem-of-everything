@@ -1,3 +1,4 @@
+import argparse
 import json
 import re
 import subprocess
@@ -10,8 +11,13 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SAMPLES = ROOT / "samples"
-VSCO = "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/"
-SSO = "https://raw.githubusercontent.com/peastman/sso/master/"
+VSCO_REPO = "sgossner/VSCO-2-CE"
+VSCO_COMMIT = "440300901dfe9275fd84e0b7763af1f8443ae62e"
+VSCO = f"https://raw.githubusercontent.com/{VSCO_REPO}/{VSCO_COMMIT}/"
+SSO_REPO = "peastman/sso"
+SSO_COMMIT = "32bbdb169aef636b8216029a2e056424ba7c2abb"
+SSO = f"https://raw.githubusercontent.com/{SSO_REPO}/{SSO_COMMIT}/"
+VERIFIED_AT = "2026-12-16"
 NOTE_RE = re.compile(r"(?<![A-Za-z])([A-G])([#b-]?)([0-8])(?!\d)", re.I)
 NOTE_NAMES = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"]
 PATCH_SETTINGS = {
@@ -43,9 +49,118 @@ VSCO_DIRS = {
 }
 
 
-def tree(repo):
+def blob_url(repo, commit, path):
+    return f"https://github.com/{repo}/blob/{commit}/{urllib.parse.quote(path, safe='/')}"
+
+
+def build_provenance(patch, source, file_map, shared_with=None):
+    if source == "vsco":
+        evidence = [
+            {"label": "Repository LICENSE (CC0 1.0 Universal)", "url": blob_url(VSCO_REPO, VSCO_COMMIT, "LICENSE")},
+            {"label": "Repository Readme.txt", "url": blob_url(VSCO_REPO, VSCO_COMMIT, "Readme.txt")},
+        ]
+        attribution = "Versilian Studios (Sam Gossner & Simon Dalzell; sample cutting by Elan Hickler/Soundemote)"
+        if patch == "organ":
+            evidence.append({"label": "Organ Info.txt", "url": blob_url(VSCO_REPO, VSCO_COMMIT, "Keys/Organ/Info.txt")})
+            attribution = "Simon Dalzell (Ivy Audio), redistributed by Versilian Studios LLC"
+        elif patch == "piano":
+            evidence.append({"label": "Upright Piano Info.txt", "url": blob_url(VSCO_REPO, VSCO_COMMIT, "Keys/Upright Piano/Info.txt")})
+            attribution = "Simon Dalzell (Ivy Audio), redistributed by Versilian Studios LLC"
+        return {
+            "source": "VSCO 2 Community Edition",
+            "repository": f"https://github.com/{VSCO_REPO}",
+            "branch": "master",
+            "commit": VSCO_COMMIT,
+            "upstreamVersion": "1.1.0 (master @ 440300901dfe)",
+            "license": "CC0-1.0",
+            "licenseStatus": "verified",
+            "attribution": attribution,
+            "verifiedAt": VERIFIED_AT,
+            "evidence": evidence,
+            "unresolved": None,
+            "files": {
+                out_path: {
+                    "upstreamPath": src_path,
+                    "upstreamUrl": blob_url(VSCO_REPO, VSCO_COMMIT, src_path),
+                }
+                for out_path, src_path in file_map.items()
+            },
+        }
+
+    evidence = [
+        {"label": "Repository LICENSE (CC Sampling Plus 1.0)", "url": blob_url(SSO_REPO, SSO_COMMIT, "LICENSE")},
+        {"label": "Repository README.md", "url": blob_url(SSO_REPO, SSO_COMMIT, "README.md")},
+    ]
+    if patch == "harpsichord":
+        evidence.insert(0, {
+            "label": "Harpsichord README.md (Public Domain / VCSL)",
+            "url": blob_url(SSO_REPO, SSO_COMMIT, "Sonatina Symphonic Orchestra/Harpsichord/README.md"),
+        })
+        license_text = "Public Domain (per-instrument README); CC-Sampling-Plus-1.0 (repo LICENSE)"
+        license_status = "partial"
+        attribution = "Versilian Community Sample Library (Flemish Harpsichord), packaged in Sonatina Symphonic Orchestra (peastman/sso)"
+        unresolved = (
+            "Per-instrument README in peastman/sso declares the Flemish Harpsichord from "
+            "Versilian Community Sample Library (https://versilian-studios.com/vcsl) to be in "
+            "the public domain, but the repository-level LICENSE is CC Sampling Plus 1.0 and "
+            "no separate VCSL licence text is archived in peastman/sso."
+        )
+    elif patch == "celesta":
+        evidence.insert(0, {
+            "label": "Celeste README.md (CC0 / Freesound pack 6166)",
+            "url": blob_url(SSO_REPO, SSO_COMMIT, "Sonatina Symphonic Orchestra/Samples/Celeste/README.md"),
+        })
+        license_text = "CC0-1.0 / Public Domain (per-instrument README); CC-Sampling-Plus-1.0 (repo LICENSE)"
+        license_status = "partial"
+        attribution = "stamperadam (Freesound pack 6166), packaged in Sonatina Symphonic Orchestra (peastman/sso)"
+        unresolved = (
+            "Per-instrument README in peastman/sso states these samples from "
+            "https://freesound.org/people/stamperadam/packs/6166 are in the public domain (CC0), "
+            "but the repository-level LICENSE is CC Sampling Plus 1.0 and the original Freesound "
+            "pack licence record is not independently archived in peastman/sso."
+        )
+    else:
+        license_text = "CC-Sampling-Plus-1.0 (repo LICENSE; per-file origin unresolved)"
+        license_status = "unresolved"
+        attribution = "Sonatina Symphonic Orchestra 1.0 (Mattias Westlund; looped by Signal Experiments)"
+        unresolved = (
+            "No per-instrument licence or origin file exists in Sonatina Symphonic Orchestra/Samples/Chorus/. "
+            "The repository README notes that SSO 1.0 combined multiple third-party sources and that "
+            "original authors and licences are unknown for some legacy soundfonts; the repository-level "
+            "LICENSE is retired Creative Commons Sampling Plus 1.0, which does not grant unrestricted "
+            "verbatim redistribution of standalone sample files under CC0."
+        )
+
+    record = {
+        "source": "Sonatina Symphonic Orchestra",
+        "repository": f"https://github.com/{SSO_REPO}",
+        "branch": "master",
+        "commit": SSO_COMMIT,
+        "upstreamVersion": "post-v4.0 (master @ 32bbdb169aef)",
+        "license": license_text,
+        "licenseStatus": license_status,
+        "attribution": attribution,
+        "verifiedAt": VERIFIED_AT,
+        "evidence": evidence,
+        "unresolved": unresolved,
+        "files": {
+            out_path: {
+                "upstreamPath": src_path,
+                "upstreamUrl": blob_url(SSO_REPO, SSO_COMMIT, src_path),
+            }
+            for out_path, src_path in file_map.items()
+        },
+    }
+    if shared_with:
+        record["sharedWith"] = shared_with
+    return record
+
+
+def tree(repo, commit, cached_path=None):
+    if cached_path:
+        return json.loads(Path(cached_path).read_text(encoding="utf-8"))["tree"]
     result = subprocess.check_output(
-        ["gh", "api", f"repos/{repo}/git/trees/master?recursive=1"], text=True
+        ["gh", "api", f"repos/{repo}/git/trees/{commit}?recursive=1"], text=True
     )
     return json.loads(result)["tree"]
 
@@ -147,8 +262,14 @@ def convert(asset):
 
 
 def main():
-    vsco_tree = tree("sgossner/VSCO-2-CE")
-    sso_tree = tree("peastman/sso")
+    parser = argparse.ArgumentParser(description="Build Hall audio samples and provenance manifest.")
+    parser.add_argument("--manifest-only", action="store_true", help="Write manifest.json without downloading or converting audio.")
+    parser.add_argument("--vsco-tree", help="Optional cached GitHub tree JSON for sgossner/VSCO-2-CE.")
+    parser.add_argument("--sso-tree", help="Optional cached GitHub tree JSON for peastman/sso.")
+    args = parser.parse_args()
+
+    vsco_tree = tree(VSCO_REPO, VSCO_COMMIT, args.vsco_tree)
+    sso_tree = tree(SSO_REPO, SSO_COMMIT, args.sso_tree)
     patch_layers = {}
 
     for patch, directory in VSCO_DIRS.items():
@@ -213,8 +334,11 @@ def main():
     manifest = {}
     assets = []
     inventory = {}
+    choir_file_map = {}
     for patch, layers in patch_layers.items():
         output_layers = []
+        file_map = {}
+        patch_source = None
         for index, layer in enumerate(layers):
             if not layer:
                 continue
@@ -223,42 +347,53 @@ def main():
             )
             output_notes = {}
             for note_text, (source, source_path) in layer.items():
+                patch_source = source
                 note = int(note_text)
                 web_note = NOTE_NAMES[note % 12].replace("#", "%23")
                 layer_suffix = ("-soft" if index == 0 else "-loud") if len(layers) == 2 else ""
                 output_path = f"samples/{patch}/{web_note}{note // 12 - 1}{layer_suffix}.mp3"
                 output_notes[note_text] = output_path
+                file_map[output_path] = source_path
                 assets.append((patch, note, VSCO if source == "vsco" else SSO, source_path, output_path))
             output_layers.append({"vel": velocity, "notes": output_notes})
         attack, release = PATCH_SETTINGS[patch]
-        manifest[patch] = {"layers": output_layers, "attack": attack, "release": release}
+        manifest[patch] = {
+            "layers": output_layers,
+            "attack": attack,
+            "release": release,
+            "provenance": build_provenance(patch, patch_source, file_map),
+        }
+        if patch == "choir":
+            choir_file_map = file_map
         inventory[patch] = sum(len(layer["notes"]) for layer in output_layers)
 
     manifest["oohs"] = {
         "layers": [{"vel": [0, 127], "notes": dict(manifest["choir"]["layers"][0]["notes"])}],
         "attack": PATCH_SETTINGS["oohs"][0],
         "release": PATCH_SETTINGS["oohs"][1],
+        "provenance": build_provenance("oohs", "sso", choir_file_map, shared_with="choir"),
     }
     inventory["oohs"] = inventory["choir"]
 
-    SAMPLES.mkdir(exist_ok=True)
-    failures = []
-    with ThreadPoolExecutor(max_workers=8) as pool:
-        futures = [pool.submit(convert, asset) for asset in assets]
-        for future in as_completed(futures):
-            try:
-                patch, note, source_path, dest = future.result()
-                print(f"{patch}: {note} <- {source_path} ({dest.stat().st_size} bytes)")
-            except Exception as exc:
-                failures.append(str(exc))
-                print(f"FAILED: {exc}")
-    if failures:
-        raise SystemExit(f"{len(failures)} sample conversions failed")
+    if not args.manifest_only:
+        SAMPLES.mkdir(exist_ok=True)
+        failures = []
+        with ThreadPoolExecutor(max_workers=8) as pool:
+            futures = [pool.submit(convert, asset) for asset in assets]
+            for future in as_completed(futures):
+                try:
+                    patch, note, source_path, dest = future.result()
+                    print(f"{patch}: {note} <- {source_path} ({dest.stat().st_size} bytes)")
+                except Exception as exc:
+                    failures.append(str(exc))
+                    print(f"FAILED: {exc}")
+        if failures:
+            raise SystemExit(f"{len(failures)} sample conversions failed")
 
-    expected = {ROOT / urllib.parse.unquote(asset[-1]) for asset in assets}
-    for path in SAMPLES.rglob("*.mp3"):
-        if path not in expected:
-            path.unlink()
+        expected = {ROOT / urllib.parse.unquote(asset[-1]) for asset in assets}
+        for path in SAMPLES.rglob("*.mp3"):
+            if path not in expected:
+                path.unlink()
     (SAMPLES / "manifest.json").write_text(
         json.dumps(manifest, indent=2) + "\n", encoding="utf-8"
     )

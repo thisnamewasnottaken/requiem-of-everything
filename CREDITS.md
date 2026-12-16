@@ -37,10 +37,11 @@ The [repository license](LICENSE) is CC0 1.0. Third-party material keeps its own
 
 | Material | Source and license |
 | --- | --- |
-| MusyngKite soundfont | [midi-js-soundfonts](https://github.com/gleitz/midi-js-soundfonts), credited in the app as CC BY-SA 3.0. |
-| Orchestral samples | [VSCO 2 Community Edition](https://github.com/sgossner/VSCO-2-CE), Versilian Studios, CC0. |
-| Choir, harpsichord, and celesta samples | [Sonatina Symphonic Orchestra](https://github.com/peastman/sso), Mattias Westlund, CC Sampling Plus 1.0. |
+| MusyngKite soundfont (runtime fallback) | [midi-js-soundfonts](https://github.com/gleitz/midi-js-soundfonts) (`gh-pages`, unpinned at runtime; README asserts CC BY-SA 3.0; repo tooling is MIT; upstream soundfont licence file unresolved). |
+| Orchestral samples (`violin`–`piano`, 19 patches / 285 files) | [VSCO 2 Community Edition](https://github.com/sgossner/VSCO-2-CE) (`master` @ `440300901dfe`, v1.1.0), Versilian Studios (with organ and upright piano by Simon Dalzell / Ivy Audio), verified CC0 1.0 Universal. |
+| Harpsichord and celesta samples (2 patches / 50 files) | [Sonatina Symphonic Orchestra](https://github.com/peastman/sso) (`master` @ `32bbdb169aef`, post-`v4.0`); per-instrument READMEs declare Public Domain / CC0 (VCSL Flemish Harpsichord; stamperadam Freesound pack 6166), while repo `LICENSE` is CC Sampling Plus 1.0 (`partial` — see sample licence map). |
+| Choir and oohs samples (2 patches / 42 distinct files) | [Sonatina Symphonic Orchestra](https://github.com/peastman/sso) (`master` @ `32bbdb169aef`, SSO 1.0 `Chorus/`), Mattias Westlund; repo `LICENSE` is retired CC Sampling Plus 1.0 with no per-instrument origin file (`unresolved` — see sample licence map). |
 | Cormorant Garamond and Cinzel | [Cormorant Garamond](https://fonts.google.com/specimen/Cormorant+Garamond) and [Cinzel](https://fonts.google.com/specimen/Cinzel) via Google Fonts; SIL Open Font License 1.1. |
 | Spotify playback and artwork | Linked or embedded from Spotify; not licensed by the repository. |
 
-The [sample manifest](public/samples/manifest.json) and [sample builder](public/tools/build-hall-samples.py) record the bundled Hall audio and its upstream inputs.
+The [sample licence map](docs/sample-licences.md), [sample manifest](public/samples/manifest.json), and [sample builder](public/tools/build-hall-samples.py) link each bundled Hall audio file to its pinned upstream path, licence evidence, and any unresolved rights questions.

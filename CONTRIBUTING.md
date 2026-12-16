@@ -81,6 +81,7 @@ node public/tools/check-river-nationality.mjs
 node public/tools/check-hall.mjs
 node public/tools/check-instrument-eras.mjs
 node public/tools/check-lives.mjs
+node public/tools/check-samples.mjs
 ```
 
 For Spotify ID changes, run `(cd public && node tools/check-spotify.mjs)` separately. It requires network access to Spotify's public oEmbed endpoint.
