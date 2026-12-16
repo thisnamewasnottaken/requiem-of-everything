@@ -140,6 +140,34 @@ test("enforces Kind consistency with automated links and manual artifacts", () =
   assert.ok(errors.some((e) => e.includes('REQ-01 has Kind "mixed"')), errors.join("\n"));
 });
 
+test("rejects tables whose separator column count does not match the header and parses rows without outer pipes", () => {
+  const brokenSeparator = validEvidence.replace("| --- | --- | --- | --- | --- |", "| --- | --- | --- | --- |");
+  const brokenResult = validateFeatureEvidence({
+    featureDir,
+    specMarkdown: validSpec,
+    evidenceMarkdown: brokenSeparator,
+    repoRoot,
+    fileExists,
+  });
+  assert.ok(
+    brokenResult.errors.some((e) => e.includes('missing "## Scenario-to-evidence mapping" table')),
+    brokenResult.errors.join("\n"),
+  );
+
+  const withoutOuterPipes = validEvidence.replace(
+    "| `FR-001` | Offline support | `automated` | [check-hall.mjs](../../public/tools/check-hall.mjs) | Checked by data validator. |",
+    "`FR-001` | Offline support | `automated` | [check-hall.mjs](../../public/tools/check-hall.mjs) | Checked by data validator.",
+  );
+  const pipeResult = validateFeatureEvidence({
+    featureDir,
+    specMarkdown: validSpec,
+    evidenceMarkdown: withoutOuterPipes,
+    repoRoot,
+    fileExists,
+  });
+  assert.deepEqual(pipeResult.errors, []);
+});
+
 test("validates all checked-in feature specs in this repository", () => {
   const { checked, errors } = validateAllSpecs();
   assert.deepEqual(errors, []);

@@ -50,8 +50,13 @@ function splitTableRow(line) {
   return cells;
 }
 
-function isSeparatorRow(cells) {
-  return cells.length > 0 && cells.every((cell) => /^:?-{3,}:?$/.test(cell));
+function isTableRow(line) {
+  const trimmed = line.trim();
+  return trimmed.length > 0 && /(?:^|[^\\])\|/.test(trimmed);
+}
+
+function isSeparatorRow(cells, expectedColumns) {
+  return cells.length === expectedColumns && cells.every((cell) => /^:?-{3,}:?$/.test(cell));
 }
 
 export function extractSection(markdown, heading) {
@@ -69,15 +74,15 @@ export function extractSection(markdown, heading) {
 export function parseMarkdownTable(sectionText) {
   const lines = sectionText.split("\n");
   for (let i = 0; i < lines.length - 1; i += 1) {
-    if (!lines[i].trim().startsWith("|")) continue;
+    if (!isTableRow(lines[i])) continue;
     const headers = splitTableRow(lines[i]);
+    if (!isTableRow(lines[i + 1])) continue;
     const separator = splitTableRow(lines[i + 1]);
-    if (!lines[i + 1].trim().startsWith("|") || !isSeparatorRow(separator)) continue;
+    if (!isSeparatorRow(separator, headers.length)) continue;
     const rows = [];
     for (let j = i + 2; j < lines.length; j += 1) {
-      const line = lines[j].trim();
-      if (!line.startsWith("|")) break;
-      rows.push(splitTableRow(line));
+      if (!isTableRow(lines[j])) break;
+      rows.push(splitTableRow(lines[j]));
     }
     return { headers, rows };
   }
@@ -106,17 +111,16 @@ export function extractRequirementIds(specMarkdown) {
       continue;
     }
 
-    if (lines[i].trim().startsWith("|") && i + 1 < lines.length && lines[i + 1].trim().startsWith("|")) {
+    if (isTableRow(lines[i]) && i + 1 < lines.length && isTableRow(lines[i + 1])) {
       const headers = splitTableRow(lines[i]);
       const separator = splitTableRow(lines[i + 1]);
-      if (headers[0]?.toLowerCase() === "id" && isSeparatorRow(separator)) {
+      if (headers[0]?.toLowerCase() === "id" && isSeparatorRow(separator, headers.length)) {
         for (let j = i + 2; j < lines.length; j += 1) {
-          const rowLine = lines[j].trim();
-          if (!rowLine.startsWith("|")) {
+          if (!isTableRow(lines[j])) {
             i = j - 1;
             break;
           }
-          const id = stripBackticks(splitTableRow(rowLine)[0] ?? "");
+          const id = stripBackticks(splitTableRow(lines[j])[0] ?? "");
           if (requirementIdPattern.test(id)) record(id);
           if (j === lines.length - 1) i = j;
         }
