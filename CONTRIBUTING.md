@@ -48,9 +48,9 @@ After changing the CALM model, Docify templates, ADR summaries, or a dataset use
 
 The [path-based ADR guard](.github/scripts/architecture-guard.mjs) requires a substantive numbered ADR addition or update for:
 
-- Changes to the constitution or the CALM topology.
-- Changes to `package.json` (direct dependencies and build commands), Vite configuration, the edition manifest or its implementation, or the GitHub Pages deploy workflow or artifact packaging and verification script. The product must still deploy as static files on GitHub Pages, without an operated server ([ADR-0006](docs/adr/0006-require-static-delivery-on-github-pages.md)).
-- Changes to the `/v2/` redirect HTML or redirect script, or changes to the set or file type of HTML routes at the V2 root or under a numbered legacy edition.
+- Any change to `.specify/memory/constitution.md` or `docs/architecture/current-state.calm.json`.
+- Any change to `package.json`, `vite.config.ts`, `versions.json`, `.github/scripts/versions-manifest.mjs`, `.github/workflows/deploy.yml`, or `.github/scripts/pages-dist.mjs`. The product must still deploy as static files on GitHub Pages, without an operated server ([ADR-0006](docs/adr/0006-require-static-delivery-on-github-pages.md)).
+- Any change to `.html` files anywhere under `public/v2/` or to `public/v2/redirect.js`; additions, deletions, or file-type changes of `.html` files directly under `public/` or anywhere under `legacy/vN/` for a numbered edition.
 - Deletion of a numbered ADR.
 
 Routine changes to application code, content, translations, lockfile-only updates, specs, generated documentation, or review tooling do not trigger the guard by themselves. The guard checks paths, not the meaning of a diff: reviewers still check for architecture changes outside those paths and review the reasoning of any record. There is no label or PR-text bypass. The repository administrator can make the **Architecture check** required; the workflow alone does not configure GitHub rulesets.
