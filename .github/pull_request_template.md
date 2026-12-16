@@ -1,6 +1,8 @@
+<!-- Prose-only PRs may keep just a filled-in Summary. For code, product, architecture, ADR, or mixed changes, fill in all seven sections. See CONTRIBUTING.md#pull-request-format for the changed-path rules. -->
+
 ## Summary
 
-<!-- What changed and why? Which edition is affected: V2 (/), React V1 (/legacy/v1/), both, or neither? Link the issue, if any. -->
+<!-- What changed and why? Which edition is affected: V2 (/), React V1 (/legacy/v1/), both, or neither? Link the issue, if any. For prose-only changes, note any links or instructions checked here if you omit Verification and evidence. -->
 
 ## Change type
 
