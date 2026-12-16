@@ -8,7 +8,7 @@
 /api/ai/
 ```
 
-Vite's former development proxy and the unused client were removed (see [ADR-0020](../adr/0020-remove-unused-v1-service-clients.md)). The static Pages deployment has never exposed these endpoints.
+Vite's former development proxy and the unused client were removed (see [ADR-0021](../adr/0021-remove-unused-v1-service-clients.md)). The static Pages deployment has never exposed these endpoints.
 
 ---
 
