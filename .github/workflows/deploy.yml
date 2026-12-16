@@ -45,6 +45,9 @@ jobs:
         env:
           VITE_BASE_PATH: ${{ vars.VITE_BASE_PATH || '/' }}
 
+      - name: Verify Pages artifact
+        run: npm run pages:check
+
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:

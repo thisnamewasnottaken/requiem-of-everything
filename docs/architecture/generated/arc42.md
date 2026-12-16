@@ -489,6 +489,7 @@ See the [decision index](../../adr/README.md) for the review process and histori
 - [ADR-0013: Enforce source isolation and set design principles for rebuilds](../../adr/0013-enforce-source-isolation-and-set-design-principles.md) — Accepted (source access, visual identity and motion).
 - [ADR-0014: Separate rebuild requirements from historical references](../../adr/0014-separate-rebuild-requirements-from-historical-references.md) — Accepted (documentation disposition; no runtime or scope change).
 - [ADR-0015: Complete the owner interview and freeze the rebuild baseline](../../adr/0015-complete-the-owner-interview.md) — Accepted (audience, input pack, compatibility, platform, localization, performance, review evidence, editorial ambiguity, evidence display, corpus scaling and non-goals).
+- [ADR-0016: Limit GitHub Pages published files to runtime site assets](../../adr/0016-limit-pages-published-files.md) — Proposed (allowlist runtime `public/` assets copied into `dist/` and verify before Pages upload).
 
 ## 10. Quality requirements
 
