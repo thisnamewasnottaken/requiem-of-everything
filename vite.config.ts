@@ -14,7 +14,9 @@ import {
 const base = process.env.VITE_BASE_PATH ?? "/";
 const manifest = loadVersionsManifest({ rootDir: import.meta.dirname, checkFiles: true });
 const viteInputs = getViteBuildInputs(manifest, import.meta.dirname);
-const staticDirCopies = getStaticDirCopies(manifest, import.meta.dirname);
+const staticDirCopies = getStaticDirCopies(manifest, import.meta.dirname).sort(
+  (a, b) => b.outSubdir.length - a.outSubdir.length,
+);
 const staticVersionRoutes = manifest.versions
   .filter((version) => version.build.type === "public-static" || version.build.type === "static-dir")
   .map((version) => version.route.replace(/^\/+/, ""));
@@ -56,7 +58,7 @@ export default defineConfig({
           }
           const resolvedPath = (req.url ?? "").split("?", 1)[0];
           for (const copy of staticDirCopies) {
-            const prefix = `${root}${copy.outSubdir}/`;
+            const prefix = copy.outSubdir ? `${root}${copy.outSubdir}/` : root;
             if (resolvedPath.startsWith(prefix)) {
               const rel = resolvedPath.slice(prefix.length) || "index.html";
               const candidate = path.resolve(copy.sourceDir, rel);
