@@ -132,7 +132,7 @@ Include relevant tests or screenshots. The [V2 routing tests](e2e/routing.spec.t
 
 ### Static V2 (`/`)
 
-The rebuild has separate shared data in [`public/common/`](public/common/) and locale source JSON in [`public/locales-src/`](public/locales-src/). For Afrikaans, Spanish, French, and Polish, edit the source JSON rather than the generated bundles in [`public/common/locales/`](public/common/locales/). English defaults live in the pages and shared scripts; there is no English bundle. Keep [`public/locales-src/en-GB/ui.json`](public/locales-src/en-GB/ui.json) in sync with English UI text because the validator reads it.
+V2 has separate shared data in [`public/common/`](public/common/) and locale source JSON in [`public/locales-src/`](public/locales-src/). Edit [`public/locales-src/en-GB/ui.json`](public/locales-src/en-GB/ui.json) for English UI catalog entries and the corresponding locale source JSON for translations. Do not edit the generated browser bundles in [`public/common/locales/`](public/common/locales/) by hand.
 
 After changing translation sources, run these commands and include any regenerated bundles in the PR:
 

@@ -459,7 +459,7 @@ The [`public/samples/manifest.json`](../../../public/samples/manifest.json) supp
 
 ### Localization and browser persistence
 
-- Both editions offer English, Afrikaans, Spanish, French and Polish. V2 English defaults live in page markup and scripts. [Locale source trees](../../../public/locales-src/) feed the [locale builder](../../../public/tools/build-locales.mjs), which emits browser scripts in [`public/common/locales/`](../../../public/common/locales/). The [V2 locale runtime](../../../public/common/i18n.js) merges localized records by stable keys. V1 [i18next](../../../src/i18n/index.ts) and the [data hooks](../../../src/hooks/useData.ts) use separate [JSON namespaces](../../../public/locales/) with an `en-GB` fallback.
+- Both editions offer English, Afrikaans, Spanish, French and Polish. The [V2 English UI catalog](../../../public/locales-src/en-GB/ui.json) and translated [locale source trees](../../../public/locales-src/) feed the [locale builder](../../../public/tools/build-locales.mjs), which emits self-contained browser scripts in [`public/common/locales/`](../../../public/common/locales/). The [V2 locale runtime](../../../public/common/i18n.js) loads the selected script and merges localized records by stable keys. V1 [i18next](../../../src/i18n/index.ts) and the [data hooks](../../../src/hooks/useData.ts) use separate [JSON namespaces](../../../public/locales/) with an `en-GB` fallback.
 - `i18nextLng` shares locale across editions on the same origin. V2 `roe-sound` is used by Home/River/Hall, not Lexicon; `roe-gl-notice` remembers Home’s graphics-notice dismissal. V1 stores `reqe_tour_completed`, `reqe_tour_dismissed`, `reqe_tour_deferred`, `reqe_tour_version_seen` and `reqe_tour_whats_new_dismissed` in [WalkthroughService](../../../src/services/WalkthroughService.ts). The legacy Wikipedia helper defines a `wiki:` cache namespace, but the shipped UI links to articles rather than using that helper. None of these keys writes to Requiem hosting.
 
 ### Interaction, graphics, audio and fallback
@@ -494,6 +494,7 @@ See the [decision index](../../adr/README.md) for the review process and histori
 - [ADR-0018: Map spec scenarios to verification evidence](../../adr/0018-map-spec-scenarios-to-evidence.md) — Proposed (Spec Kit `evidence.md` mapping and CI validator; no runtime or deployment boundary change).
 - [ADR-0019: Record audio sample provenance and licence evidence in the sample manifest](../../adr/0019-record-audio-sample-provenance-and-licence-evidence.md) — Proposed (manifest provenance metadata, pinned sample builder commits, and offline validation; no runtime or deployment boundary change).
 - [ADR-0020: Refresh build and test tooling](../../adr/0020-refresh-build-and-test-tooling.md) — Proposed (dependency and GitHub Actions updates with Node.js 22 for CI; no application runtime or hosting boundary change).
+- [ADR-0021: Generate V2 English UI copy from one catalog](../../adr/0021-generate-v2-english-ui-copy.md) — Proposed (one editable catalog; retain static script loading).
 
 ## 10. Quality requirements
 
