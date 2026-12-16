@@ -56,8 +56,12 @@ function isTableRow(line) {
   return /(?:^|[^\\])\|/.test(trimmed);
 }
 
+function looksLikeSeparatorRow(cells) {
+  return cells.length > 0 && cells.every((cell) => /^:?-{3,}:?$/.test(cell));
+}
+
 function isSeparatorRow(cells, expectedColumns) {
-  return cells.length === expectedColumns && cells.every((cell) => /^:?-{3,}:?$/.test(cell));
+  return cells.length === expectedColumns && looksLikeSeparatorRow(cells);
 }
 
 export function extractSection(markdown, heading) {
@@ -95,6 +99,7 @@ export function extractRequirementIds(specMarkdown) {
   const ids = [];
   const seen = new Set();
   const duplicates = [];
+  const errors = [];
 
   const record = (id) => {
     if (seen.has(id)) {
@@ -115,7 +120,11 @@ export function extractRequirementIds(specMarkdown) {
     if (isTableRow(lines[i]) && i + 1 < lines.length && isTableRow(lines[i + 1])) {
       const headers = splitTableRow(lines[i]);
       const separator = splitTableRow(lines[i + 1]);
-      if (headers[0]?.toLowerCase() === "id" && isSeparatorRow(separator, headers.length)) {
+      if (headers[0]?.toLowerCase() === "id" && looksLikeSeparatorRow(separator)) {
+        if (separator.length !== headers.length) {
+          errors.push(`ID table separator has ${separator.length} columns but header has ${headers.length}.`);
+          continue;
+        }
         for (let j = i + 2; j < lines.length; j += 1) {
           if (!isTableRow(lines[j])) {
             i = j - 1;
@@ -129,7 +138,7 @@ export function extractRequirementIds(specMarkdown) {
     }
   }
 
-  return { ids, duplicates };
+  return { ids, duplicates, errors };
 }
 
 export function isAutomatedEvidencePath(repoRelativePath) {
@@ -160,7 +169,10 @@ export function validateFeatureEvidence({
   const errors = [];
   const featureName = toPosix(relative(repoRoot, featureDir)) || featureDir;
 
-  const { ids: specIds, duplicates: specDuplicates } = extractRequirementIds(specMarkdown);
+  const { ids: specIds, duplicates: specDuplicates, errors: specErrors } = extractRequirementIds(specMarkdown);
+  for (const err of specErrors) {
+    errors.push(`${featureName}/spec.md: ${err}`);
+  }
   if (specIds.length === 0) {
     errors.push(`${featureName}/spec.md: no requirement or scenario IDs (FR-###, SC-###, or REQ-##) found.`);
   }

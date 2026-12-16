@@ -186,6 +186,19 @@ test("rejects tables whose separator column count does not match the header and 
     fileExists,
   });
   assert.deepEqual(subheadingResult.errors, []);
+
+  const brokenSpecTable = validSpec.replace("| --- | --- |", "| --- | --- | --- |");
+  const brokenSpecResult = validateFeatureEvidence({
+    featureDir,
+    specMarkdown: brokenSpecTable,
+    evidenceMarkdown: validEvidence,
+    repoRoot,
+    fileExists,
+  });
+  assert.ok(
+    brokenSpecResult.errors.some((e) => e.includes("ID table separator has 3 columns but header has 2")),
+    brokenSpecResult.errors.join("\n"),
+  );
 });
 
 test("validates all checked-in feature specs in this repository", () => {
