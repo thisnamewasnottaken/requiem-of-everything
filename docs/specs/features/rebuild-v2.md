@@ -61,7 +61,7 @@ V2 is a static HTML/CSS/JavaScript experience served at the application root (on
 - The unlinked `samples/audition/` page compares the shipped Hall piano with a VCSL Steinway B, and the shipped Hall choir (rights unresolved) with a VocalSet-derived SATB ah choir. It references shipped samples in place without repackaging them and does not change production playback or navigation.
 - Both sides of each comparison play the same pitches, timing and nominal loudness without extra effects. Play and Stop work with touch and keyboard. Only the selected side loads samples, and only after explicit play. Switching or stopping cancels pending playback; failures are reported without playing an older selection.
 - New audio is limited to 450 KiB total and 200 KiB on first candidate play. Document per-file provenance, licences, level matching and browser evidence alongside the comparison.
-- Audition candidates are not Hall patches. The Hall manifest and its provenance validator cover Hall media, while the audition attribution documents the separate audition files.
+- Audition candidates are not Hall patches. The Hall manifest and its provenance validator cover Hall media, while the audition attribution documents the separate audition files. Rebuilding Hall samples preserves the audition files.
 - The audition directory URL works on the local Vite development server as well as the built Pages site.
 
 ## Validation

@@ -24,7 +24,7 @@ Every patch in `public/samples/manifest.json` now carries a `provenance` object 
 
 The CALM `v2-content` node describes the Hall samples as bundled third-party audio: they are distributed with the site, not authored by the project. This description does not change the node's ownership, relationships, or deployment boundary.
 
-The [standalone audition](../audio-sample-audition.md) records candidate provenance in [per-file attribution](../../public/samples/audition/ATTRIBUTION.txt) instead of registering the candidates as Hall patches. The audition reuses the existing static delivery boundary and does not change the Hall manifest, production audio engine, or CALM relationships.
+The [standalone audition](../audio-sample-audition.md) records candidate provenance in [per-file attribution](../../public/samples/audition/ATTRIBUTION.txt) instead of registering the candidates as Hall patches. The Hall builder preserves the audition subtree when removing stale Hall samples. The audition reuses the existing static delivery boundary and does not change the Hall manifest, production audio engine, or CALM relationships.
 
 ## Consequences
 
