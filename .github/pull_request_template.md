@@ -1,4 +1,4 @@
-<!-- Prose-only PRs may keep just a filled-in Summary. For code, product, architecture, ADR, or mixed changes, fill in all seven sections. See CONTRIBUTING.md#pull-request-format for the changed-path rules. -->
+<!-- Prose-only PRs may keep just a filled-in Summary. All other PRs must fill in all seven sections. See CONTRIBUTING.md#pull-request-format for the changed-path rules. -->
 
 ## Summary
 

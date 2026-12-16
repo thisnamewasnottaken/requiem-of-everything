@@ -23,7 +23,7 @@ For security vulnerabilities or concerns, follow the [security policy](SECURITY.
 1. Start from `main` on a focused branch: `feat/<short-desc>`, `fix/<short-desc>`, or `docs/<short-desc>`.
 2. Before changing code, read the [constitution](.specify/memory/constitution.md) and use the [architecture index](docs/architecture/generated/index.md) to find the affected specs and decisions. For new features, use the [Spec Kit workflow](.specify/README.md) to write a spec, plan, and tasks, and map each requirement or acceptance scenario ID to automated or named manual evidence in `evidence.md`. For minor changes update the affected [feature or legacy component spec](docs/specs/README.md). The [rebuild spec](specs/001-clean-room-rebuild/spec.md) starts the next rebuild. Ask the owner about unresolved choices rather than treating the reference implementation as a mandate.
 3. Add or update tests for behavior changes. For user-visible changes, add a [Keep a Changelog](https://keepachangelog.com/en/1.0.0/) entry under `[Unreleased]` in [CHANGELOG.md](CHANGELOG.md).
-4. Use imperative, area-prefixed commit messages, for example `timeline: add zoom-to-era shortcut`. Push your branch to your fork or the repository, then open a focused PR against the original repository's `main` and complete the [PR template](.github/pull_request_template.md).
+4. Use imperative, area-prefixed commit messages, for example `timeline: add zoom-to-era shortcut`. Push your branch to your fork or the repository, then open a focused PR against the original repository's `main` and fill in the [required sections](#pull-request-format) of the [PR template](.github/pull_request_template.md).
 
 ## Pull request format
 
