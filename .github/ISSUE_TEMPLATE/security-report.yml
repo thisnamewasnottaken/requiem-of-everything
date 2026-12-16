@@ -1,0 +1,88 @@
+name: Security report
+description: Report a security vulnerability or concern in Requiem of Everything
+title: "[Security]: "
+labels: ["security"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for helping keep Requiem of Everything secure. Please review the [security policy](https://github.com/thisnamewasnottaken/requiem-of-everything/blob/main/SECURITY.md) before submitting.
+
+        **Note:** GitHub Issues are public. Do **not** post personal data, credentials, API keys, tokens, or weaponized exploit payloads. Share only minimal reproduction details and security impact.
+
+  - type: dropdown
+    id: affected-area
+    attributes:
+      label: Affected area
+      description: Which part of the repository or deployed site is affected?
+      options:
+        - "V2 site (/)"
+        - "Legacy V1 edition (/legacy/v1/)"
+        - "Both V2 and V1 editions"
+        - "Dependencies (package.json / package-lock.json)"
+        - "CI / GitHub Actions workflows"
+        - "Repository / documentation"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: severity
+    attributes:
+      label: Estimated severity
+      description: Your initial assessment of the potential impact.
+      options:
+        - "Critical"
+        - "High"
+        - "Medium"
+        - "Low"
+        - "Informational / hardening"
+    validations:
+      required: true
+
+  - type: input
+    id: location
+    attributes:
+      label: Affected route, file, or package
+      description: URL path, file path, workflow, or package name and version.
+      placeholder: "e.g. public/common/html.js, /river.html#focus=..., or package@1.2.3"
+    validations:
+      required: true
+
+  - type: textarea
+    id: summary
+    attributes:
+      label: Summary and impact
+      description: Describe the vulnerability or security concern and how it could affect visitors, contributors, or the repository.
+      placeholder: "What is the issue, and what is the concrete security impact?"
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Minimal reproduction steps
+      description: Provide safe, minimal steps to reproduce or verify the issue. Omit secrets, tokens, and weaponized payloads.
+      placeholder: |
+        1. Open ...
+        2. Observe ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: remediation
+    attributes:
+      label: Suggested fix or references (optional)
+      description: Link relevant advisories (CVE/GHSA), documentation, or a proposed fix if you have one.
+      placeholder: "Optional links or mitigation ideas"
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: acknowledgements
+    attributes:
+      label: Before submitting
+      options:
+        - label: I have checked that this report does not contain secrets, API keys, personal data, or weaponized exploit payloads.
+          required: true
+        - label: I have reviewed the scope and disclosure guidance in [SECURITY.md](https://github.com/thisnamewasnottaken/requiem-of-everything/blob/main/SECURITY.md) and checked existing issues for duplicates.
+          required: true
