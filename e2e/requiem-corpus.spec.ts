@@ -36,7 +36,7 @@ test("the Hall lists new Requiems and retains existing listeners", async ({ page
   await expect(card.getByText("Requiem Canticles")).toBeVisible();
   await expect(card.locator('[data-roe-key="stravinsky-firebird"]')).toBeVisible();
 
-  await page.goto("hall.html#composer=wolfgang-amadeus-mozart");
+  await page.locator("#fComposer").selectOption("wolfgang-amadeus-mozart");
   await expect(card.locator('[data-roe-key="mozart-requiem"]')).toBeVisible();
   await expect(card.locator('[data-roe-key="mozart-magic-flute"]')).toBeVisible();
 });
