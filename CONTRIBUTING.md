@@ -54,14 +54,26 @@ For code changes, run these from the repository root:
 npm run lint
 npm run type-check
 npm run test:run
+npm run versions:check
 npm run build
+npm run versions:check:dist
 npm run pages:check
 npm run architecture:check
 npm run spec:check
 npm run architecture:guard -- origin/main HEAD
 ```
 
-The [GitHub Pages workflow](.github/workflows/deploy.yml) runs type checking, Vitest, the build, and `npm run pages:check` on pushes to `main` or when manually dispatched, then publishes `dist/` to GitHub Pages. It doesn't run lint, Playwright, the hook, or the V2 validators. Keep unit and component tests under `src/` as `*.test.ts`, `*.test.tsx`, `*.spec.ts`, or `*.spec.tsx`.
+The [GitHub Pages workflow](.github/workflows/deploy.yml) runs type checking, Vitest, `npm run versions:check`, the Vite build, `npm run versions:check:dist`, and `npm run pages:check` on pushes to `main` or when manually dispatched, then publishes `dist/` to GitHub Pages. It doesn't run lint, Playwright, the hook, or the V2 validators. Keep unit and component tests under `src/` as `*.test.ts`, `*.test.tsx`, `*.spec.ts`, or `*.spec.tsx`.
+
+The [Browser check workflow](.github/workflows/browser-check.yml) runs on pull requests targeting `main`. Driven by [`versions.json`](versions.json) — the single edition list shared by Vite packaging, Pages deploy checks, and browser tests — it validates the version manifest (`npm run versions:check`), builds the combined site under `/requiem-of-everything/`, verifies that `dist/` contains the current edition and every registered `/legacy/vN/` route and excludes retired editions (`npm run versions:check:dist`), and runs the Playwright suite (`npm run test:e2e`), including [`e2e/version-matrix.spec.ts`](e2e/version-matrix.spec.ts) across desktop, tablet (landscape and portrait), and phone (landscape and portrait). The repository administrator can mark **Browser check** as a required status check in GitHub branch protection or rulesets; the workflow file alone does not configure GitHub rulesets.
+
+### Promoting or retiring an edition
+
+- **Promote a new current edition:** Move the outgoing edition's files to `legacy/vN/` and update [`versions.json`](versions.json) so the outgoing edition has `status: "legacy"`, `route: "/legacy/vN/"`, and `build.type` set to `"vite-entry"` (bundled by Vite) or `"static-dir"` (copied into `dist/legacy/vN/` by Vite), and register the new edition as `current` at `/`. Packaging (`vite.config.ts`), `deploy.yml`, `versions:check:dist`, and `e2e/version-matrix.spec.ts` scale automatically.
+- **Retire the oldest deployed legacy edition ([ADR-0010](docs/adr/0010-retain-rebuilds-at-versioned-legacy-routes.md)):**
+  1. Preserve the outgoing edition's source in an annotated git tag (for example `legacy-v1-final`) and record the material constraint and tag in a numbered ADR.
+  2. Run `node .github/scripts/versions-manifest.mjs --retire <vN> --tag <git-tag> --adr <docs/adr/NNNN-....md> --reason "<reason>"` to move the oldest legacy edition from `versions` to `retired` in [`versions.json`](versions.json).
+  3. Delete `legacy/<vN>/` (and any retired-only source tree), then run `npm run versions:check`, `npm run build`, `npm run versions:check:dist`, and `npm run test:e2e`. The manifest checks reject leftover `legacy/<vN>/` directories on disk or in `dist/`.
 
 The [Architecture workflow](.github/workflows/architecture.yml) runs on PRs targeting `main`, including docs-only PRs. `architecture:check` validates the CALM model, runs the ADR guard and generator tests, and runs `architecture:drift` to check the generated architecture views and the generated block in `DATA_SCHEMA.md`, ignoring LF/CRLF differences. `spec:check` runs the evidence validator's unit tests and checks that each Spec Kit feature spec has a complete `evidence.md` mapping with valid automated evidence paths and registered manual artifacts. `architecture:guard` checks committed changes from the base/head merge base; fetch the target branch and commit your changes before running it locally.
 

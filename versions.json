@@ -1,0 +1,117 @@
+{
+  "current": "v2",
+  "formFactors": [
+    {
+      "id": "desktop",
+      "label": "Desktop",
+      "category": "desktop",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "hasTouch": false
+    },
+    {
+      "id": "tablet-landscape",
+      "label": "Tablet landscape",
+      "category": "tablet",
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "hasTouch": true
+    },
+    {
+      "id": "tablet-portrait",
+      "label": "Tablet portrait",
+      "category": "tablet",
+      "viewport": {
+        "width": 834,
+        "height": 1112
+      },
+      "hasTouch": true
+    },
+    {
+      "id": "phone-landscape",
+      "label": "Phone landscape",
+      "category": "phone",
+      "viewport": {
+        "width": 844,
+        "height": 390
+      },
+      "hasTouch": true
+    },
+    {
+      "id": "phone-portrait",
+      "label": "Phone portrait",
+      "category": "phone",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "hasTouch": true
+    }
+  ],
+  "versions": [
+    {
+      "id": "v2",
+      "label": "Requiem V2",
+      "status": "current",
+      "route": "/",
+      "entryHtml": "public/index.html",
+      "build": {
+        "type": "public-static"
+      },
+      "portraitBehavior": {
+        "mode": "rotate-prompt",
+        "maxWidth": 820,
+        "text": "Please turn your phone sideways"
+      },
+      "routes": [
+        {
+          "path": "",
+          "name": "Home",
+          "readySelector": "#homeTitle",
+          "readyText": "Requiem of Everything"
+        },
+        {
+          "path": "river.html",
+          "name": "Variations Through Time",
+          "readySelector": "#river"
+        },
+        {
+          "path": "hall.html",
+          "name": "Concert Hall",
+          "readySelector": "#hall"
+        },
+        {
+          "path": "terms.html",
+          "name": "Lexicon",
+          "readySelector": "#sky"
+        }
+      ]
+    },
+    {
+      "id": "v1",
+      "label": "Requiem V1",
+      "status": "legacy",
+      "route": "/legacy/v1/",
+      "entryHtml": "legacy/v1/index.html",
+      "build": {
+        "type": "vite-entry"
+      },
+      "portraitBehavior": {
+        "mode": "interactive"
+      },
+      "routes": [
+        {
+          "path": "",
+          "name": "Timeline",
+          "readySelector": "h1",
+          "readyText": "Requiem of Everything"
+        }
+      ]
+    }
+  ],
+  "retired": []
+}
