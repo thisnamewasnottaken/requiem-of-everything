@@ -50,7 +50,8 @@ V2 is a static HTML/CSS/JavaScript experience served at the application root (on
 ## Data and translations
 - `common/data.js` exposes `ROE_DATA`; `common/lives.js`, `instrument-extra.js`, `instrument-eras.js`, `hall-layout.js`, `terms-base.js` and `terms.js` add v2-specific content. River keeps the English `nationalityKey` for geography; localized `nationality` is display-only.
 - `common/i18n.js` resolves `?lang=`, then the shared `i18nextLng` localStorage key, then browser languages, falling back to en-GB. A recognized query language is saved so it carries over to pages linked without the query.
-- For af-ZA, es-ES, fr-FR and pl-PL, edit `locales-src/<lang>/*.json`, then run `node public/tools/build-locales.mjs` from the repo root to regenerate `common/locales/<lang>.js`. The build script does not generate an en-GB bundle; English runtime defaults come from the pages and shared scripts.
+- `locales-src/en-GB/ui.json` is the source for V2 English UI catalog entries. Edit it or the translated `locales-src/<lang>/*.json` files, then run `node public/tools/build-locales.mjs` from the repo root to regenerate `common/locales/<lang>.js` for all five languages. English content records still come from the shared data scripts.
+- Each page loads the selected locale as a relative browser script, including when opened from disk. Translated bundles carry any needed English UI defaults. For counted text, translated plural forms take precedence over English plural forms, followed by the uninflected label and finally the key if no label exists.
 
 ## Sound
 - `common/sound.js` (`sound`) is the shared Web Audio engine. The Hall uses local samples when available and falls back to MusyngKite for other patches.

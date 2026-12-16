@@ -235,6 +235,7 @@ test("the production build serves runtime assets and excludes repository-only pu
   for (const runtimePath of [
     "./",
     "common/data.js",
+    "common/locales/en-GB.js",
     "locales/en-GB/translation.json",
     "samples/manifest.json",
     "v2/index.html",

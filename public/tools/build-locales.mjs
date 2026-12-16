@@ -3,7 +3,7 @@ import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const locales = ['af-ZA', 'es-ES', 'fr-FR', 'pl-PL'];
+const locales = ['en-GB', 'af-ZA', 'es-ES', 'fr-FR', 'pl-PL'];
 const namespaces = [
   'ui',
   'composers',
@@ -18,11 +18,21 @@ const namespaces = [
   'hall'
 ];
 
+const readSource = async (lang, namespace) => JSON.parse(await readFile(
+  path.join(root, 'locales-src', lang, `${namespace}.json`), 'utf8'
+));
+const englishUi = await readSource('en-GB', 'ui');
+
 for (const lang of locales) {
   const locale = { lang };
-  for (const namespace of namespaces) {
-    const file = path.join(root, 'locales-src', lang, `${namespace}.json`);
-    locale[namespace] = JSON.parse(await readFile(file, 'utf8'));
+  if (lang === 'en-GB') {
+    locale.ui = englishUi;
+  } else {
+    for (const namespace of namespaces) {
+      locale[namespace] = await readSource(lang, namespace);
+    }
+    const fallbackUi = Object.fromEntries(Object.entries(englishUi).filter(([key]) => !locale.ui[key]));
+    if (Object.keys(fallbackUi).length) locale.fallbackUi = fallbackUi;
   }
   const output = path.join(root, 'common', 'locales', `${lang}.js`);
   await mkdir(path.dirname(output), { recursive: true });
