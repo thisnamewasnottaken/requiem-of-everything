@@ -18,6 +18,8 @@
     "architecture:generate": "node .github/scripts/architecture-docs.mjs --write",
     "architecture:drift": "node .github/scripts/architecture-docs.mjs --check",
     "architecture:guard": "node .github/scripts/architecture-guard.mjs",
+    "versions:check": "node .github/scripts/versions-manifest.mjs --check && node --test .github/scripts/versions-manifest.test.mjs",
+    "versions:check:dist": "node .github/scripts/versions-manifest.mjs --check-dist",
     "type-check": "tsc --noEmit",
     "i18n:check": "node ./.github/skills/i18n-completeness/scripts/check-and-fill.mjs --check",
     "i18n:strict": "node ./.github/skills/i18n-completeness/scripts/check-and-fill.mjs --check --strict",

@@ -6,6 +6,7 @@ const outcomePlaceholder = "Record the choice and rationale, or explain the expl
 const guardedDirectories = [
   ".github/scripts/architecture-guard",
   ".github/scripts/architecture-docs",
+  ".github/scripts/versions-manifest",
   ".specify/",
   "docs/architecture/",
   "docs/principles/",
@@ -19,6 +20,7 @@ const guardedDirectories = [
 ];
 const guardedFiles = new Set([
   ".github/workflows/architecture.yml",
+  ".github/workflows/browser-check.yml",
   ".github/workflows/deploy.yml",
   "AGENTS.md",
   "CLAUDE.md",
@@ -30,6 +32,7 @@ const guardedFiles = new Set([
   "src/App.tsx",
   "src/hooks/useData.ts",
   "src/main.tsx",
+  "versions.json",
   "vite.config.ts",
 ]);
 

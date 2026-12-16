@@ -1,0 +1,244 @@
+import assert from "node:assert/strict";
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { test } from "node:test";
+import {
+  buildCheckMatrix,
+  expectsRotatePrompt,
+  getStaticDirCopies,
+  getViteBuildInputs,
+  loadVersionsManifest,
+  promoteVersion,
+  resolveDistHtmlPath,
+  resolveVersionRouteUrl,
+  retireVersion,
+  validateManifest,
+} from "./versions-manifest.mjs";
+
+function cloneManifest() {
+  return structuredClone(loadVersionsManifest({ checkFiles: true }));
+}
+
+test("repository versions.json is valid and matches files on disk", () => {
+  const manifest = loadVersionsManifest({ checkFiles: true });
+  assert.equal(manifest.current, "v2");
+  assert.deepEqual(
+    manifest.versions.map((v) => [v.id, v.status, v.route]),
+    [
+      ["v2", "current", "/"],
+      ["v1", "legacy", "/legacy/v1/"],
+    ],
+  );
+  assert.deepEqual(manifest.retired, []);
+  const inputs = getViteBuildInputs(manifest);
+  assert.deepEqual(Object.keys(inputs), ["v1"]);
+  assert.ok(inputs.v1.endsWith(join("legacy", "v1", "index.html")));
+  assert.deepEqual(getStaticDirCopies(manifest), []);
+});
+
+test("promoting a new current version scales packaging inputs, static copies, and browser matrix", () => {
+  const promoted = promoteVersion(cloneManifest(), {
+    outgoingEntryHtml: "legacy/v2/index.html",
+    outgoingBuild: { type: "static-dir", sourceDir: "legacy/v2" },
+    incoming: {
+      id: "v3",
+      label: "Requiem V3",
+      entryHtml: "index.html",
+      build: { type: "vite-entry" },
+      portraitBehavior: { mode: "rotate-prompt", maxWidth: 640, text: "Rotate to landscape" },
+      routes: [{ path: "", name: "Home", readySelector: "#app" }],
+    },
+  });
+
+  assert.equal(promoted.current, "v3");
+  assert.deepEqual(
+    promoted.versions.map((v) => [v.id, v.status, v.route]),
+    [
+      ["v3", "current", "/"],
+      ["v2", "legacy", "/legacy/v2/"],
+      ["v1", "legacy", "/legacy/v1/"],
+    ],
+  );
+
+  const inputs = getViteBuildInputs(promoted, "/repo");
+  assert.deepEqual(Object.keys(inputs).sort(), ["v1", "v3"]);
+  assert.equal(inputs.v3, "/repo/index.html");
+  assert.equal(inputs.v1, "/repo/legacy/v1/index.html");
+
+  const staticCopies = getStaticDirCopies(promoted, "/repo");
+  assert.deepEqual(staticCopies, [
+    { id: "v2", route: "/legacy/v2/", sourceDir: "/repo/legacy/v2", outSubdir: "legacy/v2" },
+  ]);
+
+  const matrix = buildCheckMatrix(promoted);
+  const urls = new Set(matrix.map((entry) => entry.url));
+  assert.ok(urls.has("./"));
+  assert.ok(urls.has("legacy/v2/"));
+  assert.ok(urls.has("legacy/v2/river.html"));
+  assert.ok(urls.has("legacy/v1/"));
+
+  const totalRoutes = promoted.versions.reduce((sum, v) => sum + v.routes.length, 0);
+  assert.equal(matrix.length, totalRoutes * promoted.formFactors.length);
+});
+
+test("retiring the oldest legacy version removes it from packaging and browser checks while recording ADR and tag", () => {
+  const withThree = promoteVersion(cloneManifest(), {
+    outgoingEntryHtml: "legacy/v2/index.html",
+    outgoingBuild: { type: "static-dir", sourceDir: "legacy/v2" },
+    incoming: {
+      id: "v3",
+      label: "Requiem V3",
+      entryHtml: "index.html",
+      build: { type: "vite-entry" },
+      portraitBehavior: { mode: "interactive" },
+      routes: [{ path: "", name: "Home", readySelector: "#app" }],
+    },
+  });
+
+  // Cannot retire current version or skip an older legacy version.
+  assert.throws(
+    () =>
+      retireVersion(withThree, {
+        id: "v3",
+        retiredTag: "v3-final",
+        retirementAdr: "docs/adr/0017-retire-v3.md",
+        reason: "Not allowed",
+      }),
+    /Cannot retire current version/,
+  );
+  assert.throws(
+    () =>
+      retireVersion(withThree, {
+        id: "v2",
+        retiredTag: "legacy-v2-final",
+        retirementAdr: "docs/adr/0017-retire-v2.md",
+        reason: "Out of order",
+      }),
+    /oldest deployed legacy version first/,
+  );
+
+  const afterRetire = retireVersion(withThree, {
+    id: "v1",
+    retiredTag: "legacy-v1-final",
+    retirementAdr: "docs/adr/0017-retire-v1.md",
+    reason: "Pages artifact size limit reached",
+  });
+
+  assert.deepEqual(
+    afterRetire.versions.map((v) => v.id),
+    ["v3", "v2"],
+  );
+  assert.deepEqual(afterRetire.retired, [
+    {
+      id: "v1",
+      label: "Requiem V1",
+      route: "/legacy/v1/",
+      retiredTag: "legacy-v1-final",
+      retirementAdr: "docs/adr/0017-retire-v1.md",
+      reason: "Pages artifact size limit reached",
+    },
+  ]);
+  assert.deepEqual(Object.keys(getViteBuildInputs(afterRetire, "/repo")), ["v3"]);
+  assert.equal(
+    buildCheckMatrix(afterRetire).some((entry) => entry.version.id === "v1"),
+    false,
+  );
+});
+
+test("route URL and dist path resolution work for root and legacy versions", () => {
+  const v2 = { id: "v2", route: "/" };
+  const v1 = { id: "v1", route: "/legacy/v1/" };
+  assert.equal(resolveVersionRouteUrl(v2, ""), "./");
+  assert.equal(resolveVersionRouteUrl(v2, "river.html"), "river.html");
+  assert.equal(resolveVersionRouteUrl(v1, ""), "legacy/v1/");
+  assert.equal(resolveDistHtmlPath(v2, ""), join("dist", "index.html"));
+  assert.equal(resolveDistHtmlPath(v2, "hall.html"), join("dist", "hall.html"));
+  assert.equal(resolveDistHtmlPath(v1, ""), join("dist", "legacy", "v1", "index.html"));
+});
+
+test("portrait rotate-prompt expectation respects version mode and maxWidth", () => {
+  const manifest = cloneManifest();
+  const v2 = manifest.versions.find((v) => v.id === "v2");
+  const v1 = manifest.versions.find((v) => v.id === "v1");
+  const byId = Object.fromEntries(manifest.formFactors.map((ff) => [ff.id, ff]));
+
+  assert.equal(expectsRotatePrompt(v2, byId["phone-portrait"]), true);
+  assert.equal(expectsRotatePrompt(v2, byId["phone-landscape"]), false);
+  assert.equal(expectsRotatePrompt(v2, byId["tablet-portrait"]), false);
+  assert.equal(expectsRotatePrompt(v2, byId["desktop"]), false);
+  assert.equal(expectsRotatePrompt(v1, byId["phone-portrait"]), false);
+});
+
+test("rejects mismatched current version, invalid legacy route, and missing form factor categories", () => {
+  const badCurrent = cloneManifest();
+  badCurrent.current = "v9";
+  assert.throws(() => validateManifest(badCurrent), /current.*v9/);
+
+  const badLegacyRoute = cloneManifest();
+  badLegacyRoute.versions.find((v) => v.id === "v1").route = "/v1/";
+  assert.throws(() => validateManifest(badLegacyRoute), /must use route "\/legacy\/v1\/"/);
+
+  const missingPhone = cloneManifest();
+  missingPhone.formFactors = missingPhone.formFactors.filter((ff) => ff.category !== "phone");
+  assert.throws(() => validateManifest(missingPhone), /must cover "phone"/);
+});
+
+test("detects unregistered legacy dirs, missing dist outputs, and leftover retired dirs or missing retirement ADRs", () => {
+  const root = mkdtempSync(join(tmpdir(), "requiem-versions-test-"));
+  try {
+    mkdirSync(join(root, "public"), { recursive: true });
+    mkdirSync(join(root, "legacy", "v1"), { recursive: true });
+    mkdirSync(join(root, "legacy", "v2"), { recursive: true });
+    writeFileSync(join(root, "public", "index.html"), "<!doctype html>");
+    writeFileSync(join(root, "legacy", "v1", "index.html"), "<!doctype html>");
+    writeFileSync(join(root, "legacy", "v2", "index.html"), "<!doctype html>");
+
+    const manifest = cloneManifest();
+    assert.throws(
+      () => validateManifest(manifest, { rootDir: root, checkFiles: true }),
+      /Unregistered legacy directory on disk: legacy\/v2\//,
+    );
+
+    rmSync(join(root, "legacy", "v2"), { recursive: true, force: true });
+    assert.throws(
+      () => validateManifest(manifest, { rootDir: root, checkFiles: true, checkDist: true }),
+      /Missing built output/,
+    );
+
+    mkdirSync(join(root, "dist", "legacy", "v1"), { recursive: true });
+    for (const file of ["index.html", "river.html", "hall.html", "terms.html"]) {
+      writeFileSync(join(root, "dist", file), "<!doctype html>");
+    }
+    writeFileSync(join(root, "dist", "legacy", "v1", "index.html"), "<!doctype html>");
+
+    assert.doesNotThrow(() => validateManifest(manifest, { rootDir: root, checkFiles: true, checkDist: true }));
+
+    // Retired version checks: ADR must exist and legacy/v1 & dist/legacy/v1 must be removed.
+    const retired = retireVersion(manifest, {
+      id: "v1",
+      retiredTag: "legacy-v1-final",
+      retirementAdr: "docs/adr/0017-retire-v1.md",
+      reason: "Artifact limit",
+    });
+    assert.throws(
+      () => validateManifest(retired, { rootDir: root, checkFiles: true, checkDist: true }),
+      /retirementAdr does not exist/,
+    );
+    mkdirSync(join(root, "docs", "adr"), { recursive: true });
+    writeFileSync(join(root, "docs", "adr", "0017-retire-v1.md"), "# Retire V1\n");
+    assert.throws(
+      () => validateManifest(retired, { rootDir: root, checkFiles: true, checkDist: true }),
+      /still exists on disk at legacy\/v1\//,
+    );
+    rmSync(join(root, "legacy", "v1"), { recursive: true, force: true });
+    assert.throws(
+      () => validateManifest(retired, { rootDir: root, checkFiles: true, checkDist: true }),
+      /must not be packaged in dist\/legacy\/v1\//,
+    );
+    rmSync(join(root, "dist", "legacy", "v1"), { recursive: true, force: true });
+    assert.doesNotThrow(() => validateManifest(retired, { rootDir: root, checkFiles: true, checkDist: true }));
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});

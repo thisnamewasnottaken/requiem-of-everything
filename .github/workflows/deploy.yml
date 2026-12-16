@@ -37,6 +37,9 @@ jobs:
       - name: Run unit tests
         run: npm test -- --run
 
+      - name: Validate version manifest
+        run: npm run versions:check
+
       - name: Build
         # VITE_BASE_PATH must match the GitHub Pages deployment path.
         # For a project page at https://<user>.github.io/<repo>/ set it to /<repo>/.
@@ -44,6 +47,9 @@ jobs:
         run: npm run build
         env:
           VITE_BASE_PATH: ${{ vars.VITE_BASE_PATH || '/' }}
+
+      - name: Verify built version routes
+        run: npm run versions:check:dist
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
