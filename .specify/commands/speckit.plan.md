@@ -154,7 +154,7 @@ Command ends after Phase 1 design. Report branch, IMPL_PLAN path, and generated 
 
 4. **Create or update the scenario-to-evidence mapping** → `evidence.md`:
    - Start from `.specify/templates/evidence-template.md`. Map every `FR-###`, `SC-###`, or `REQ-##` ID in `spec.md` exactly once to automated test/validator links, named manual acceptance artifacts, or both.
-   - Register each referenced manual artifact in `## Manual acceptance artifacts`. Carry any planned automated tests that do not yet exist into `/speckit.tasks` as verification work, and validate the mapping with `npm run spec:evidence`.
+   - Register each referenced manual artifact in `## Manual acceptance artifacts`. Carry any planned automated tests or validators that do not yet exist into `/speckit.tasks` as verification work. Once those files exist, run `npm run spec:evidence`; the completed mapping must pass before opening the PR.
 
 **Output**: data-model.md, /contracts/*, quickstart.md, evidence.md
 

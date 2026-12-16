@@ -202,6 +202,7 @@ Execution steps:
    - Terminology consistency: same canonical term used across all updated sections.
 
 8. Write the updated spec back to `FEATURE_SPEC`.
+   - If `FEATURE_DIR/evidence.md` already exists, keep it in sync with any requirement or acceptance scenario IDs added or retired during clarification. Preserve existing IDs when only the wording changes.
 
 9. **Re-validate Spec Quality Checklist** (if it exists):
    - Check if `FEATURE_DIR/checklists/requirements.md` exists.
