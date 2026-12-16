@@ -16,6 +16,8 @@
 
 Search the [existing issues](https://github.com/thisnamewasnottaken/requiem-of-everything/issues) first. For a bug, include the affected route, steps to reproduce, expected and actual behavior, and relevant details such as browser, viewport, input method, or language. A screenshot helps if the problem is visual. For a feature request, describe what you want to do and what gets in the way today.
 
+For security vulnerabilities or concerns, follow the [security policy](SECURITY.md) and submit a report through the [Security report](https://github.com/thisnamewasnottaken/requiem-of-everything/issues/new?template=security-report.yml) issue form.
+
 ## Workflow
 
 1. Start from `main` on a focused branch: `feat/<short-desc>`, `fix/<short-desc>`, or `docs/<short-desc>`.
