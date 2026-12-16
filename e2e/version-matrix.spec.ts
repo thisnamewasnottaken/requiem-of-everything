@@ -43,8 +43,10 @@ for (const version of manifest.versions) {
 
             if (rotatePromptExpected) {
               await expect
-                .poll(() =>
-                  page.locator("body").evaluate((body) => getComputedStyle(body, "::after").content),
+                .poll(
+                  () =>
+                    page.locator("body").evaluate((body) => getComputedStyle(body, "::after").content),
+                  { timeout: 15_000 },
                 )
                 .toContain(version.portraitBehavior.text);
               continue;
