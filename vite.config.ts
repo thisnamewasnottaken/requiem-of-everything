@@ -18,6 +18,7 @@ const viteInputs = getViteBuildInputs(manifest, import.meta.dirname);
 const staticDirCopies = getStaticDirCopies(manifest, import.meta.dirname).sort(
   (a, b) => b.outSubdir.length - a.outSubdir.length,
 );
+const hasPublicStaticVersion = manifest.versions.some((version) => version.build.type === "public-static");
 const staticVersionRoutes = manifest.versions
   .filter((version) => version.build.type === "public-static" || version.build.type === "static-dir")
   .map((version) => version.route.replace(/^\/+/, ""));
@@ -94,6 +95,7 @@ export default defineConfig({
       name: "copy-runtime-public-assets",
       apply: "build",
       writeBundle(options) {
+        if (!hasPublicStaticVersion) return;
         const outDir = options.dir ?? path.resolve(import.meta.dirname, "dist");
         copyRuntimePublicAssets(path.resolve(import.meta.dirname, "public"), outDir);
       },

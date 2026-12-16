@@ -120,3 +120,60 @@ test("verifyPagesDist rejects missing runtime assets or missing repo workflow di
     rmSync(root, { recursive: true, force: true });
   }
 });
+
+test("verifyPagesDist scales with versions.json after V1 retirement and V2 promotion", () => {
+  const { root, publicDir, distDir } = createFixtureDirs();
+  try {
+    copyRuntimePublicAssets(publicDir, distDir);
+    rmSync(path.join(distDir, "legacy"), { recursive: true, force: true });
+    rmSync(path.join(distDir, "assets"), { recursive: true, force: true });
+
+    const v1RetiredManifest = {
+      current: "v2",
+      versions: [
+        {
+          id: "v2",
+          status: "current",
+          route: "/",
+          build: { type: "public-static" },
+          routes: [{ path: "" }, { path: "river.html" }, { path: "hall.html" }, { path: "terms.html" }],
+        },
+      ],
+      retired: [{ id: "v1" }],
+    };
+    assert.doesNotThrow(() => verifyPagesDist({ publicDir, distDir, manifest: v1RetiredManifest }));
+
+    mkdirSync(path.join(distDir, "legacy/v1"), { recursive: true });
+    writeFileSync(path.join(distDir, "legacy/v1/index.html"), "stale\n");
+    assert.throws(
+      () => verifyPagesDist({ publicDir, distDir, manifest: v1RetiredManifest }),
+      /Retired version must not be published in dist: legacy\/v1/,
+    );
+
+    const v3DistDir = path.join(root, "dist-v3");
+    for (const relPath of ["index.html", "assets/v3.js", "legacy/v2/index.html", "legacy/v2/river.html"]) {
+      const file = path.join(v3DistDir, relPath);
+      mkdirSync(path.dirname(file), { recursive: true });
+      writeFileSync(file, "built\n");
+    }
+    const v3PromotedManifest = {
+      current: "v3",
+      versions: [
+        { id: "v3", status: "current", route: "/", build: { type: "vite-entry" }, routes: [{ path: "" }] },
+        {
+          id: "v2",
+          status: "legacy",
+          route: "/legacy/v2/",
+          build: { type: "static-dir", sourceDir: "legacy/v2" },
+          routes: [{ path: "" }, { path: "river.html" }],
+        },
+      ],
+      retired: [{ id: "v1" }],
+    };
+    assert.doesNotThrow(() =>
+      verifyPagesDist({ publicDir: path.join(root, "missing-public"), distDir: v3DistDir, manifest: v3PromotedManifest }),
+    );
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
