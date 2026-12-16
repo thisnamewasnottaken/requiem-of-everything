@@ -17,7 +17,7 @@ const guardedFiles = new Set([
 
 export function isGuarded({ status, path }) {
   return guardedFiles.has(path)
-    || /^public\/v2\/[^/]+\.html$/.test(path)
+    || /^public\/v2\/(?:[^/]+\/)*[^/]+\.html$/.test(path)
     || (status !== "M" && /^(?:public\/|legacy\/v\d+\/(?:[^/]+\/)*)[^/]+\.html$/.test(path))
     || (status === "D" && decisionRecord.test(path));
 }

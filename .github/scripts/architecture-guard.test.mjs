@@ -21,7 +21,7 @@ test("canonical architecture, static deployment and edition boundaries are guard
 });
 
 test("changes to compatibility aliases and to published HTML route files are guarded", () => {
-  for (const path of ["public/v2/index.html", "public/v2/redirect.js"]) {
+  for (const path of ["public/v2/index.html", "public/v2/archive/hall/index.html", "public/v2/redirect.js"]) {
     for (const status of ["A", "D", "M"]) {
       assert.equal(isGuarded(change(path, status)), true, `${status} ${path}`);
     }
