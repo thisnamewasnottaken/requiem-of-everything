@@ -20,8 +20,9 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
         with:
-          persist-credentials: false
+          fetch-depth: 0
           fetch-tags: true
+          persist-credentials: false
 
       - name: Set up Node
         uses: actions/setup-node@v4
