@@ -4,7 +4,7 @@ import path from 'node:path';
 import vm from 'node:vm';
 import { fileURLToPath } from 'node:url';
 
-const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../public');
 const locales = ['en-GB', 'af-ZA', 'es-ES', 'fr-FR', 'pl-PL'];
 const dataContext = { window: {} };
 vm.runInNewContext(await readFile(path.join(root, 'common/data.js'), 'utf8'), dataContext, { filename: 'common/data.js' });

@@ -3,7 +3,7 @@ import {fileURLToPath} from 'node:url';
 import path from 'node:path';
 import vm from 'node:vm';
 
-const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../public');
 const context = vm.createContext({window: {}});
 
 for (const file of ['common/data.js', 'common/lives.js', 'common/instrument-extra.js']) {

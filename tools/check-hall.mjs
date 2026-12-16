@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import vm from 'node:vm';
 
-const layoutPath=fileURLToPath(new URL('../common/hall-layout.js',import.meta.url));
+const layoutPath=fileURLToPath(new URL('../public/common/hall-layout.js',import.meta.url));
 const context={window:{}};
 vm.runInNewContext(readFileSync(layoutPath,'utf8'),context,{filename:layoutPath});
 const {L,PIECES,layoutSeats,pieceDefs}=context.window.ROE_HALL;

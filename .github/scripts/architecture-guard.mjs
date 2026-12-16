@@ -13,7 +13,7 @@ const guardedDirectories = [
   "docs/principles/",
   "specs/001-clean-room-rebuild/",
   "legacy/",
-  "public/tools/",
+  "tools/",
   "public/v2/",
   "src/i18n/",
   "src/services/",

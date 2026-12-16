@@ -231,10 +231,11 @@ for (const { path, selector, text } of [
   });
 }
 
-test("the production build serves runtime assets and excludes repository-only public files", async ({ request }) => {
+test("the production build serves runtime assets and excludes repository-only files", async ({ request }) => {
   for (const runtimePath of [
     "./",
     "common/data.js",
+    "common/locales/fr-FR.js",
     "locales/en-GB/translation.json",
     "samples/manifest.json",
     "v2/index.html",
@@ -249,6 +250,7 @@ test("the production build serves runtime assets and excludes repository-only pu
     "tools/check-i18n.mjs",
     "locales-src/en-GB/ui.json",
     "icons/sheet.html",
+    "tools/icons/sheet.html",
   ]) {
     const response = await request.get(excludedPath);
     expect(response.status(), `expected 404 for ${excludedPath}`).toBe(404);

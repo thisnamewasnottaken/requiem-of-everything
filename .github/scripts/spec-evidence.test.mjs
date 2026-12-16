@@ -12,7 +12,7 @@ const repoRoot = "/repo";
 const featureDir = "/repo/specs/002-sample";
 const existingFiles = new Set([
   resolve(repoRoot, "e2e/sample.spec.ts"),
-  resolve(repoRoot, "public/tools/check-hall.mjs"),
+  resolve(repoRoot, "tools/check-hall.mjs"),
   resolve(repoRoot, "docs/specs/features/rebuild-v2.md"),
   resolve(repoRoot, "CONTRIBUTING.md"),
 ]);
@@ -39,7 +39,7 @@ const validEvidence = `# Scenario-to-Evidence Mapping: Sample
 | ID | Requirement | Kind | Evidence | Notes |
 | --- | --- | --- | --- | --- |
 | \`REQ-01\` | First outcome | \`mixed\` | [sample.spec.ts](../../e2e/sample.spec.ts), \`manual:review-artifact#section\` | Automated flow plus manual review. |
-| \`FR-001\` | Offline support | \`automated\` | [check-hall.mjs](../../public/tools/check-hall.mjs) | Checked by data validator. |
+| \`FR-001\` | Offline support | \`automated\` | [check-hall.mjs](../../tools/check-hall.mjs) | Checked by data validator. |
 | \`SC-001\` | Visitor task | \`manual\` | \`manual:review-artifact\` | Unprompted visitor check. |
 
 ## Manual acceptance artifacts
@@ -67,7 +67,7 @@ test("recognizes automated test and validator paths and rejects prose docs", () 
   assert.equal(isAutomatedEvidencePath("e2e/routing.spec.ts"), true);
   assert.equal(isAutomatedEvidencePath("src/__tests__/useData.test.ts"), true);
   assert.equal(isAutomatedEvidencePath(".github/scripts/spec-evidence.test.mjs"), true);
-  assert.equal(isAutomatedEvidencePath("public/tools/check-i18n.mjs"), true);
+  assert.equal(isAutomatedEvidencePath("tools/check-i18n.mjs"), true);
   assert.equal(isAutomatedEvidencePath(".github/skills/i18n-completeness/scripts/check-and-fill.mjs"), true);
   assert.equal(isAutomatedEvidencePath("docs/specs/features/rebuild-v2.md"), false);
   assert.equal(isAutomatedEvidencePath("src/App.tsx"), false);
@@ -123,8 +123,8 @@ test("reports missing mappings, orphan IDs, broken test links, non-test links, a
 
 test("enforces Kind consistency with automated links and manual artifacts", () => {
   const mismatched = validEvidence
-    .replace("| `FR-001` | Offline support | `automated` | [check-hall.mjs](../../public/tools/check-hall.mjs) |",
-      "| `FR-001` | Offline support | `manual` | [check-hall.mjs](../../public/tools/check-hall.mjs) |")
+    .replace("| `FR-001` | Offline support | `automated` | [check-hall.mjs](../../tools/check-hall.mjs) |",
+      "| `FR-001` | Offline support | `manual` | [check-hall.mjs](../../tools/check-hall.mjs) |")
     .replace("| `REQ-01` | First outcome | `mixed` | [sample.spec.ts](../../e2e/sample.spec.ts), `manual:review-artifact#section` |",
       "| `REQ-01` | First outcome | `mixed` | [sample.spec.ts](../../e2e/sample.spec.ts) |");
 
@@ -155,8 +155,8 @@ test("rejects tables whose separator column count does not match the header and 
   );
 
   const withoutOuterPipes = validEvidence.replace(
-    "| `FR-001` | Offline support | `automated` | [check-hall.mjs](../../public/tools/check-hall.mjs) | Checked by data validator. |",
-    "`FR-001` | Offline support | `automated` | [check-hall.mjs](../../public/tools/check-hall.mjs) | Checked by data validator.",
+    "| `FR-001` | Offline support | `automated` | [check-hall.mjs](../../tools/check-hall.mjs) | Checked by data validator. |",
+    "`FR-001` | Offline support | `automated` | [check-hall.mjs](../../tools/check-hall.mjs) | Checked by data validator.",
   );
   const pipeResult = validateFeatureEvidence({
     featureDir,

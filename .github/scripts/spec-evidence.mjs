@@ -145,7 +145,7 @@ export function isAutomatedEvidencePath(repoRelativePath) {
   const normalized = posix.normalize(toPosix(repoRelativePath));
   return (
     /(?:^|\/)[^/]+\.(?:test|spec)\.[cm]?[jt]sx?$/.test(normalized)
-    || /^public\/tools\/check-[^/]+\.mjs$/.test(normalized)
+    || /^tools\/check-[^/]+\.mjs$/.test(normalized)
     || /^\.github\/skills\/[^/]+\/scripts\/check-[^/]+\.mjs$/.test(normalized)
   );
 }

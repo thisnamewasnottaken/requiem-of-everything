@@ -1,13 +1,10 @@
 import assert from "node:assert/strict";
-import { existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { cpSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { test } from "node:test";
 import {
-  EXCLUDED_PUBLIC_ENTRIES,
   REQUIRED_DIST_PATHS,
-  RUNTIME_PUBLIC_ASSETS,
-  copyRuntimePublicAssets,
   verifyPagesDist,
 } from "./pages-dist.mjs";
 
@@ -28,16 +25,19 @@ function createFixtureDirs() {
     "locales/en-GB/translation.json",
     "samples/manifest.json",
     "v2/index.html",
-    "tools/check-i18n.mjs",
-    "locales-src/en-GB/ui.json",
-    "icons/sheet.html",
-    "scratch/notes.txt",
   ]) {
     const file = path.join(publicDir, relPath);
     mkdirSync(path.dirname(file), { recursive: true });
     writeFileSync(file, "fixture\n");
   }
 
+  for (const relPath of ["tools/check-i18n.mjs", "locales-src/en-GB/ui.json", "tools/icons/sheet.html"]) {
+    const file = path.join(root, relPath);
+    mkdirSync(path.dirname(file), { recursive: true });
+    writeFileSync(file, "maintenance\n");
+  }
+
+  cpSync(publicDir, distDir, { recursive: true });
   for (const relPath of ["assets/index.js", "legacy/v1/index.html"]) {
     const file = path.join(distDir, relPath);
     mkdirSync(path.dirname(file), { recursive: true });
@@ -47,21 +47,18 @@ function createFixtureDirs() {
   return { root, publicDir, distDir };
 }
 
-test("copyRuntimePublicAssets copies only allowlisted runtime entries and leaves repo dirs intact", () => {
+test("verifyPagesDist accepts new public assets without a hard-coded allowlist", () => {
   const { root, publicDir, distDir } = createFixtureDirs();
   try {
-    copyRuntimePublicAssets(publicDir, distDir);
-
-    for (const entry of RUNTIME_PUBLIC_ASSETS) {
-      assert.equal(existsSync(path.join(distDir, entry)), true, `expected ${entry} in dist`);
-    }
-    for (const entry of [...EXCLUDED_PUBLIC_ENTRIES, "scratch"]) {
-      assert.equal(existsSync(path.join(distDir, entry)), false, `did not expect ${entry} in dist`);
-    }
-    assert.equal(existsSync(path.join(publicDir, "tools/check-i18n.mjs")), true);
-    assert.equal(existsSync(path.join(publicDir, "locales-src/en-GB/ui.json")), true);
+    writeFileSync(path.join(publicDir, "mask.svg"), "<svg />");
+    assert.throws(
+      () => verifyPagesDist({ publicDir, distDir }),
+      /Missing expected top-level dist entry: mask\.svg/,
+    );
+    cpSync(path.join(publicDir, "mask.svg"), path.join(distDir, "mask.svg"));
 
     const result = verifyPagesDist({ publicDir, distDir });
+    assert.equal(result.entries.includes("mask.svg"), true);
     assert.equal(result.entries.includes("tools"), false);
     assert.equal(result.entries.includes("locales-src"), false);
     assert.equal(result.entries.includes("icons"), false);
@@ -73,8 +70,6 @@ test("copyRuntimePublicAssets copies only allowlisted runtime entries and leaves
 test("verifyPagesDist rejects excluded or unexpected entries in dist", () => {
   const { root, publicDir, distDir } = createFixtureDirs();
   try {
-    copyRuntimePublicAssets(publicDir, distDir);
-
     mkdirSync(path.join(distDir, "tools"), { recursive: true });
     assert.throws(
       () => verifyPagesDist({ publicDir, distDir }),
@@ -99,22 +94,35 @@ test("verifyPagesDist rejects excluded or unexpected entries in dist", () => {
   }
 });
 
+test("verifyPagesDist rejects maintenance directories placed back under public", () => {
+  const { root, publicDir, distDir } = createFixtureDirs();
+  try {
+    for (const entry of ["tools", "locales-src", "icons"]) {
+      mkdirSync(path.join(publicDir, entry));
+      assert.throws(
+        () => verifyPagesDist({ publicDir, distDir }),
+        new RegExp(`Non-runtime entry must be kept outside public/: ${entry}`),
+      );
+    }
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
 test("verifyPagesDist rejects missing runtime assets or missing repo workflow directories", () => {
   const { root, publicDir, distDir } = createFixtureDirs();
   try {
-    copyRuntimePublicAssets(publicDir, distDir);
-
     rmSync(path.join(distDir, REQUIRED_DIST_PATHS[0]));
     assert.throws(
       () => verifyPagesDist({ publicDir, distDir }),
       /Missing expected top-level dist entry: index\.html/,
     );
-    copyRuntimePublicAssets(publicDir, distDir);
+    cpSync(publicDir, distDir, { recursive: true });
 
-    rmSync(path.join(publicDir, "locales-src"), { recursive: true, force: true });
+    rmSync(path.join(root, "locales-src"), { recursive: true, force: true });
     assert.throws(
       () => verifyPagesDist({ publicDir, distDir }),
-      /Repository workflow directory missing from public\/: locales-src/,
+      /Missing repository workflow directory outside public\/: locales-src/,
     );
   } finally {
     rmSync(root, { recursive: true, force: true });
@@ -124,7 +132,6 @@ test("verifyPagesDist rejects missing runtime assets or missing repo workflow di
 test("verifyPagesDist scales with versions.json after V1 retirement and V2 promotion", () => {
   const { root, publicDir, distDir } = createFixtureDirs();
   try {
-    copyRuntimePublicAssets(publicDir, distDir);
     rmSync(path.join(distDir, "legacy"), { recursive: true, force: true });
     rmSync(path.join(distDir, "assets"), { recursive: true, force: true });
 
@@ -181,7 +188,7 @@ test("verifyPagesDist scales with versions.json after V1 retirement and V2 promo
       () => verifyPagesDist({ publicDir: v3PublicDir, distDir: v3DistDir, manifest: v3PromotedManifest }),
       /locales\/en-GB\/translation\.json/,
     );
-    copyRuntimePublicAssets(v3PublicDir, v3DistDir, { manifest: v3PromotedManifest });
+    cpSync(v3PublicDir, v3DistDir, { recursive: true });
     assert.doesNotThrow(() =>
       verifyPagesDist({ publicDir: v3PublicDir, distDir: v3DistDir, manifest: v3PromotedManifest }),
     );

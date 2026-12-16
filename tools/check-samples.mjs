@@ -3,7 +3,7 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join, relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const rootDir = fileURLToPath(new URL('../..', import.meta.url));
+const rootDir = fileURLToPath(new URL('../', import.meta.url));
 const publicDir = join(rootDir, 'public');
 const samplesDir = join(publicDir, 'samples');
 const manifestPath = join(samplesDir, 'manifest.json');

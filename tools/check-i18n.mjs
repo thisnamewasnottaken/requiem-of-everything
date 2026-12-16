@@ -9,7 +9,7 @@ const locales = ['af-ZA', 'es-ES', 'fr-FR', 'pl-PL'];
 const dataContext = { window: {} };
 vm.createContext(dataContext);
 for (const file of ['common/data.js', 'common/lives.js', 'common/instrument-extra.js', 'common/instrument-eras.js', 'common/hall-layout.js', 'common/terms-base.js', 'common/terms.js']) {
-  vm.runInContext(await readFile(path.join(root, file), 'utf8'), dataContext, { filename: file });
+  vm.runInContext(await readFile(path.join(root, 'public', file), 'utf8'), dataContext, { filename: file });
 }
 const base = dataContext.window;
 const terms = [...base.ROE_TERMS_BASE, ...base.ROE_TERMS_NEW];

@@ -24,7 +24,7 @@ for (const lang of locales) {
     const file = path.join(root, 'locales-src', lang, `${namespace}.json`);
     locale[namespace] = JSON.parse(await readFile(file, 'utf8'));
   }
-  const output = path.join(root, 'common', 'locales', `${lang}.js`);
+  const output = path.join(root, 'public', 'common', 'locales', `${lang}.js`);
   await mkdir(path.dirname(output), { recursive: true });
   await writeFile(output, `window.ROE_LOCALE = ${JSON.stringify(locale)};\n`);
   console.log(`Built ${path.relative(root, output)}`);

@@ -9,7 +9,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[1] / "public"
 SAMPLES = ROOT / "samples"
 VSCO_REPO = "sgossner/VSCO-2-CE"
 VSCO_COMMIT = "440300901dfe9275fd84e0b7763af1f8443ae62e"
