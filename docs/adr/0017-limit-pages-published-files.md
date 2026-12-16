@@ -4,7 +4,7 @@
 
 Proposed
 
-This records the previous implementation. See [ADR-0020](0020-keep-development-assets-outside-public.md) for the replacement.
+This records the previous implementation. See [ADR-0021](0021-keep-development-assets-outside-public.md) for the replacement.
 
 ## Context and problem statement
 
