@@ -57,14 +57,13 @@ npm run test:run
 npm run build
 npm run architecture:check
 npm run architecture:guard -- origin/main HEAD
-bash .githooks/pre-commit
 ```
 
 The [GitHub Pages workflow](.github/workflows/deploy.yml) runs type checking, Vitest, and the build on pushes to `main` or when manually dispatched, then publishes `dist/` to GitHub Pages. It doesn't run lint, Playwright, the hook, or the V2 validators. Keep unit and component tests under `src/` as `*.test.ts`, `*.test.tsx`, `*.spec.ts`, or `*.spec.tsx`.
 
 The [Architecture workflow](.github/workflows/architecture.yml) runs on PRs targeting `main`, including docs-only PRs. `architecture:check` validates the CALM model, runs the ADR guard and generator tests, and runs `architecture:drift` to check the generated architecture views and the generated block in `DATA_SCHEMA.md`, ignoring LF/CRLF differences. `architecture:guard` checks committed changes from the base/head merge base; fetch the target branch and commit your changes before running it locally.
 
-The pre-commit script runs `npm run i18n:strict` first. By default it runs related Vitest tests when staged source or test-relevant config files match its filters. With `CI=true` or `PRECOMMIT_TEST_SCOPE=full`, it runs the full unit suite. `npm run hooks:install` sets Git's hook path to `.githooks` but does not make the checked-in hook executable. Run it explicitly with `bash .githooks/pre-commit` after staging; don't assume Git ran it automatically.
+The pre-commit script runs `npm run i18n:strict` first. By default it runs related Vitest tests when staged source or test-relevant config files match its filters. With `CI=true` or `PRECOMMIT_TEST_SCOPE=full`, it runs the full unit suite. Run `npm run hooks:install` once per clone to point Git's `core.hooksPath` at `.githooks` so Git executes `.githooks/pre-commit` automatically on `git commit` across Linux, macOS, and Windows (Git Bash). You can also run it directly after staging changes with `.githooks/pre-commit` (or `bash .githooks/pre-commit`), and verify the hook setup with `node --test .github/scripts/pre-commit-hook.test.mjs`.
 
 For changes to browser interactions, routing, or production asset paths, run the [Playwright tests](e2e/):
 
