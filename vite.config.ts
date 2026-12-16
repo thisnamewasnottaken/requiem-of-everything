@@ -48,6 +48,7 @@ export default defineConfig({
         const directoryIndexes = new Set([
           root,
           `${root}v2/`,
+          `${root}samples/audition/`,
           ...staticVersionRoutes.map((route) => `${root}${route}`),
         ]);
         server.middlewares.use((req, res, next) => {

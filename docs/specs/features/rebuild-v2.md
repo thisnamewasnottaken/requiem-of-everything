@@ -32,6 +32,7 @@ V2 is a static HTML/CSS/JavaScript experience served at the application root (on
 - Home keeps the 16 most recent votives. With sound on, each one plays a choir and bell note from the current chord, higher when placed higher and panned by its horizontal position. The CSS fallback hall draws no votives, and no votive is lit while the portrait rotate overlay is showing.
 
 ## Lexicon connections
+- The WebGL haze drifts when motion is allowed. With reduced motion, it keeps a static frame and redraws only at initialization, after viewport or display density changes, and after WebGL context restoration.
 - The selected term's direct connections can be hovered, clicked, long-pressed, or keyboard-focused to reveal a translated **Follow** button. Following opens the connected term; a double-click on the line skips the button. **Back** returns to the term from which the link was followed.
 - Direct neighbors draw closer to the focused term without losing their perspective scale or depth order. Deselecting restores the layout. Reduced motion disables the camera and pull-in transitions.
 
@@ -56,6 +57,13 @@ V2 is a static HTML/CSS/JavaScript experience served at the application root (on
 - `common/sound.js` (`sound`) is the shared Web Audio engine. The Hall uses local samples when available and falls back to MusyngKite for other patches.
 - Home, River and Hall share the `roe-sound` localStorage setting. Lexicon demos are started explicitly with Hear it and do not use that setting. Switching terms or closing the term card stops active demo playback via `sound.stopAll()` and clears pending pulse timers.
 - Silence (Home, River, Hall; `roe-sound=off`) calls `sound.stopAll()`. Every tracked voice fades out over 80 ms and stops, including notes scheduled for later. Notes still loading are dropped, and the reverb's convolver is replaced so its tail is cut too. The audio context is not suspended, so nothing queued plays again on unmute. The Hall also cancels its pending sync and motif-light timers.
+
+### Standalone audio audition
+- The unlinked `samples/audition/` page compares the shipped Hall piano with a VCSL Steinway B, and the shipped Hall choir (rights unresolved) with a VocalSet-derived SATB ah choir. It references shipped samples in place without repackaging them and does not change production playback or navigation.
+- Both sides of each comparison play the same pitches, timing and nominal loudness without extra effects. Play and Stop work with touch and keyboard. Only the selected side loads samples, and only after explicit play. Switching or stopping cancels pending playback; failures are reported without playing an older selection.
+- New audio is limited to 450 KiB total and 200 KiB on first candidate play. Document per-file provenance, licences, level matching and browser evidence alongside the comparison.
+- Audition candidates are not Hall patches. The Hall manifest and its provenance validator cover Hall media, while the audition attribution documents the separate audition files. Rebuilding Hall samples preserves the audition files.
+- The audition directory URL works on the local Vite development server as well as the built Pages site.
 
 ## Validation
 From the repo root, use `npm ci` and `npm run dev`, then open `http://localhost:5173/` for V2 or `http://localhost:5173/legacy/v1/` for V1. For V2 UI changes, also complete the [UI acceptance checklist](../../../CONTRIBUTING.md#ui-acceptance-checklist) and record the results in the PR.
