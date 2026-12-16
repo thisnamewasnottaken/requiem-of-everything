@@ -55,7 +55,6 @@ npm run test:run
 npm run build
 npm run architecture:check
 npm run architecture:guard -- origin/main HEAD
-bash .githooks/pre-commit
 ```
 
 The [GitHub Pages workflow](.github/workflows/deploy.yml) runs type checking, Vitest, and the build on pushes to `main` or when manually dispatched, then publishes `dist/` to GitHub Pages. It doesn't run lint, Playwright, the hook, or the V2 validators. Keep unit and component tests under `src/` as `*.test.ts`, `*.test.tsx`, `*.spec.ts`, or `*.spec.tsx`.
