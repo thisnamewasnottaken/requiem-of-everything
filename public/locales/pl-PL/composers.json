@@ -22,5 +22,61 @@
     "birthPlace": "Żelazowa Wola, Księstwo Warszawskie",
     "nationality": "Polski",
     "wikipediaSlug": "Fryderyk_Chopin"
+  },
+  "michael-haydn": {
+    "name": "Michael Haydn",
+    "shortName": "M. Haydn",
+    "birthPlace": "Rohrau, Arcyksięstwo Austrii",
+    "nationality": "austriacki",
+    "biography": "Młodszy brat Josepha Haydna spędził większość kariery w Salzburgu. Jego muzyka kościelna obejmuje requiem dla arcybiskupa Schrattenbacha, które wpłynęło na mszę żałobną Mozarta."
+  },
+  "luigi-cherubini": {
+    "name": "Luigi Cherubini",
+    "shortName": "Cherubini",
+    "birthPlace": "Florencja, Wielkie Księstwo Toskanii",
+    "nationality": "włoski",
+    "biography": "Urodzony we Florencji Cherubini zrobił karierę w Paryżu i kierował tamtejszym konserwatorium. Pisał opery, takie jak Médée, oraz utwory sakralne, w tym Requiem c-moll wykonane na pogrzebie Beethovena."
+  },
+  "gabriel-faure": {
+    "name": "Gabriel Fauré",
+    "shortName": "Fauré",
+    "birthPlace": "Pamiers, Francja",
+    "nationality": "francuski",
+    "biography": "Fauré uczył się u Camille’a Saint-Saënsa, został organistą w kościele La Madeleine, a później kierował Konserwatorium Paryskim. Obok pieśni i muzyki kameralnej słynie z Requiem, w którym na pierwszy plan wysuwają się spoczynek i pocieszenie."
+  },
+  "maurice-durufle": {
+    "name": "Maurice Duruflé",
+    "shortName": "Duruflé",
+    "birthPlace": "Louviers, Francja",
+    "nationality": "francuski",
+    "biography": "Duruflé poznał chorał w katedrze w Rouen i został organistą paryskiego kościoła Saint-Étienne-du-Mont. W swoim Requiem zaczerpnął znaczną część materiału muzycznego z gregoriańskiej mszy za zmarłych."
+  },
+  "turlough-ocarolan": {
+    "name": "Turlough O'Carolan",
+    "shortName": "O'Carolan",
+    "birthPlace": "Nobber, hrabstwo Meath, Irlandia",
+    "nationality": "Irlandczyk",
+    "biography": "O’Carolan był wędrownym irlandzkim harfistą, śpiewakiem i kompozytorem. Pisał melodie dla mecenasów z całej Irlandii. Wiele z nich przetrwało w repertuarze harfistów, skrzypków i dudziarzy, zanim ukazały się drukiem."
+  },
+  "john-field": {
+    "name": "John Field",
+    "shortName": "Field",
+    "birthPlace": "Dublin, Irlandia",
+    "nationality": "Irlandczyk",
+    "biography": "Urodzony w Dublinie Field studiował grę na fortepianie u Muzia Clementiego w Londynie, a następnie osiadł w Rosji. Chopin podziwiał jego nokturny fortepianowe o śpiewnych melodiach i arpeggiowanym akompaniamencie."
+  },
+  "charles-villiers-stanford": {
+    "name": "Charles Villiers Stanford",
+    "shortName": "Stanford",
+    "birthPlace": "Dublin, Irlandia",
+    "nationality": "Irlandczyk",
+    "biography": "Urodzony w Dublinie Stanford studiował w Cambridge, Lipsku i Berlinie. Był jednym z pierwszych profesorów Royal College of Music. Skomponował siedem symfonii oraz wiele utworów chóralnych, w tym anglikańską muzykę liturgiczną i łacińskie Requiem."
+  },
+  "ina-boyle": {
+    "name": "Ina Boyle",
+    "shortName": "Boyle",
+    "birthPlace": "Bushey Park, Enniskerry, hrabstwo Wicklow, Irlandia",
+    "nationality": "Irlandczyk",
+    "biography": "Boyle komponowała w hrabstwie Wicklow i jeździła do Londynu na lekcje u Ralpha Vaughana Williamsa. Jej utwory rzadko wykonywano za jej życia, lecz nadal pisała muzykę orkiestrową, wokalną i kameralną."
   }
 }

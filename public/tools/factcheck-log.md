@@ -2,6 +2,28 @@
 
 Each entry records a changed field. Where links were removed, they were unsupported as a documented meeting, influence, performance, letter, or direct event effect.
 
+## Requiem and Irish corpus
+
+The entries below cite factual and musical information, not permission to reproduce media. No recordings, scores, lyrics or portraits were added.
+
+| Entry | Public editorial source and what it supports |
+| --- | --- |
+| Michael Haydn and MH 155 | [Biography](https://en.wikipedia.org/wiki/Michael_Haydn): Salzburg career, marriage and correspondence with Joseph. [Requiem](https://en.wikipedia.org/wiki/Requiem_(Michael_Haydn)): Schrattenbach, the December 1771 completion, the Mozarts' attendance in January 1772 and parallels with K. 626. Attendance does not establish that the Mozarts played at the première. |
+| Cherubini and Requiem in C minor | [Biography](https://en.wikipedia.org/wiki/Luigi_Cherubini): appointments, Paris and Vienna operas and Beethoven's reception of *Faniska*. [Requiem](https://en.wikipedia.org/wiki/Requiem_in_C_minor_(Cherubini)): composition in 1816, 1817 première, choral scoring, tam-tam and performance at Beethoven's funeral. |
+| Schumann, Op. 148 | [Requiem](https://en.wikipedia.org/wiki/Requiem_(Schumann)): start in 1852, posthumous publication in 1865 and uncertainty about why he wrote it. |
+| Saint-Saëns, Op. 54 | [Messe de Requiem](https://en.wikipedia.org/wiki/Requiem_(Saint-Sa%C3%ABns)): Albert Libon, the 1878 Saint-Sulpice première and the original scoring. |
+| Fauré and Op. 48 | [Biography](https://en.wikipedia.org/wiki/Gabriel_Faur%C3%A9): study with Saint-Saëns, teaching Ravel, La Madeleine and the Conservatoire. [Requiem](https://en.wikipedia.org/wiki/Requiem_(Faur%C3%A9)): work begun in 1887, first version heard in 1888, full orchestral version in 1900 and choice of liturgical texts. |
+| Dvořák, Op. 89 | [Requiem](https://en.wikipedia.org/wiki/Requiem_(Dvo%C5%99%C3%A1k)): the 1890 composition, 1891 Birmingham première and recurring chromatic motif. |
+| Hindemith, *When Lilacs Last in the Dooryard Bloom'd* | [Work](https://en.wikipedia.org/wiki/When_Lilacs_Last_in_the_Dooryard_Bloom%27d_(Hindemith)): Shaw's commission after Roosevelt's death, full setting of Whitman's elegy and scoring. |
+| Duruflé and Op. 9 | [Biography](https://en.wikipedia.org/wiki/Maurice_Durufl%C3%A9): Rouen, Paris, appointments and later life. [Requiem](https://en.wikipedia.org/wiki/Requiem_(Durufl%C3%A9)): the 1947 setting, Gregorian material, retention of the *Pie Jesu* and three scorings. The comparison with Fauré concerns the choice of texts, not a personal connection. |
+| Stravinsky, *Requiem Canticles* | [Work](https://en.wikipedia.org/wiki/Requiem_Canticles): partial Latin setting, serial technique, 1966 première, scoring and the composer's funeral. |
+| O’Carolan, *Sí Bheag, Sí Mhór* and *Carolan’s Concerto* | [Biography and repertory](https://en.wikipedia.org/wiki/Turlough_O%27Carolan): family, career as a harper and transmission of the tunes. [Sí Bheag, Sí Mhór](https://en.wikipedia.org/wiki/S%C3%AD_Bheag%2C_S%C3%AD_Mh%C3%B3r): traditional attribution and title. The catalog uses approximate timeline placements, not established composition dates. |
+| Field, Piano Concerto No. 2 and Nocturnes | [Biography](https://en.wikipedia.org/wiki/John_Field_(composer)): Clementi, Russian career, Paris performance, and Chopin's admiration and Liszt's edition of the nocturnes. [Concerto](https://en.wikipedia.org/wiki/Piano_Concerto_No._2_(Field)) and [Nocturnes](https://en.wikipedia.org/wiki/Nocturnes_(Field)): dates, scoring, form and the nocturnes’ texture. |
+| Stanford, Op. 63, Op. 91 and Op. 119 No. 3 | [Biography](https://en.wikipedia.org/wiki/Charles_Villiers_Stanford): education, appointments and Beecham's later advocacy. [Catalogue](https://en.wikipedia.org/wiki/List_of_compositions_by_Charles_Villiers_Stanford): Requiem Op. 63 (1896). [Songs of the Sea](https://en.wikipedia.org/wiki/Songs_of_the_Sea_(Stanford)) and [The Blue Bird](https://en.wikipedia.org/wiki/The_Blue_Bird_(Stanford)): texts, scoring, dates and early performances. |
+| Boyle, *The Magic Harp* and *Glencree* | [Biography and works](https://en.wikipedia.org/wiki/Ina_Boyle): training, Wicklow, the Carnegie Award, *Glencree*’s composition in 1924–27 and its complete 1945 radio première. |
+
+## Earlier corrections
+
 Palestrina · pts[1594].moment · “Dies during a plague in Rome” → “Dies of pleurisy in Rome” · The article gives pleurisy as cause of death. https://en.wikipedia.org/wiki/Giovanni_Pierluigi_da_Palestrina
 Palestrina · links · Council text / Victoria “same Roman tradition” / Monteverdi link → clarified post-Trent context / documented Victoria influence / Bach studies and performs Palestrina’s Missa sine nomine (1742) · Palestrina’s article supports the context and influence; Bach’s annotated score and performance material support the mass link. https://en.wikipedia.org/wiki/Giovanni_Pierluigi_da_Palestrina ; https://www.bach-digital.de/receive/BachDigitalWork_Work_00001676?lang=en
 Victoria · pts[1571].year,moment · Ordained in 1571 → ordination dated 1574; first motet book dated 1572 · Corrected to the article’s dates. https://en.wikipedia.org/wiki/Tom%C3%A1s_Luis_de_Victoria

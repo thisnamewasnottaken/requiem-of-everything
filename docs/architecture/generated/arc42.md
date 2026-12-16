@@ -437,8 +437,8 @@ Counts and field names are derived from the published datasets; a field can be o
 
 | Entity | React V1 | Static V2 | Observed fields across all records |
 | --- | --- | --- | --- |
-| Composers | 51 · [`src/data/composers.json`](../../../src/data/composers.json) | 51 · [`public/common/data.js`](../../../public/common/data.js) | `biography`, `birthPlace`, `birthYear`, `compositionIds`, `deathYear`, `era`, `id`, `name`, `nationality`, `secondaryEras`, `shortName`, `tags`, `wikipediaSlug`; `portraitUrl` (V1 only) |
-| Works | 196 · [`src/data/compositions.json`](../../../src/data/compositions.json) | 196 · [`public/common/data.js`](../../../public/common/data.js) | `catalogueNumber`, `composerId`, `description`, `genre`, `id`, `instrumentation`, `key`, `significance`, `spotifyUrl`, `tags`, `title`, `wikipediaSlug`, `yearCompleted`, `yearComposed` |
+| Composers | 59 · [`src/data/composers.json`](../../../src/data/composers.json) | 59 · [`public/common/data.js`](../../../public/common/data.js) | `biography`, `birthPlace`, `birthYear`, `compositionIds`, `deathYear`, `era`, `id`, `name`, `nationality`, `secondaryEras`, `shortName`, `tags`, `wikipediaSlug`; `portraitUrl` (V1 only) |
+| Works | 214 · [`src/data/compositions.json`](../../../src/data/compositions.json) | 214 · [`public/common/data.js`](../../../public/common/data.js) | `catalogueNumber`, `composerId`, `description`, `genre`, `id`, `instrumentation`, `key`, `significance`, `spotifyUrl`, `tags`, `title`, `wikipediaSlug`, `yearCompleted`, `yearComposed`, `yearPremiere` |
 | Eras | 6 · [`src/data/eras.json`](../../../src/data/eras.json) | 6 · [`public/common/data.js`](../../../public/common/data.js) | `characteristics`, `color`, `description`, `endYear`, `id`, `name`, `startYear` |
 | Events | 47 · [`src/data/events.json`](../../../src/data/events.json) | 47 · [`public/common/data.js`](../../../public/common/data.js) | `category`, `description`, `endYear`, `id`, `musicalSignificance`, `region`, `title`, `wikipediaSlug`, `year` |
 | Instruments | 26 · [`src/data/instruments.json`](../../../src/data/instruments.json) | 26 · [`public/common/data.js`](../../../public/common/data.js) | `description`, `eraProminence`, `family`, `id`, `name`, `range`, `role`, `wikipediaSlug` |
@@ -494,6 +494,7 @@ See the [decision index](../../adr/README.md) for the review process and histori
 - [ADR-0018: Map spec scenarios to verification evidence](../../adr/0018-map-spec-scenarios-to-evidence.md) — Proposed (Spec Kit `evidence.md` mapping and CI validator; no runtime or deployment boundary change).
 - [ADR-0019: Record audio sample provenance and licence evidence in the sample manifest](../../adr/0019-record-audio-sample-provenance-and-licence-evidence.md) — Proposed (manifest provenance metadata, pinned sample builder commits, and offline validation; no runtime or deployment boundary change).
 - [ADR-0020: Refresh build and test tooling](../../adr/0020-refresh-build-and-test-tooling.md) — Proposed (dependency and GitHub Actions updates with Node.js 22 for CI; no application runtime or hosting boundary change).
+- [ADR-0021: Expand the bundled Requiem and Irish corpus](../../adr/0021-expand-the-bundled-requiem-and-irish-corpus.md) — Proposed (guarded content disposition; no architecture boundary change).
 
 ## 10. Quality requirements
 

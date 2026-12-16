@@ -355,5 +355,61 @@
     "biography": "The greatest English opera composer since Purcell, Britten revitalized English music with works of extraordinary dramatic power and technical mastery. From Peter Grimes to The Turn of the Screw and the War Requiem, his output combined accessibility with modernist sophistication, establishing Aldeburgh as a major centre of musical life.",
     "birthPlace": "Lowestoft, England",
     "nationality": "English"
+  },
+  "michael-haydn": {
+    "name": "Michael Haydn",
+    "shortName": "M. Haydn",
+    "birthPlace": "Rohrau, Archduchy of Austria",
+    "nationality": "Austrian",
+    "biography": "Joseph Haydn’s younger brother spent most of his career in Salzburg. His church music includes a Requiem for Archbishop Schrattenbach that influenced Mozart’s own setting."
+  },
+  "luigi-cherubini": {
+    "name": "Luigi Cherubini",
+    "shortName": "Cherubini",
+    "birthPlace": "Florence, Grand Duchy of Tuscany",
+    "nationality": "Italian",
+    "biography": "Born in Florence, Cherubini made his career in Paris and directed the Conservatoire. He wrote operas such as Médée as well as sacred works, including the Requiem in C minor that was performed at Beethoven’s funeral."
+  },
+  "gabriel-faure": {
+    "name": "Gabriel Fauré",
+    "shortName": "Fauré",
+    "birthPlace": "Pamiers, France",
+    "nationality": "French",
+    "biography": "Fauré studied with Camille Saint-Saëns, became organist at La Madeleine and later directed the Paris Conservatoire. Alongside his songs and chamber music, his Requiem is known for its focus on rest and consolation."
+  },
+  "maurice-durufle": {
+    "name": "Maurice Duruflé",
+    "shortName": "Duruflé",
+    "birthPlace": "Louviers, France",
+    "nationality": "French",
+    "biography": "Duruflé learned plainchant at Rouen Cathedral and became organist of Saint-Étienne-du-Mont in Paris. He drew much of the music for his Requiem from the Gregorian Mass for the Dead."
+  },
+  "turlough-ocarolan": {
+    "name": "Turlough O'Carolan",
+    "shortName": "O'Carolan",
+    "birthPlace": "Nobber, County Meath, Ireland",
+    "nationality": "Irish",
+    "biography": "O’Carolan was a travelling Irish harper, singer and composer. He wrote airs for patrons across Ireland; many survived in the playing of harpers, fiddlers and pipers before they were collected in print."
+  },
+  "john-field": {
+    "name": "John Field",
+    "shortName": "Field",
+    "birthPlace": "Dublin, Ireland",
+    "nationality": "Irish",
+    "biography": "Born in Dublin, Field studied piano with Muzio Clementi in London before settling in Russia. His piano nocturnes, with their singing melodies and arpeggiated accompaniments, were admired by Chopin."
+  },
+  "charles-villiers-stanford": {
+    "name": "Charles Villiers Stanford",
+    "shortName": "Stanford",
+    "birthPlace": "Dublin, Ireland",
+    "nationality": "Irish",
+    "biography": "Born in Dublin, Stanford studied in Cambridge, Leipzig and Berlin and was a founding professor at the Royal College of Music. He composed seven symphonies and a large body of choral music, including his Anglican church works and his Latin Requiem."
+  },
+  "ina-boyle": {
+    "name": "Ina Boyle",
+    "shortName": "Boyle",
+    "birthPlace": "Bushey Park, Enniskerry, County Wicklow, Ireland",
+    "nationality": "Irish",
+    "biography": "Boyle composed in County Wicklow and travelled to London for lessons with Ralph Vaughan Williams. Performances were rare in her lifetime, but she continued writing orchestral, vocal and chamber music."
   }
 }

@@ -59,6 +59,7 @@ function useTranslatedCompositions(): Composition[] {
         instrumentation: t(`${c.id}.instrumentation`, {
           defaultValue: c.instrumentation,
         }),
+        ...(c.key ? { key: t(`${c.id}.key`, { defaultValue: c.key }) } : {}),
         wikipediaSlug: t(`${c.id}.wikipediaSlug`, {
           defaultValue: c.wikipediaSlug ?? "",
         }) || undefined,

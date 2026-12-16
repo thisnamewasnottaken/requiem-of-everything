@@ -355,5 +355,61 @@
     "biography": "Le plus grand compositeur d'opéra anglais depuis Purcell, Britten revitalisa la musique anglaise avec des œuvres d'une puissance dramatique et d'une maîtrise technique extraordinaires. De Peter Grimes au Tour d'écrou et au War Requiem, sa production allia accessibilité et sophistication moderniste, faisant d'Aldeburgh un centre majeur de la vie musicale.",
     "birthPlace": "Lowestoft, Angleterre",
     "nationality": "Anglais"
+  },
+  "michael-haydn": {
+    "name": "Michael Haydn",
+    "shortName": "M. Haydn",
+    "birthPlace": "Rohrau, archiduché d’Autriche",
+    "nationality": "Autrichien",
+    "biography": "Le frère cadet de Joseph Haydn a passé l’essentiel de sa carrière à Salzbourg. Sa musique sacrée comprend un requiem pour l’archevêque Schrattenbach qui a influencé celui de Mozart."
+  },
+  "luigi-cherubini": {
+    "name": "Luigi Cherubini",
+    "shortName": "Cherubini",
+    "birthPlace": "Florence, grand-duché de Toscane",
+    "nationality": "Italien",
+    "biography": "Né à Florence, Cherubini a fait carrière à Paris et dirigé le Conservatoire. Il a écrit des opéras comme Médée et des œuvres sacrées, dont le Requiem en ut mineur joué aux funérailles de Beethoven."
+  },
+  "gabriel-faure": {
+    "name": "Gabriel Fauré",
+    "shortName": "Fauré",
+    "birthPlace": "Pamiers, France",
+    "nationality": "Français",
+    "biography": "Élève de Camille Saint-Saëns, Fauré est devenu organiste à la Madeleine avant de diriger le Conservatoire de Paris. Outre ses mélodies et sa musique de chambre, on retient son Requiem, tourné vers le repos et la consolation."
+  },
+  "maurice-durufle": {
+    "name": "Maurice Duruflé",
+    "shortName": "Duruflé",
+    "birthPlace": "Louviers, France",
+    "nationality": "Français",
+    "biography": "Duruflé a découvert le plain-chant à la cathédrale de Rouen et est devenu organiste à Saint-Étienne-du-Mont, à Paris. Son Requiem puise l’essentiel de son matériau musical dans la messe grégorienne des morts."
+  },
+  "turlough-ocarolan": {
+    "name": "Turlough O'Carolan",
+    "shortName": "O'Carolan",
+    "birthPlace": "Nobber, comté de Meath, Irlande",
+    "nationality": "Irlandais",
+    "biography": "O’Carolan était un harpiste, chanteur et compositeur itinérant irlandais. Il a composé des airs pour ses mécènes à travers l’Irlande ; beaucoup ont été transmis par les harpistes, violoneux et sonneurs avant d’être recueillis par écrit."
+  },
+  "john-field": {
+    "name": "John Field",
+    "shortName": "Field",
+    "birthPlace": "Dublin, Irlande",
+    "nationality": "Irlandais",
+    "biography": "Né à Dublin, Field a étudié le piano avec Muzio Clementi à Londres avant de s’installer en Russie. Chopin admirait ses nocturnes pour piano, avec leurs mélodies chantantes et leurs accompagnements arpégés."
+  },
+  "charles-villiers-stanford": {
+    "name": "Charles Villiers Stanford",
+    "shortName": "Stanford",
+    "birthPlace": "Dublin, Irlande",
+    "nationality": "Irlandais",
+    "biography": "Né à Dublin, Stanford a étudié à Cambridge, Leipzig et Berlin avant de devenir l’un des premiers professeurs du Royal College of Music. Il a composé sept symphonies et de nombreuses œuvres chorales, dont de la musique liturgique anglicane et un requiem latin."
+  },
+  "ina-boyle": {
+    "name": "Ina Boyle",
+    "shortName": "Boyle",
+    "birthPlace": "Bushey Park, Enniskerry, comté de Wicklow, Irlande",
+    "nationality": "Irlandais",
+    "biography": "Boyle composait dans le comté de Wicklow et se rendait à Londres pour étudier auprès de Ralph Vaughan Williams. Ses œuvres ont rarement été jouées de son vivant, mais elle a continué à écrire de la musique orchestrale, vocale et de chambre."
   }
 }
