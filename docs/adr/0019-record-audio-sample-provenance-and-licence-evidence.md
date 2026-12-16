@@ -22,6 +22,8 @@ Choose option 3. No deployment, runtime, product scope, or CALM topology boundar
 
 Every patch in `public/samples/manifest.json` now carries a `provenance` object with pinned upstream repository, branch, commit SHA, upstream version, declared licence, `licenseStatus` (`verified`, `partial`, or `unresolved`), evidence links, explicit `unresolved` notes where rights or upstream licence records are incomplete, and a `files` map from each bundled MP3 URL to its pinned upstream path and blob URL. [`docs/sample-licences.md`](../sample-licences.md) and [`CREDITS.md`](../../CREDITS.md) summarize the verified evidence and unresolved items (including the runtime `MusyngKite` fallback).
 
+The CALM `v2-content` node describes the Hall samples as bundled third-party audio: they are distributed with the site, not authored by the project. This description does not change the node's ownership, relationships, or deployment boundary.
+
 ## Consequences
 
 - **Gains:** Every bundled MP3 file is traceable to an exact upstream commit and licence record; unresolved rights (`peastman/sso` `choir`/`oohs`, `harpsichord`/`celesta` repo-vs-instrument licence discrepancy, and `MusyngKite` runtime fallback) are explicitly surfaced rather than assumed.

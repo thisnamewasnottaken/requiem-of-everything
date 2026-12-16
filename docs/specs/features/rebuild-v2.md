@@ -63,7 +63,7 @@ From the repo root, use `npm ci` and `npm run dev`, then open `http://localhost:
 Run the offline v2 checks with Node:
 
 ```sh
-for check in i18n river-nationality hall instrument-eras lives; do
+for check in i18n river-nationality hall instrument-eras lives samples; do
   node "public/tools/check-$check.mjs" || exit 1
 done
 ```
