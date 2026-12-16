@@ -82,7 +82,7 @@ Trace scenarios to the constitution and related ADRs. Specify entry points and l
 
 ## Requirements *(mandatory)*
 
-Separate required outcomes and invariants from reference implementation details. Link applicable data contracts, licensed assets, approved ADRs and unresolved owner questions; don't assume answers that change outcomes or architecture boundaries.
+Separate required outcomes and invariants from reference implementation details. Link applicable data contracts, licensed assets, approved ADRs and unresolved owner questions; don't assume answers that change outcomes or architecture boundaries. Give each requirement and measurable outcome a stable ID (`FR-###`, `SC-###`, or `REQ-##`) and map every ID to automated tests or named manual acceptance artifacts in a sibling `evidence.md` validated by `npm run spec:evidence`.
 
 <!--
   ACTION REQUIRED: The content in this section represents placeholders.

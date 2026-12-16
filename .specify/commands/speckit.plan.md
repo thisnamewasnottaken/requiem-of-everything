@@ -152,7 +152,11 @@ Command ends after Phase 1 design. Report branch, IMPL_PLAN path, and generated 
    - Do not include full implementation code, model/service/controller bodies, migrations, or complete test suites
    - Keep this artifact as a validation/run guide; implementation details belong in `tasks.md` and the implementation phase
 
-**Output**: data-model.md, /contracts/*, quickstart.md
+4. **Create or update the scenario-to-evidence mapping** → `evidence.md`:
+   - Start from `.specify/templates/evidence-template.md`. Map every `FR-###`, `SC-###`, or `REQ-##` ID in `spec.md` exactly once to automated test/validator links, named manual acceptance artifacts, or both.
+   - Register each referenced manual artifact in `## Manual acceptance artifacts`. Carry any planned automated tests that do not yet exist into `/speckit.tasks` as verification work, and validate the mapping with `npm run spec:evidence`.
+
+**Output**: data-model.md, /contracts/*, quickstart.md, evidence.md
 
 ## Key rules
 
