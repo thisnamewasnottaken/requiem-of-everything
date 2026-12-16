@@ -52,7 +52,8 @@ function splitTableRow(line) {
 
 function isTableRow(line) {
   const trimmed = line.trim();
-  return trimmed.length > 0 && /(?:^|[^\\])\|/.test(trimmed);
+  if (!trimmed || /^(?:#{1,6}\s|>|(?:[-*+]|\d+\.)\s)/.test(trimmed)) return false;
+  return /(?:^|[^\\])\|/.test(trimmed);
 }
 
 function isSeparatorRow(cells, expectedColumns) {

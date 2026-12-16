@@ -166,6 +166,26 @@ test("rejects tables whose separator column count does not match the header and 
     fileExists,
   });
   assert.deepEqual(pipeResult.errors, []);
+
+  const specWithAdjacentBullet = `| ID | Outcome |
+| --- | --- |
+| \`REQ-01\` | First outcome |
+- **FR-001**: Supports A | B without a blank line before the bullet.
+`;
+  assert.deepEqual(extractRequirementIds(specWithAdjacentBullet).ids, ["REQ-01", "FR-001"]);
+
+  const evidenceWithSubheading = validEvidence.replace(
+    "## Manual acceptance artifacts",
+    "### Notes | Details\n\n## Manual acceptance artifacts",
+  );
+  const subheadingResult = validateFeatureEvidence({
+    featureDir,
+    specMarkdown: validSpec,
+    evidenceMarkdown: evidenceWithSubheading,
+    repoRoot,
+    fileExists,
+  });
+  assert.deepEqual(subheadingResult.errors, []);
 });
 
 test("validates all checked-in feature specs in this repository", () => {
