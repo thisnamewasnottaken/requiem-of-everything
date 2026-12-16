@@ -1062,5 +1062,121 @@
     "instrumentation": "Sopran, tenor i baryton solo, chór, chór chłopięcy, orkiestra, orkiestra kameralna",
     "description": "Monumentalny protest przeciw wojnie, w którym łacińska msza żałobna przeplata się z poezją wojenną Wilfreda Owena. Britten skomponował dzieło na uroczystość poświęcenia odbudowanej katedry w Coventry, zniszczonej podczas bombardowań.",
     "significance": "Jeden z najpotężniejszych muzycznych protestów przeciw wojnie."
+  },
+  "michael-haydn-requiem": {
+    "title": "Msza żałobna za arcybiskupa Zygmunta (Requiem c-moll)",
+    "instrumentation": "Soliści, chór, orkiestra",
+    "description": "Haydn ukończył tę mszę pod koniec 1771 roku, niedługo po śmierci arcybiskupa Salzburga Schrattenbacha.",
+    "significance": "Mozart był obecny na wczesnych wykonaniach. Jego Requiem wykazuje podobieństwa w rytmie początku i temacie fugi.",
+    "key": "c-moll"
+  },
+  "cherubini-requiem-c-minor": {
+    "title": "Requiem c-moll",
+    "instrumentation": "Chór, orkiestra",
+    "description": "Msza napisana na uroczystość upamiętniającą Ludwika XVI zestawia chór mieszany z orkiestrą bez udziału solistów wokalnych.",
+    "significance": "Początek Dies irae wyznacza uderzenie w tam-tam.",
+    "key": "c-moll"
+  },
+  "schumann-requiem": {
+    "title": "Requiem Des-dur",
+    "instrumentation": "Soliści, chór, orkiestra",
+    "description": "Schumann rozpoczął pracę nad dziewięcioczęściową mszą w 1852 roku. Wydano ją pośmiertnie w 1865 roku.",
+    "significance": "Nie znamy żadnego zamówienia na ten utwór, a powód jego powstania pozostaje niejasny.",
+    "key": "Des-dur"
+  },
+  "saint-saens-requiem": {
+    "title": "Requiem",
+    "instrumentation": "Soliści, chór, orkiestra, wielkie organy",
+    "description": "Saint-Saëns napisał mszę ku pamięci swego przyjaciela i mecenasa Alberta Libona. Poprowadził prawykonanie w paryskim kościele Saint-Sulpice.",
+    "significance": "W pierwotnej obsadzie cztery harfy i dwoje organów towarzyszą solistom, chórowi i orkiestrze."
+  },
+  "faure-requiem": {
+    "title": "Requiem d-moll",
+    "instrumentation": "Sopran, baryton, chór, orkiestra, organy",
+    "description": "Z sekwencji Dies irae Fauré opracowuje tylko Pie Jesu, a całość zamyka In Paradisum. Pierwsza wersja zabrzmiała w kościele La Madeleine w 1888 roku.",
+    "significance": "Dobór tekstów stawia wieczny spoczynek i pocieszenie w centrum mszy.",
+    "key": "d-moll"
+  },
+  "dvorak-requiem": {
+    "title": "Requiem",
+    "instrumentation": "Soliści, chór, orkiestra",
+    "description": "Dvořák ukończył mszę w 1890 roku, a rok później poprowadził prawykonanie na festiwalu w Birmingham.",
+    "significance": "W całym utworze powraca czterodźwiękowy motyw chromatyczny.",
+    "key": "b-moll"
+  },
+  "hindemith-lilacs-requiem": {
+    "title": "Gdy bzy ostatnie kwitły na podwórzu: Requiem dla tych, których kochamy",
+    "instrumentation": "Mezzosopran, baryton, chór, orkiestra",
+    "description": "Robert Shaw zamówił utwór po śmierci Franklina D. Roosevelta. Hindemith opracował muzycznie całą elegię Walta Whitmana poświęconą Abrahamowi Lincolnowi.",
+    "significance": "Świecki tekst czyni z tego dzieła amerykański odpowiednik opracowań łacińskiej mszy za zmarłych."
+  },
+  "durufle-requiem": {
+    "title": "Requiem",
+    "instrumentation": "Mezzosopran, baryton, chór, organy (lub orkiestra)",
+    "description": "Duruflé wykorzystał tematy chorału gregoriańskiego. Podobnie jak Fauré zachował Pie Jesu zamiast pełnej sekwencji Dies irae.",
+    "significance": "Istnieją trzy wersje obsady, od akompaniamentu organowego po pełną orkiestrę z organami."
+  },
+  "stravinsky-requiem-canticles": {
+    "title": "Requiem Canticles",
+    "instrumentation": "Alt, bas, chór, orkiestra",
+    "description": "Strawiński opracował fragmenty łacińskiej mszy w zwięzłym utworze wykorzystującym technikę dwunastotonową.",
+    "significance": "Utwór po raz pierwszy zabrzmiał w 1966 roku, a pięć lat później wykonano go na pogrzebie kompozytora."
+  },
+  "ocarolan-si-bheag-si-mhor": {
+    "title": "Sí Bheag, Sí Mhór",
+    "instrumentation": "Harfa irlandzka",
+    "description": "Ta tradycyjna irlandzka melodia nosi nazwę dwóch wzgórz w hrabstwie Leitrim i bywa uznawana za pierwszą pieśń O’Carolana.",
+    "significance": "Atrybucja i dokładna data powstania są niepewne."
+  },
+  "ocarolan-carolans-concerto": {
+    "title": "Carolan's Concerto",
+    "instrumentation": "Harfa irlandzka",
+    "description": "Mimo tytułu jest to melodia na harfę irlandzką, a nie koncert orkiestrowy.",
+    "significance": "Dokładna data powstania jest niepewna; utwór krąży w licznych opracowaniach i nagraniach."
+  },
+  "field-piano-concerto-2": {
+    "title": "Koncert fortepianowy nr 2 As-dur",
+    "instrumentation": "Fortepian, orkiestra",
+    "description": "Drugi koncert fortepianowy Fielda ukończono najpóźniej w 1811 roku. Ma krótki ustęp wolny, a pierwsza część nie kończy się kadencją solisty.",
+    "significance": "Schumann wysoko go cenił. Utwór wciąż wznawiano drukiem, nawet gdy muzyka Fielda traciła na popularności.",
+    "key": "As-dur"
+  },
+  "field-nocturnes": {
+    "title": "Osiemnaście nokturnów",
+    "instrumentation": "Fortepian solo",
+    "description": "Field nazywał nokturnami krótkie utwory fortepianowe o śpiewnej melodii i arpeggiowanym akompaniamencie.",
+    "significance": "Chopin podziwiał te utwory, a Liszt przygotował później ich wydanie."
+  },
+  "stanford-requiem": {
+    "title": "Requiem",
+    "instrumentation": "Soliści, chór, orkiestra",
+    "description": "Stanford skomponował to łacińskie Requiem w 1896 roku na solistów, chór i orkiestrę.",
+    "significance": "To jedno z jego dzieł chóralnych, które po śmierci kompozytora pozostały w repertuarze dzięki poparciu Thomasa Beechama.",
+    "key": "d-moll"
+  },
+  "stanford-songs-of-the-sea": {
+    "title": "Songs of the Sea",
+    "instrumentation": "Baryton, chór męski (lub mieszany), orkiestra",
+    "description": "Stanford opracował pięć wierszy marynistycznych Henry’ego Newbolta, w tym Drake’s Drum i The Old Superb.",
+    "significance": "Baryton Harry Plunket Greene po raz pierwszy wykonał cykl na festiwalu w Leeds w 1904 roku."
+  },
+  "stanford-the-blue-bird": {
+    "title": "The Blue Bird",
+    "instrumentation": "Chór mieszany a cappella",
+    "description": "Wielogłosowa pieśń do wiersza Mary Elizabeth Coleridge o niebieskim ptaku lecącym nad jeziorem.",
+    "significance": "Wysoka linia sopranu nad pozostałymi głosami przywodzi na myśl lot ptaka.",
+    "key": "Ges-dur"
+  },
+  "boyle-the-magic-harp": {
+    "title": "The Magic Harp",
+    "instrumentation": "Orkiestra",
+    "description": "Ta rapsodia orkiestrowa była jednym z pierwszych sukcesów Boyle.",
+    "significance": "Nagroda Carnegiego ułatwiła wydanie partytury i zwróciła na nią uwagę dyrygenta Dana Godfreya."
+  },
+  "boyle-glencree-symphony": {
+    "title": "Symfonia nr 1 „Glencree”",
+    "instrumentation": "Orkiestra",
+    "description": "Pierwsza symfonia Boyle przedstawia w trzech częściach miejsca we wzgórzach Wicklow, w tym Lacken Hill i Lough Bray.",
+    "significance": "Ukończona w 1927 roku, po raz pierwszy zabrzmiała w całości podczas koncertu w studiu radiowym w 1945 roku."
   }
 }

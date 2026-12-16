@@ -207,5 +207,37 @@
   "benjamin-britten": {
     "pts": [null, "Estudia en el Royal College of Music", "Triunfan sus Variaciones sobre un tema de Frank Bridge", "Vuelve a Inglaterra durante la guerra", "Peter Grimes le da fama", "Billy Budd se estrena en Covent Garden", "El Réquiem de guerra se estrena en Coventry", "La enfermedad le obliga a reducir su actividad", "Muere en Aldeburgh"],
     "links": ["La guerra influye en su regreso a Inglaterra", "Los compositores se hacen amigos y se visitan", "Copland y Britten comparten música y amistad"]
+  },
+  "michael-haydn": {
+    "pts": [null, "Es nombrado maestro de capilla en Großwardein", "Es nombrado concertino en Salzburgo", "Se casa con la cantante Maria Magdalena Lipp", "Compone el Réquiem para el arzobispo Schrattenbach", "Consulta a Joseph sobre ofertas fuera de Salzburgo", "Muere en Salzburgo"],
+    "links": ["Mozart oye el Réquiem, que le sirve de modelo", "Pide consejo profesional a su hermano Joseph"]
+  },
+  "luigi-cherubini": {
+    "pts": [null, "Se representa Démophoon en París", "Se estrena Médée en París", "Se estrena Faniska en Viena", "Se estrena el Réquiem en do menor", "Dirige el Conservatorio de París", "Escribe su Réquiem en re menor para coro masculino", "Muere en París"],
+    "links": ["Dirige el Théâtre de Monsieur en el París revolucionario", "Beethoven acoge con entusiasmo Faniska en Viena"]
+  },
+  "gabriel-faure": {
+    "pts": [null, "Estudia piano con Saint-Saëns", "Es nombrado maestro de coro en La Madeleine", "Primera versión del Réquiem en La Madeleine", "Es nombrado organista de La Madeleine", "Dirige el Conservatorio de París", "Se jubila del Conservatorio", "Interpretan su Réquiem en su funeral"],
+    "links": ["Saint-Saëns le enseña piano y alienta su obra", "Es profesor de Ravel en el Conservatorio de París"]
+  },
+  "maurice-durufle": {
+    "pts": [null, "Ingresa en el Conservatorio de París", "Es nombrado organista de Saint-Étienne-du-Mont", "Enseña armonía en el Conservatorio de París", "Termina su Réquiem basado en el canto gregoriano", "Compone cuatro motetes sobre temas gregorianos", "Un accidente de coche pone fin a sus actuaciones", "Muere en Louveciennes"],
+    "links": []
+  },
+  "turlough-ocarolan": {
+    "pts": ["Se muda con su familia al condado de Roscommon", "Pierde la vista a causa de la viruela", null, "Recorre Irlanda como arpista", "Se casa con Mary Maguire", "Muere Mary Maguire", "Muere en el condado de Roscommon"],
+    "links": []
+  },
+  "john-field": {
+    "pts": ["Estudia con Muzio Clementi en Londres", "Toca su Primer concierto para piano en Londres", "Permanece en Rusia tras la marcha de Clementi", "Publica sus primeros nocturnos para piano", "Da conciertos en Moscú y se establece allí", "Toca su Séptimo concierto para piano en París", "Muere en Moscú"],
+    "links": ["Chopin admira los nocturnos para piano de Field"]
+  },
+  "charles-villiers-stanford": {
+    "pts": ["Ingresa en el Queens’ College de Cambridge", "Estudia con Carl Reinecke en Leipzig", "Enseña en el Royal College of Music", "Es nombrado catedrático de música en Cambridge", "Compone su Réquiem, op. 63", "Se estrena Songs of the Sea en Leeds", "Muere en Londres y es enterrado en Westminster"],
+    "links": []
+  },
+  "ina-boyle": {
+    "pts": ["Estudia por correspondencia con Charles Wood", "Estudia contrapunto en Dublín", "Escribe la rapsodia orquestal The Magic Harp", "Comienza a estudiar con Ralph Vaughan Williams", "Termina su sinfonía Glencree", "Escribe su Cuarteto de cuerda en mi menor", "Lament for Bion recibe una mención olímpica", "Muere en Greystones, condado de Wicklow"],
+    "links": []
   }
 }

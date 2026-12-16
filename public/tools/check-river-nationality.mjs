@@ -9,7 +9,7 @@ const locales = ['en-GB', 'af-ZA', 'es-ES', 'fr-FR', 'pl-PL'];
 const dataContext = { window: {} };
 vm.runInNewContext(await readFile(path.join(root, 'common/data.js'), 'utf8'), dataContext, { filename: 'common/data.js' });
 const baseComposers = dataContext.window.ROE_DATA.composers;
-assert.equal(baseComposers.length, 51, 'expected all 51 River composers');
+assert.equal(baseComposers.length, 59, 'expected all 59 River composers');
 const englishNationality = new Map(baseComposers.map(composer => [composer.id, composer.nationality]));
 
 const i18nSource = await readFile(path.join(root, 'common/i18n.js'), 'utf8');
@@ -24,6 +24,7 @@ assert.ok(natLiteral, 'could not extract NAT from river.html');
 const natContext = {};
 vm.runInNewContext(`globalThis.NAT=${natLiteral};`, natContext, { filename: 'river.html#NAT' });
 const nationalities = natContext.NAT;
+assert.equal(nationalities.Irish, 'British Isles');
 
 for (const lang of locales) {
   let translations;

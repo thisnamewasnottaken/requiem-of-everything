@@ -191,11 +191,11 @@ const LANE_KEYS={
   'Central Europe':'central-europe','German lands':'german-lands',France:'france',Iberia:'iberia',Italy:'italy'
 };
 const laneName=lane=>t(`river.region.${LANE_KEYS[lane]}`);
-const NAT={Italian:'Italy',Spanish:'Iberia',French:'France','Belgian-French':'France',German:'German lands','German-Bohemian':'German lands',Austrian:'German lands','Austrian-Bohemian':'German lands','German-British':'German lands','German-American':'German lands','Austrian-American':'German lands',Hungarian:'Central Europe',Czech:'Central Europe','Polish-French':'Central Europe',Russian:'Russia','Russian-Soviet':'Russia','Russian-American':'Russia',English:'British Isles',Norwegian:'Nordic',Finnish:'Nordic',American:'Americas'};
+const NAT={Italian:'Italy',Spanish:'Iberia',French:'France','Belgian-French':'France',German:'German lands','German-Bohemian':'German lands',Austrian:'German lands','Austrian-Bohemian':'German lands','German-British':'German lands','German-American':'German lands','Austrian-American':'German lands',Hungarian:'Central Europe',Czech:'Central Europe','Polish-French':'Central Europe',Russian:'Russia','Russian-Soviet':'Russia','Russian-American':'Russia',English:'British Isles',Irish:'British Isles',Norwegian:'Nordic',Finnish:'Nordic',American:'Americas'};
 const MOVES={'george-frideric-handel':[[1712,'British Isles']],'frederic-chopin':[[1831,'France']],'igor-stravinsky':[[1914,'France'],[1939,'Americas']],
  'sergei-rachmaninoff':[[1918,'Americas']],'arnold-schoenberg':[[1933,'Americas']],'bela-bartok':[[1940,'Americas']],'paul-hindemith':[[1940,'Americas']],
  'christoph-willibald-gluck':[[1774,'France'],[1779,'German lands']],'franz-liszt':[[1823,'France'],[1848,'German lands']],'sergei-prokofiev':[[1918,'Americas'],[1923,'France'],[1936,'Russia']],
- 'domenico-scarlatti':[[1719,'Iberia']]};
+ 'domenico-scarlatti':[[1719,'Iberia']],'luigi-cherubini':[[1788,'France']],'john-field':[[1803,'Russia']]};
 // ---------- hand-sketched lives (prototype: key facts, curves interpolated) ----------
 // [year, output 0..1, standing 0..1, moment?]
 const LIVES={
@@ -500,7 +500,9 @@ function openLife(c){ if(!c||!Object.hasOwn(COMP,c.id)||COMP[c.id]!==c)return; f
   document.getElementById('lName').textContent=c.name; document.getElementById('lName').style.color=rgba(c.rgb,1); document.getElementById('lDates').textContent=`${c.birthYear} — ${c.deathYear} · ${c.birthPlace}`;
   bio.textContent=c.biography; bio.scrollTop=0; document.getElementById('lNote').textContent=c.life?(c.life.note||''):t('river.life.estimated');
   renderLifetimeEvents(c);
-  document.getElementById('lListen').onclick=()=>{const w=c.works[0];window.ROE_PLAYER.mount(document.getElementById('lPlayer'),w?.id, w?.spotifyUrl||`https://open.spotify.com/search/${encodeURIComponent(c.name)}`);};
+  const listen=document.getElementById('lListen'), work=c.works.find(w=>Object.hasOwn(window.ROE_SPOTIFY,w.id))??c.works.find(w=>w.spotifyUrl);
+  listen.hidden=!work;
+  listen.onclick=work?()=>window.ROE_PLAYER.mount(document.getElementById('lPlayer'),work.id,work.spotifyUrl):null;
   life.scrollTop=0;life.classList.add('open'); requestAnimationFrame(()=>{drawSeis(c);paintMore();});
   if(sound.started&&soundEnabled){ const n=[60,64,67,72]; n.forEach((m,i)=>sound.play(c.voice,m-(c.voice==='cello'?12:0),{when:sound.now()+i*.22,dur:1.2,vel:.42})); } }
 function closeLife(){ focus=null; life.classList.remove('open'); document.getElementById('lPlayer').replaceChildren(); tv0=1480; tv1=2000;

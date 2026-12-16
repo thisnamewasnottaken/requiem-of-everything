@@ -37,7 +37,7 @@ The panel is a fixed bottom-center card:
    - Genre badge (era-colored or neutral).
 3. **Description**: Multi-line paragraph.
 4. **Instrumentation** row (small label + value).
-5. **Key** row — only shown when `key` field is present.
+5. **Key** row — only shown when `key` field is present; uses its locale overlay when provided.
 6. **Catalogue number** row — only shown when `catalogueNumber` field is present.
 7. **Significance** block — only shown when `significance` field is present.
 8. **Wikipedia link** — only shown when `wikipediaSlug` is present; opens in new tab with `rel="noopener noreferrer"`.

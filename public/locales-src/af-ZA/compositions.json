@@ -1060,5 +1060,121 @@
     "description": "'n Monumentale anti-oorlogsverklaring wat die Latynse Requiem-mis met Wilfred Owen se oorlogspoësie deurvleg. Gekomponeer vir die inwyding van die herbouде Coventry-katedraal, wat in die Blitz vernietig is.",
     "instrumentation": "Sopraan-, tenoor-, baritonsoliste, koor, seunekoor, orkes, kamerorkes",
     "significance": "Een van die kragtigste musikale verklarings teen oorlog."
+  },
+  "michael-haydn-requiem": {
+    "title": "Requiem in C-mineur (Schrattenbach-Requiem)",
+    "instrumentation": "Soliste, koor, orkes",
+    "description": "Haydn het dié mis teen die einde van 1771 voltooi, kort ná die dood van Salzburg se aartsbiskop Schrattenbach.",
+    "significance": "Mozart was by vroeë uitvoerings teenwoordig; sy Requiem toon ooreenkomste in die openingsritme en ’n fuga-onderwerp.",
+    "key": "C mineur"
+  },
+  "cherubini-requiem-c-minor": {
+    "title": "Requiem in C-mineur",
+    "instrumentation": "Koor, orkes",
+    "description": "Dié mis vir ’n herdenking van Lodewyk XVI stel ’n gemengde koor teenoor die orkes, sonder sangsoliste.",
+    "significance": "’n Hou op die tamtam merk die begin van die Dies irae.",
+    "key": "C mineur"
+  },
+  "schumann-requiem": {
+    "title": "Requiem in D-mol majeur",
+    "instrumentation": "Soliste, koor, orkes",
+    "description": "Schumann het dié mis in nege dele in 1852 begin. Dit is in 1865, ná sy dood, gepubliseer.",
+    "significance": "Geen opdrag is bekend nie, en dit bly onseker waarom hy die mis geskryf het.",
+    "key": "Des majeur"
+  },
+  "saint-saens-requiem": {
+    "title": "Requiem",
+    "instrumentation": "Soliste, koor, orkes, groot orrel",
+    "description": "Saint-Saëns het die mis ter nagedagtenis aan sy vriend en beskermheer Albert Libon geskryf. Hy het die eerste uitvoering by Saint-Sulpice in Parys gedirigeer.",
+    "significance": "Die oorspronklike besetting plaas vier harpe en twee orrels naas soliste, koor en orkes."
+  },
+  "faure-requiem": {
+    "title": "Requiem in D-mineur",
+    "instrumentation": "Sopraan, bariton, koor, orkes, orrel",
+    "description": "Fauré toonset net die Pie Jesu uit die Dies irae-sekwens en sluit af met In Paradisum. ’n Eerste weergawe was in 1888 by La Madeleine te hoor.",
+    "significance": "Die tekskeuse stel ewige rus en vertroosting sentraal in die mis.",
+    "key": "D mineur"
+  },
+  "dvorak-requiem": {
+    "title": "Requiem",
+    "instrumentation": "Soliste, koor, orkes",
+    "description": "Dvořák het die mis in 1890 voltooi en die volgende jaar die eerste uitvoering by die Birmingham-fees gedirigeer.",
+    "significance": "’n Chromatiese motief van vier note keer deur die hele werk terug.",
+    "key": "Bes mineur"
+  },
+  "hindemith-lilacs-requiem": {
+    "title": "When Lilacs Last in the Dooryard Bloom'd ('n Requiem vir ons geliefdes)",
+    "instrumentation": "Mezzosopraan, bariton, koor, orkes",
+    "description": "Robert Shaw het dié werk ná Franklin D. Roosevelt se dood in opdrag gegee. Hindemith het Walt Whitman se volledige treurdig vir Abraham Lincoln getoonset.",
+    "significance": "Die wêreldlike teks maak dit ’n Amerikaanse teenhanger van toonsettings van die Latynse dodemis."
+  },
+  "durufle-requiem": {
+    "title": "Requiem",
+    "instrumentation": "Mezzosopraan, bariton, koor, orrel (of orkes)",
+    "description": "Duruflé het temas uit Gregoriaanse sang verwerk. Soos Fauré behou hy die Pie Jesu eerder as die hele Dies irae-sekwens.",
+    "significance": "Die werk bestaan in drie besettings, van orrelbegeleiding tot ’n volle orkes met orrel."
+  },
+  "stravinsky-requiem-canticles": {
+    "title": "Requiem Canticles",
+    "instrumentation": "Alt, bas, koor, orkes",
+    "description": "Stravinsky het dele van die Latynse mis met twaalftoontegniek in ’n bondige werk getoonset.",
+    "significance": "Die werk is die eerste keer in 1966 gehoor en vyf jaar later by die komponis se begrafnis uitgevoer."
+  },
+  "ocarolan-si-bheag-si-mhor": {
+    "title": "Sí Bheag, Sí Mhór",
+    "instrumentation": "Ierse harp",
+    "description": "Dié tradisionele Ierse wysie is na twee heuwels in die graafskap Leitrim vernoem en word dikwels as O’Carolan se eerste lied beskou.",
+    "significance": "Die outeurskap en presiese datum is onseker."
+  },
+  "ocarolan-carolans-concerto": {
+    "title": "Carolan's Concerto",
+    "instrumentation": "Ierse harp",
+    "description": "Ondanks die naam is dit ’n Ierse harpwysie eerder as ’n uitgeskrewe orkeskonsert.",
+    "significance": "Die presiese datum is onseker; dit het wyd deur verwerkings en opnames versprei."
+  },
+  "field-piano-concerto-2": {
+    "title": "Klavierkonsert nr. 2 in A-mol majeur",
+    "instrumentation": "Klavier, orkes",
+    "description": "Field se Tweede Klavierkonsert was teen 1811 voltooi. Dit het ’n kort stadige deel en geen solokadens aan die einde van die eerste deel nie.",
+    "significance": "Schumann het dit hoog aangeslaan; dit het in druk gebly selfs toe Field se musiek minder bekend geword het.",
+    "key": "As majeur"
+  },
+  "field-nocturnes": {
+    "title": "Agtien Nokturnes",
+    "instrumentation": "Soloklavier",
+    "description": "Field het die nokturne gebruik vir kort klavierstukke met ’n singende melodie en arpeggiobegeleiding.",
+    "significance": "Chopin het die stukke bewonder, en Liszt het later ’n uitgawe daarvan geredigeer."
+  },
+  "stanford-requiem": {
+    "title": "Requiem",
+    "instrumentation": "Soliste, koor, orkes",
+    "description": "Stanford het dié Latynse Requiem in 1896 gekomponeer. Die werk is vir soliste, koor en orkes.",
+    "significance": "Dit was een van sy koorwerke wat ná sy dood in die repertorium gebly het, met Thomas Beecham as ’n kampvegter daarvoor.",
+    "key": "D mineur"
+  },
+  "stanford-songs-of-the-sea": {
+    "title": "Songs of the Sea",
+    "instrumentation": "Bariton, mannekoor (of gemengde koor), orkes",
+    "description": "Stanford het vyf seegedigte van Henry Newbolt getoonset, waaronder Drake’s Drum en The Old Superb.",
+    "significance": "Die bariton Harry Plunket Greene het dit in 1904 by die Leeds-fees die eerste keer uitgevoer."
+  },
+  "stanford-the-blue-bird": {
+    "title": "The Blue Bird",
+    "instrumentation": "Onbegeleide gemengde koor",
+    "description": "’n Meerstemmige lied oor ’n blou voël wat oor ’n meer vlieg, op ’n gedig van Mary Elizabeth Coleridge.",
+    "significance": "Die hoë sopraanlyn roep die voël se vlug bo die ander stemme op.",
+    "key": "Ges majeur"
+  },
+  "boyle-the-magic-harp": {
+    "title": "The Magic Harp",
+    "instrumentation": "Orkes",
+    "description": "Dié orkesrapsodie was ’n vroeë sukses vir Boyle.",
+    "significance": "’n Carnegie-toekenning het gehelp om die partituur uit te gee en dit onder die aandag van die dirigent Dan Godfrey te bring."
+  },
+  "boyle-glencree-symphony": {
+    "title": "Simfonie nr. 1 \"Glencree\"",
+    "instrumentation": "Orkes",
+    "description": "Boyle se eerste simfonie beeld in drie dele plekke in die Wicklow-heuwels uit, waaronder Lacken Hill en Lough Bray.",
+    "significance": "Dit is in 1927 voltooi en in 1945 die eerste keer volledig in ’n radiostudio-konsert uitgevoer."
   }
 }

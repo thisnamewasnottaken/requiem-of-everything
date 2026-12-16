@@ -102,6 +102,29 @@
     ]
   },
   {
+    "id": "turlough-ocarolan",
+    "name": "Turlough O'Carolan",
+    "shortName": "O'Carolan",
+    "birthYear": 1670,
+    "deathYear": 1738,
+    "birthPlace": "Nobber, County Meath, Ireland",
+    "nationality": "Irish",
+    "era": "baroque",
+    "biography": "O’Carolan was a travelling Irish harper, singer and composer. He wrote airs for patrons across Ireland; many survived in the playing of harpers, fiddlers and pipers before they were collected in print.",
+    "wikipediaSlug": "Turlough_O'Carolan",
+    "compositionIds": [
+      "ocarolan-si-bheag-si-mhor",
+      "ocarolan-carolans-concerto"
+    ],
+    "tags": [
+      "irish",
+      "baroque",
+      "harp",
+      "folk",
+      "chamber"
+    ]
+  },
+  {
     "id": "antonio-vivaldi",
     "name": "Antonio Vivaldi",
     "shortName": "Vivaldi",
@@ -317,6 +340,29 @@
     ]
   },
   {
+    "id": "michael-haydn",
+    "name": "Michael Haydn",
+    "shortName": "M. Haydn",
+    "birthYear": 1737,
+    "deathYear": 1806,
+    "birthPlace": "Rohrau, Archduchy of Austria",
+    "nationality": "Austrian",
+    "era": "classical",
+    "biography": "Joseph Haydn’s younger brother spent most of his career in Salzburg. His church music includes a Requiem for Archbishop Schrattenbach that influenced Mozart’s own setting.",
+    "wikipediaSlug": "Michael_Haydn",
+    "compositionIds": [
+      "michael-haydn-requiem"
+    ],
+    "tags": [
+      "austrian",
+      "classical",
+      "sacred",
+      "requiem",
+      "salzburg",
+      "choral"
+    ]
+  },
+  {
     "id": "wolfgang-amadeus-mozart",
     "name": "Wolfgang Amadeus Mozart",
     "shortName": "Mozart",
@@ -343,6 +389,32 @@
       "concerto",
       "classical",
       "prodigy"
+    ]
+  },
+  {
+    "id": "luigi-cherubini",
+    "name": "Luigi Cherubini",
+    "shortName": "Cherubini",
+    "birthYear": 1760,
+    "deathYear": 1842,
+    "birthPlace": "Florence, Grand Duchy of Tuscany",
+    "nationality": "Italian",
+    "era": "classical",
+    "secondaryEras": [
+      "early-romantic"
+    ],
+    "biography": "Born in Florence, Cherubini made his career in Paris and directed the Conservatoire. He wrote operas such as Médée as well as sacred works, including the Requiem in C minor that was performed at Beethoven’s funeral.",
+    "wikipediaSlug": "Luigi_Cherubini",
+    "compositionIds": [
+      "cherubini-requiem-c-minor"
+    ],
+    "tags": [
+      "italian",
+      "classical",
+      "opera",
+      "sacred",
+      "requiem",
+      "paris"
     ]
   },
   {
@@ -403,6 +475,32 @@
       "virtuoso",
       "romantic",
       "paganini"
+    ]
+  },
+  {
+    "id": "john-field",
+    "name": "John Field",
+    "shortName": "Field",
+    "birthYear": 1782,
+    "deathYear": 1837,
+    "birthPlace": "Dublin, Ireland",
+    "nationality": "Irish",
+    "era": "early-romantic",
+    "secondaryEras": [
+      "classical"
+    ],
+    "biography": "Born in Dublin, Field studied piano with Muzio Clementi in London before settling in Russia. His piano nocturnes, with their singing melodies and arpeggiated accompaniments, were admired by Chopin.",
+    "wikipediaSlug": "John_Field_(composer)",
+    "compositionIds": [
+      "field-piano-concerto-2",
+      "field-nocturnes"
+    ],
+    "tags": [
+      "irish",
+      "early-romantic",
+      "piano",
+      "nocturne",
+      "concerto"
     ]
   },
   {
@@ -552,7 +650,8 @@
     "wikipediaSlug": "Robert_Schumann",
     "compositionIds": [
       "schumann-dichterliebe",
-      "schumann-piano-concerto"
+      "schumann-piano-concerto",
+      "schumann-requiem"
     ],
     "tags": [
       "german",
@@ -765,7 +864,8 @@
       "saint-saens-carnival-animals",
       "saint-saens-piano-concerto-2",
       "saint-saens-danse-macabre",
-      "saint-saens-introduction-rondo"
+      "saint-saens-introduction-rondo",
+      "saint-saens-requiem"
     ],
     "tags": [
       "french",
@@ -843,7 +943,8 @@
     "wikipediaSlug": "Antonín_Dvořák",
     "compositionIds": [
       "dvorak-symphony-9",
-      "dvorak-cello-concerto"
+      "dvorak-cello-concerto",
+      "dvorak-requiem"
     ],
     "tags": [
       "czech",
@@ -904,6 +1005,58 @@
       "opera",
       "nationalist",
       "romantic"
+    ]
+  },
+  {
+    "id": "gabriel-faure",
+    "name": "Gabriel Fauré",
+    "shortName": "Fauré",
+    "birthYear": 1845,
+    "deathYear": 1924,
+    "birthPlace": "Pamiers, France",
+    "nationality": "French",
+    "era": "late-romantic",
+    "secondaryEras": [
+      "modern"
+    ],
+    "biography": "Fauré studied with Camille Saint-Saëns, became organist at La Madeleine and later directed the Paris Conservatoire. Alongside his songs and chamber music, his Requiem is known for its focus on rest and consolation.",
+    "wikipediaSlug": "Gabriel_Fauré",
+    "compositionIds": [
+      "faure-requiem"
+    ],
+    "tags": [
+      "french",
+      "late-romantic",
+      "requiem",
+      "sacred",
+      "choral",
+      "chamber-music",
+      "piano"
+    ]
+  },
+  {
+    "id": "charles-villiers-stanford",
+    "name": "Charles Villiers Stanford",
+    "shortName": "Stanford",
+    "birthYear": 1852,
+    "deathYear": 1924,
+    "birthPlace": "Dublin, Ireland",
+    "nationality": "Irish",
+    "era": "late-romantic",
+    "biography": "Born in Dublin, Stanford studied in Cambridge, Leipzig and Berlin and was a founding professor at the Royal College of Music. He composed seven symphonies and a large body of choral music, including his Anglican church works and his Latin Requiem.",
+    "wikipediaSlug": "Charles_Villiers_Stanford",
+    "compositionIds": [
+      "stanford-requiem",
+      "stanford-songs-of-the-sea",
+      "stanford-the-blue-bird"
+    ],
+    "tags": [
+      "irish",
+      "late-romantic",
+      "choral",
+      "requiem",
+      "symphony",
+      "sacred"
     ]
   },
   {
@@ -1221,7 +1374,8 @@
       "stravinsky-rite-of-spring",
       "stravinsky-firebird",
       "stravinsky-petrushka",
-      "stravinsky-symphony-of-psalms"
+      "stravinsky-symphony-of-psalms",
+      "stravinsky-requiem-canticles"
     ],
     "tags": [
       "russian",
@@ -1230,6 +1384,29 @@
       "modern",
       "neoclassicism",
       "revolutionary"
+    ]
+  },
+  {
+    "id": "ina-boyle",
+    "name": "Ina Boyle",
+    "shortName": "Boyle",
+    "birthYear": 1889,
+    "deathYear": 1967,
+    "birthPlace": "Bushey Park, Enniskerry, County Wicklow, Ireland",
+    "nationality": "Irish",
+    "era": "modern",
+    "biography": "Boyle composed in County Wicklow and travelled to London for lessons with Ralph Vaughan Williams. Performances were rare in her lifetime, but she continued writing orchestral, vocal and chamber music.",
+    "wikipediaSlug": "Ina_Boyle",
+    "compositionIds": [
+      "boyle-the-magic-harp",
+      "boyle-glencree-symphony"
+    ],
+    "tags": [
+      "irish",
+      "modern",
+      "orchestral",
+      "symphony",
+      "pastoral"
     ]
   },
   {
@@ -1274,7 +1451,8 @@
       "hindemith-mathis-der-maler",
       "hindemith-symphonic-metamorphosis",
       "hindemith-trauermusik",
-      "hindemith-ludus-tonalis"
+      "hindemith-ludus-tonalis",
+      "hindemith-lilacs-requiem"
     ],
     "tags": [
       "german",
@@ -1309,6 +1487,30 @@
       "modern",
       "ballet",
       "copland"
+    ]
+  },
+  {
+    "id": "maurice-durufle",
+    "name": "Maurice Duruflé",
+    "shortName": "Duruflé",
+    "birthYear": 1902,
+    "deathYear": 1986,
+    "birthPlace": "Louviers, France",
+    "nationality": "French",
+    "era": "modern",
+    "biography": "Duruflé learned plainchant at Rouen Cathedral and became organist of Saint-Étienne-du-Mont in Paris. He drew much of the music for his Requiem from the Gregorian Mass for the Dead.",
+    "wikipediaSlug": "Maurice_Duruflé",
+    "compositionIds": [
+      "durufle-requiem"
+    ],
+    "tags": [
+      "french",
+      "modern",
+      "organ",
+      "sacred",
+      "requiem",
+      "gregorian",
+      "choral"
     ]
   },
   {

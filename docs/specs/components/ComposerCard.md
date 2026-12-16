@@ -6,6 +6,8 @@
 
 A React detail panel for a selected composer. It shows a biography, key works and contemporaries when a composer bar is selected.
 
+The Requiem and Irish composer corpus additions defined in the [V2 data spec](../features/rebuild-v2.md#data-and-translations) also ship in V1 with the same composer and work IDs and localized content in all five languages. Works without a verified listening link still appear in the composer’s work list.
+
 ## Props / Inputs
 
 | Prop         | Type     | Description                                 |

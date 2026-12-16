@@ -1060,5 +1060,121 @@
     "description": "Una monumental declaración antibélica que entrelaza la Misa de Réquiem latina con la poesía de guerra de Wilfred Owen. Compuesto para la consagración de la reconstruida Catedral de Coventry, destruida en el Blitz.",
     "instrumentation": "Soprano, tenor, barítono solistas, coro, coro infantil, orquesta, orquesta de cámara",
     "significance": "Una de las declaraciones musicales más poderosas contra la guerra."
+  },
+  "michael-haydn-requiem": {
+    "title": "Misa de difuntos por el arzobispo Segismundo (Réquiem en do menor)",
+    "instrumentation": "Solistas, coro, orquesta",
+    "description": "Haydn terminó esta misa a finales de 1771, poco después de la muerte del arzobispo de Salzburgo, Schrattenbach.",
+    "significance": "Mozart asistió a las primeras interpretaciones; su Réquiem presenta semejanzas en el ritmo inicial y en un tema de fuga.",
+    "key": "do menor"
+  },
+  "cherubini-requiem-c-minor": {
+    "title": "Réquiem en do menor",
+    "instrumentation": "Coro, orquesta",
+    "description": "Compuesta para una conmemoración de Luis XVI, esta misa enfrenta un coro mixto a la orquesta, sin solistas vocales.",
+    "significance": "Un golpe de tamtam marca el comienzo del Dies irae.",
+    "key": "do menor"
+  },
+  "schumann-requiem": {
+    "title": "Réquiem en re bemol mayor",
+    "instrumentation": "Solistas, coro, orquesta",
+    "description": "Schumann comenzó esta misa de nueve movimientos en 1852. Se publicó en 1865, después de su muerte.",
+    "significance": "No se conoce ningún encargo y sigue sin saberse por qué escribió la misa.",
+    "key": "re bemol mayor"
+  },
+  "saint-saens-requiem": {
+    "title": "Réquiem",
+    "instrumentation": "Solistas, coro, orquesta, gran órgano",
+    "description": "Saint-Saëns escribió la misa en memoria de su amigo y mecenas Albert Libon. Dirigió el estreno en Saint-Sulpice, en París.",
+    "significance": "La partitura original reúne cuatro arpas y dos órganos con los solistas, el coro y la orquesta."
+  },
+  "faure-requiem": {
+    "title": "Réquiem en re menor",
+    "instrumentation": "Soprano, barítono, coro, orquesta, órgano",
+    "description": "Fauré pone música solo al Pie Jesu de la secuencia Dies irae y cierra con In Paradisum. Una primera versión se oyó en La Madeleine en 1888.",
+    "significance": "La selección de textos sitúa el descanso eterno y el consuelo en el centro de la misa.",
+    "key": "re menor"
+  },
+  "dvorak-requiem": {
+    "title": "Réquiem",
+    "instrumentation": "Solistas, coro, orquesta",
+    "description": "Dvořák terminó la misa en 1890 y dirigió el estreno en el Festival de Birmingham al año siguiente.",
+    "significance": "Un motivo cromático de cuatro notas reaparece a lo largo de la obra.",
+    "key": "si bemol menor"
+  },
+  "hindemith-lilacs-requiem": {
+    "title": "Cuando las lilas florecieron por última vez en el patio: Réquiem por quienes amamos",
+    "instrumentation": "Mezzosoprano, barítono, coro, orquesta",
+    "description": "Robert Shaw encargó la obra tras la muerte de Franklin D. Roosevelt. Hindemith puso música a toda la elegía de Walt Whitman por Abraham Lincoln.",
+    "significance": "El texto secular hace de esta obra un contrapunto estadounidense a las versiones de la misa latina de difuntos."
+  },
+  "durufle-requiem": {
+    "title": "Réquiem",
+    "instrumentation": "Mezzosoprano, barítono, coro, órgano (u orquesta)",
+    "description": "Duruflé adaptó temas del canto gregoriano en una versión que, como la de Fauré, conserva el Pie Jesu en lugar de toda la secuencia Dies irae.",
+    "significance": "La obra tiene tres versiones, desde el acompañamiento de órgano hasta una orquesta completa con órgano."
+  },
+  "stravinsky-requiem-canticles": {
+    "title": "Requiem Canticles",
+    "instrumentation": "Contralto, bajo, coro, orquesta",
+    "description": "Stravinski puso música a fragmentos de la misa latina en una obra breve que emplea la técnica dodecafónica.",
+    "significance": "Estrenada en 1966, la obra se interpretó cinco años después en el funeral del compositor."
+  },
+  "ocarolan-si-bheag-si-mhor": {
+    "title": "Sí Bheag, Sí Mhór",
+    "instrumentation": "Arpa irlandesa",
+    "description": "Este aire tradicional irlandés toma su nombre de dos colinas del condado de Leitrim y suele atribuirse a O’Carolan como su primera canción.",
+    "significance": "Su autoría y su fecha exacta son inciertas."
+  },
+  "ocarolan-carolans-concerto": {
+    "title": "Carolan's Concerto",
+    "instrumentation": "Arpa irlandesa",
+    "description": "Pese a su nombre, es una melodía para arpa irlandesa, no un concierto con partitura orquestal.",
+    "significance": "Su fecha exacta es incierta; se ha difundido en numerosos arreglos y grabaciones."
+  },
+  "field-piano-concerto-2": {
+    "title": "Concierto para piano n.º 2 en la bemol mayor",
+    "instrumentation": "Piano, orquesta",
+    "description": "Terminado hacia 1811, el Segundo concierto para piano de Field tiene un movimiento lento breve y no incluye una cadencia solista al final del primero.",
+    "significance": "Schumann lo valoraba mucho; siguió reeditándose aun cuando la música de Field perdió notoriedad.",
+    "key": "la bemol mayor"
+  },
+  "field-nocturnes": {
+    "title": "Dieciocho nocturnos",
+    "instrumentation": "Piano solo",
+    "description": "Field empleó el nocturno para piezas breves de piano con melodía cantable y acompañamiento arpegiado.",
+    "significance": "Chopin admiraba estas piezas y Liszt preparó más tarde una edición de ellas."
+  },
+  "stanford-requiem": {
+    "title": "Réquiem",
+    "instrumentation": "Solistas, coro, orquesta",
+    "description": "Stanford compuso este réquiem en latín en 1896 para solistas, coro y orquesta.",
+    "significance": "Fue una de las obras corales que se mantuvieron en el repertorio tras su muerte, gracias al apoyo de Thomas Beecham.",
+    "key": "re menor"
+  },
+  "stanford-songs-of-the-sea": {
+    "title": "Songs of the Sea",
+    "instrumentation": "Barítono, coro masculino (o mixto), orquesta",
+    "description": "Stanford puso música a cinco poemas marineros de Henry Newbolt, entre ellos Drake’s Drum y The Old Superb.",
+    "significance": "El barítono Harry Plunket Greene estrenó el ciclo en el Festival de Leeds de 1904."
+  },
+  "stanford-the-blue-bird": {
+    "title": "The Blue Bird",
+    "instrumentation": "Coro mixto a capela",
+    "description": "Canción coral sobre un poema de Mary Elizabeth Coleridge acerca de un pájaro azul que sobrevuela un lago.",
+    "significance": "Por encima de las otras voces, la línea aguda de soprano evoca el vuelo del pájaro.",
+    "key": "sol bemol mayor"
+  },
+  "boyle-the-magic-harp": {
+    "title": "The Magic Harp",
+    "instrumentation": "Orquesta",
+    "description": "Esta rapsodia orquestal fue uno de los primeros éxitos de Boyle.",
+    "significance": "Un premio Carnegie facilitó la publicación de la partitura y atrajo la atención del director Dan Godfrey."
+  },
+  "boyle-glencree-symphony": {
+    "title": "Sinfonía n.º 1 «Glencree»",
+    "instrumentation": "Orquesta",
+    "description": "La primera sinfonía de Boyle retrata en tres movimientos parajes de las colinas de Wicklow, entre ellos Lacken Hill y Lough Bray.",
+    "significance": "Terminada en 1927, se escuchó completa por primera vez en un concierto de estudio de radio en 1945."
   }
 }
