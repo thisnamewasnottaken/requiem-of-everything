@@ -30,6 +30,18 @@ for (const [width, height] of [[1440, 900], [1024, 768], [568, 320]]) {
 
 test.use({ hasTouch: true });
 
+test("the River finds O’Carolan with curly and straight apostrophes", async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem("roe-sound", "off"));
+  await page.goto("river.html");
+  await page.keyboard.press("/");
+  const find = page.locator("#find");
+  const result = page.getByRole("option", { name: /Carolan/ });
+  await find.fill("O’Carolan");
+  await expect(result).toBeVisible();
+  await find.fill("O'Carolan");
+  await expect(result).toBeVisible();
+});
+
 test("switching to an unlinked River composer clears the previous recording", async ({ page }) => {
   await page.route("https://open.spotify.com/embed/**", route => route.fulfill({ body: "Spotify player" }));
   await page.addInitScript(() => localStorage.setItem("roe-sound", "off"));

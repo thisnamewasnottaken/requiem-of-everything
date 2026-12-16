@@ -218,7 +218,7 @@ const comps=D.composers.map((c,i)=>{const L=Object.hasOwn(localeLives,c.id)?loca
   const nationalityKey=c.nationalityKey??c.nationality;
   return {...c,i,rgb:brighten(Object.hasOwn(eraCol,c.era)?eraCol[c.era]:'#c9a55c',1.7),home:Object.hasOwn(NAT,nationalityKey)?NAT[nationalityKey]:'German lands',moves:Object.hasOwn(MOVES,c.id)?MOVES[c.id]:[],life:L,works,voice:voiceFor(c),slot:0,phase:Math.random()*6.28};});
 const COMP=Object.create(null); comps.forEach(c=>{COMP[c.id]=c;});
-const normalizeSearch=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
+const normalizeSearch=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[‘’]/g,"'").toLowerCase().trim();
 const searchWords=s=>normalizeSearch(s).split(/[^a-z0-9]+/).filter(Boolean);
 const surnameWords=c=>searchWords(c.shortName||c.name).filter(word=>word.length>1);
 let searchQuery='', searchMatches=new Set(), searchResults=[], searchActive=-1, searchOpen=false;
