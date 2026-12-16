@@ -61,6 +61,10 @@ for (const [patch, entry] of Object.entries(manifest)) {
         issues.push(`${patch}: invalid sample URL for note ${note}: ${url}`);
         continue;
       }
+      if (url.includes('#') || url.includes('?')) {
+        issues.push(`${patch}: sample URL must percent-encode '#' and '?' for browser fetch: ${url}`);
+        continue;
+      }
       patchUrls.add(url);
       const decoded = decodeURIComponent(url);
       referencedFiles.add(decoded);
