@@ -56,6 +56,7 @@ See [ADR-0021](../../adr/0021-expand-the-bundled-requiem-and-irish-corpus.md) fo
 - For af-ZA, es-ES, fr-FR and pl-PL, edit `locales-src/<lang>/*.json`, then run `node public/tools/build-locales.mjs` from the repo root to regenerate `common/locales/<lang>.js`. The build script does not generate an en-GB bundle; English runtime defaults come from the pages and shared scripts.
 - The bundled corpus includes Requiems by Michael Haydn, Cherubini, Schumann, Saint-Saëns, Fauré, Dvořák, Stanford, Hindemith, Duruflé and Stravinsky, and profiles of Turlough O’Carolan, John Field, Charles Villiers Stanford and Ina Boyle. The added composer and work records match V1 by ID and are localized in all five languages; River life notes, milestones and relationships have the same locale coverage. River groups the English nationality key `Irish` in its British Isles geographic lane, while displaying the localized nationality.
 - The Hall composer card lists the composer's bundled works, including the added Requiems, without a chronological cutoff. A work without a verified listening link remains listed without a Listen link. River keeps an existing embedded selection when one is available for that composer.
+- Changing the selected River composer clears the previous composer's Spotify player, even if the new composer has no Listen button.
 
 ## Sound
 - `common/sound.js` (`sound`) is the shared Web Audio engine. The Hall uses local samples when available and falls back to MusyngKite for other patches.

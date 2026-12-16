@@ -496,13 +496,16 @@ addEventListener('storage',e=>{if(e.key!=='roe-sound'&&e.key!==null)return;sound
 const life=document.getElementById('life'), seis=document.getElementById('seis'), sg=seis.getContext('2d',ROE_CANVAS.c2d); const bio=document.getElementById('lBio'), more=document.getElementById('lMore'), eventsList=document.querySelector('#lEvents .event-list');
 const paintMore=()=>{const can=bio.scrollHeight>bio.clientHeight+4, end=bio.scrollTop+bio.clientHeight>=bio.scrollHeight-4; more.style.opacity=can&&!end?1:0; bio.classList.toggle('end',!can||end);};
 bio.addEventListener('scroll',paintMore);
-function openLife(c){ if(!c||!Object.hasOwn(COMP,c.id)||COMP[c.id]!==c)return; focus=c; const pad=Math.max(6,(c.deathYear-c.birthYear)*.18); tv0=c.birthYear-pad; tv1=c.deathYear+pad*(c.life&&c.life.after?2.5:1);
+function openLife(c){ if(!c||!Object.hasOwn(COMP,c.id)||COMP[c.id]!==c)return;
+  const player=document.getElementById('lPlayer');
+  if(focus!==c)player.replaceChildren();
+  focus=c; const pad=Math.max(6,(c.deathYear-c.birthYear)*.18); tv0=c.birthYear-pad; tv1=c.deathYear+pad*(c.life&&c.life.after?2.5:1);
   document.getElementById('lName').textContent=c.name; document.getElementById('lName').style.color=rgba(c.rgb,1); document.getElementById('lDates').textContent=`${c.birthYear} — ${c.deathYear} · ${c.birthPlace}`;
   bio.textContent=c.biography; bio.scrollTop=0; document.getElementById('lNote').textContent=c.life?(c.life.note||''):t('river.life.estimated');
   renderLifetimeEvents(c);
   const listen=document.getElementById('lListen'), work=c.works.find(w=>Object.hasOwn(window.ROE_SPOTIFY,w.id))??c.works.find(w=>w.spotifyUrl);
   listen.hidden=!work;
-  listen.onclick=work?()=>window.ROE_PLAYER.mount(document.getElementById('lPlayer'),work.id,work.spotifyUrl):null;
+  listen.onclick=work?()=>window.ROE_PLAYER.mount(player,work.id,work.spotifyUrl):null;
   life.scrollTop=0;life.classList.add('open'); requestAnimationFrame(()=>{drawSeis(c);paintMore();});
   if(sound.started&&soundEnabled){ const n=[60,64,67,72]; n.forEach((m,i)=>sound.play(c.voice,m-(c.voice==='cello'?12:0),{when:sound.now()+i*.22,dur:1.2,vel:.42})); } }
 function closeLife(){ focus=null; life.classList.remove('open'); document.getElementById('lPlayer').replaceChildren(); tv0=1480; tv1=2000;

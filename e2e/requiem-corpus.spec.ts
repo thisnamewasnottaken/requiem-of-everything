@@ -30,6 +30,26 @@ for (const [width, height] of [[1440, 900], [1024, 768], [568, 320]]) {
 
 test.use({ hasTouch: true });
 
+test("switching to an unlinked River composer clears the previous recording", async ({ page }) => {
+  await page.route("https://open.spotify.com/embed/**", route => route.fulfill({ body: "Spotify player" }));
+  await page.addInitScript(() => localStorage.setItem("roe-sound", "off"));
+  await page.goto("river.html#focus=johann-sebastian-bach");
+  const listen = page.locator("#lListen");
+  const player = page.locator("#lPlayer iframe");
+  await expect(page.locator("#lName")).toHaveText("Johann Sebastian Bach");
+  await listen.click();
+  await expect(player).toHaveAttribute("title", /Toccata and Fugue/);
+
+  await page.keyboard.press("/");
+  const find = page.locator("#find");
+  await find.fill("Stanford");
+  await find.press("ArrowDown");
+  await find.press("Enter");
+  await expect(page.locator("#lName")).toHaveText("Charles Villiers Stanford");
+  await expect(listen).toBeHidden();
+  await expect(player).toHaveCount(0);
+});
+
 test("the Hall lists new Requiems and retains existing listeners", async ({ page }) => {
   await page.goto("hall.html#composer=igor-stravinsky");
   const card = page.locator("#card");
