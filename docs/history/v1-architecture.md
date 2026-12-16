@@ -14,7 +14,7 @@ React App
      └─ public/locales/ → i18next → UI strings and data overrides
 ```
 
-Wikipedia articles open as external links. The unused Wikipedia REST helper and AI client were removed; see [ADR-0021](../adr/0021-remove-unused-v1-service-clients.md).
+Wikipedia articles open as external links. The unused Wikipedia REST helper and AI client were removed; see [ADR-0022](../adr/0022-remove-unused-v1-service-clients.md).
 
 ## 2. Key Architecture Decisions
 

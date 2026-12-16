@@ -207,5 +207,37 @@
   "benjamin-britten": {
     "pts": [null, "Étudie au Royal College of Music", "Les Variations sur un thème de Frank Bridge remportent un succès", "Rentre en Angleterre pendant la guerre", "Peter Grimes le rend célèbre", "Billy Budd est créé à Covent Garden", "War Requiem est créé à Coventry", "La maladie l’oblige à réduire son travail", "Meurt à Aldeburgh"],
     "links": ["La guerre influe sur son retour en Angleterre", "Les deux compositeurs deviennent amis et se rendent visite", "Copland et Britten partagent musique et amitié"]
+  },
+  "michael-haydn": {
+    "pts": [null, "Devient maître de chapelle à Großwardein", "Nommé premier violon à Salzbourg", "Épouse la chanteuse Maria Magdalena Lipp", "Écrit le Requiem pour l’archevêque Schrattenbach", "Consulte Joseph sur des offres hors de Salzbourg", "Meurt à Salzbourg"],
+    "links": ["Mozart entend le Requiem, qui lui servira de modèle", "Demande conseil à son frère Joseph pour sa carrière"]
+  },
+  "luigi-cherubini": {
+    "pts": [null, "Démophoon est donné à Paris", "Médée est créé à Paris", "Faniska est créé à Vienne", "Création du Requiem en ut mineur", "Dirige le Conservatoire de Paris", "Écrit son Requiem en ré mineur pour chœur d’hommes", "Meurt à Paris"],
+    "links": ["Dirige le Théâtre de Monsieur dans le Paris révolutionnaire", "Beethoven accueille Faniska avec enthousiasme à Vienne"]
+  },
+  "gabriel-faure": {
+    "pts": [null, "Étudie le piano avec Saint-Saëns", "Devient maître de chapelle à la Madeleine", "Première version du Requiem à la Madeleine", "Devient organiste à la Madeleine", "Dirige le Conservatoire de Paris", "Prend sa retraite du Conservatoire", "Son Requiem est joué à ses funérailles"],
+    "links": ["Saint-Saëns lui enseigne le piano et encourage son travail", "Enseigne à Ravel au Conservatoire de Paris"]
+  },
+  "maurice-durufle": {
+    "pts": [null, "Entre au Conservatoire de Paris", "Devient organiste de Saint-Étienne-du-Mont", "Enseigne l’harmonie au Conservatoire de Paris", "Achève son Requiem inspiré du chant grégorien", "Écrit quatre motets sur des thèmes grégoriens", "Un accident de voiture met fin à ses concerts", "Meurt à Louveciennes"],
+    "links": []
+  },
+  "turlough-ocarolan": {
+    "pts": ["S’installe en famille dans le comté de Roscommon", "Perd la vue à la suite de la variole", null, "Parcourt l’Irlande comme harpiste", "Épouse Mary Maguire", "Mort de Mary Maguire", "Meurt dans le comté de Roscommon"],
+    "links": []
+  },
+  "john-field": {
+    "pts": ["Étudie avec Muzio Clementi à Londres", "Joue son premier concerto pour piano à Londres", "Reste en Russie après le départ de Clementi", "Publie ses premiers nocturnes pour piano", "Donne des concerts à Moscou et s’y installe", "Joue son septième concerto pour piano à Paris", "Meurt à Moscou"],
+    "links": ["Chopin admire les nocturnes pour piano de Field"]
+  },
+  "charles-villiers-stanford": {
+    "pts": ["Entre à Queens’ College, à Cambridge", "Étudie avec Carl Reinecke à Leipzig", "Enseigne au Royal College of Music", "Devient professeur de musique à Cambridge", "Compose son Requiem, op. 63", "Création de Songs of the Sea à Leeds", "Meurt à Londres et est inhumé à Westminster"],
+    "links": []
+  },
+  "ina-boyle": {
+    "pts": ["Étudie par correspondance avec Charles Wood", "Étudie le contrepoint à Dublin", "Écrit la rhapsodie orchestrale The Magic Harp", "Prend ses premières leçons avec Vaughan Williams", "Achève sa symphonie Glencree", "Écrit son Quatuor à cordes en mi mineur", "Lament for Bion reçoit une mention aux Jeux olympiques", "Meurt à Greystones, dans le comté de Wicklow"],
+    "links": []
   }
 }

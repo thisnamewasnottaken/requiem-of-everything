@@ -1,4 +1,4 @@
-<!-- Prose-only PRs may keep just a filled-in Summary. For code, product, architecture, ADR, or mixed changes, fill in all seven sections. See CONTRIBUTING.md#pull-request-format for the changed-path rules. -->
+<!-- Prose-only PRs may keep just a filled-in Summary. All other PRs must fill in all seven sections. See CONTRIBUTING.md#pull-request-format for the changed-path rules. -->
 
 ## Summary
 
@@ -14,7 +14,7 @@
 
 ## Architecture impact
 
-<!-- Describe the impact and model/design updates, linking the ADR for a boundary change, or say what remains unchanged. -->
+<!-- Describe the impact and model/design updates, or say what remains unchanged. Link the numbered ADR for an architecture decision or an automatically guarded change, even if the guarded change leaves boundaries intact. -->
 
 ## Verification and evidence
 

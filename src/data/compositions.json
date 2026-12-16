@@ -171,6 +171,23 @@
     ]
   },
   {
+    "id": "ocarolan-si-bheag-si-mhor",
+    "title": "Sí Bheag, Sí Mhór",
+    "composerId": "turlough-ocarolan",
+    "yearComposed": 1691,
+    "genre": "chamber-music",
+    "instrumentation": "Irish harp",
+    "description": "This traditional Irish air takes its name from two hills in County Leitrim and is often attributed to O’Carolan as his first song.",
+    "significance": "Its authorship and exact date are uncertain.",
+    "tags": [
+      "irish",
+      "baroque",
+      "harp",
+      "folk"
+    ],
+    "wikipediaSlug": "Sí_Bheag,_Sí_Mhór"
+  },
+  {
     "id": "purcell-come-ye-sons",
     "title": "Come, Ye Sons of Art, Away",
     "composerId": "henry-purcell",
@@ -309,6 +326,23 @@
       "dance"
     ],
     "spotifyUrl": "https://open.spotify.com/search/J.S.%20Bach%20Cello%20Suites"
+  },
+  {
+    "id": "ocarolan-carolans-concerto",
+    "title": "Carolan's Concerto",
+    "composerId": "turlough-ocarolan",
+    "yearComposed": 1720,
+    "genre": "other",
+    "instrumentation": "Irish harp",
+    "description": "Despite its name, this is an Irish harp tune rather than a scored orchestral concerto.",
+    "significance": "Its exact date is uncertain; it has circulated widely in arrangements and recordings.",
+    "tags": [
+      "irish",
+      "baroque",
+      "harp",
+      "concerto"
+    ],
+    "wikipediaSlug": "Turlough_O'Carolan"
   },
   {
     "id": "bach-brandenburg-concertos",
@@ -718,6 +752,27 @@
     ]
   },
   {
+    "id": "michael-haydn-requiem",
+    "title": "Missa pro defuncto Archiepiscopo Sigismundo",
+    "catalogueNumber": "MH 155",
+    "composerId": "michael-haydn",
+    "yearComposed": 1771,
+    "genre": "requiem",
+    "instrumentation": "Soloists, chorus, orchestra",
+    "key": "C minor",
+    "description": "Haydn finished this Mass by the end of 1771, shortly after the death of Salzburg’s Archbishop Schrattenbach.",
+    "significance": "Mozart attended its early performances; parallels with his Requiem include the opening rhythm and a fugue subject.",
+    "wikipediaSlug": "Requiem_(Michael_Haydn)",
+    "tags": [
+      "requiem",
+      "sacred",
+      "choral",
+      "classical",
+      "liturgical"
+    ],
+    "yearPremiere": 1772
+  },
+  {
     "id": "gluck-iphigenie-en-tauride",
     "title": "Iphigénie en Tauride",
     "composerId": "christoph-willibald-gluck",
@@ -1021,6 +1076,44 @@
     ]
   },
   {
+    "id": "field-piano-concerto-2",
+    "title": "Piano Concerto No. 2 in A-flat major",
+    "composerId": "john-field",
+    "yearComposed": 1811,
+    "genre": "concerto",
+    "instrumentation": "Piano, orchestra",
+    "key": "A-flat major",
+    "description": "Composed by 1811, Field’s Second Piano Concerto has a short slow movement and no solo cadenza at the end of the first movement.",
+    "significance": "Schumann rated it highly; it remained in print even as Field’s music became less well known.",
+    "wikipediaSlug": "Piano_Concerto_No._2_(Field)",
+    "tags": [
+      "irish",
+      "early-romantic",
+      "piano",
+      "concerto"
+    ],
+    "catalogueNumber": "H. 31"
+  },
+  {
+    "id": "field-nocturnes",
+    "title": "Eighteen Nocturnes",
+    "composerId": "john-field",
+    "yearComposed": 1812,
+    "yearCompleted": 1836,
+    "genre": "nocturne",
+    "instrumentation": "Solo piano",
+    "description": "Field used the nocturne for short piano pieces with a singing melody and arpeggiated accompaniment.",
+    "significance": "Chopin admired the pieces, and Liszt later edited an edition of them.",
+    "wikipediaSlug": "Nocturnes_(Field)",
+    "tags": [
+      "irish",
+      "early-romantic",
+      "piano",
+      "nocturne",
+      "iconic"
+    ]
+  },
+  {
     "id": "schubert-erlkoenig",
     "title": "Erlkönig",
     "catalogueNumber": "D. 328",
@@ -1039,6 +1132,26 @@
       "supernatural"
     ],
     "spotifyUrl": "https://open.spotify.com/search/Schubert%20Erlk%C3%B6nig"
+  },
+  {
+    "id": "cherubini-requiem-c-minor",
+    "title": "Requiem in C minor",
+    "composerId": "luigi-cherubini",
+    "yearComposed": 1816,
+    "genre": "requiem",
+    "instrumentation": "Chorus, orchestra",
+    "key": "C minor",
+    "description": "Written for a commemoration of Louis XVI, this Mass sets mixed chorus against the orchestra without vocal soloists.",
+    "significance": "A stroke of the tam-tam marks the opening of the Dies irae.",
+    "wikipediaSlug": "Requiem_in_C_minor_(Cherubini)",
+    "tags": [
+      "requiem",
+      "sacred",
+      "choral",
+      "classical",
+      "early-romantic"
+    ],
+    "yearPremiere": 1817
   },
   {
     "id": "paganini-24-caprices",
@@ -1556,6 +1669,25 @@
     ]
   },
   {
+    "id": "schumann-requiem",
+    "title": "Requiem in D-flat major",
+    "catalogueNumber": "Op. 148",
+    "composerId": "robert-schumann",
+    "yearComposed": 1852,
+    "genre": "requiem",
+    "instrumentation": "Soloists, chorus, orchestra",
+    "key": "D-flat major",
+    "description": "Schumann began this nine-movement Mass in 1852. It was published in 1865, after his death.",
+    "significance": "There is no known commission, and his reason for writing the Mass remains uncertain.",
+    "wikipediaSlug": "Requiem_(Schumann)",
+    "tags": [
+      "requiem",
+      "sacred",
+      "choral",
+      "early-romantic"
+    ]
+  },
+  {
     "id": "liszt-piano-sonata-b-minor",
     "title": "Piano Sonata in B minor",
     "catalogueNumber": "S. 178",
@@ -1983,6 +2115,25 @@
     "spotifyUrl": "https://open.spotify.com/search/Tchaikovsky%20Violin%20Concerto"
   },
   {
+    "id": "saint-saens-requiem",
+    "title": "Messe de Requiem",
+    "catalogueNumber": "Op. 54",
+    "composerId": "camille-saint-saens",
+    "yearComposed": 1878,
+    "genre": "requiem",
+    "instrumentation": "Soloists, chorus, orchestra, grand organ",
+    "description": "Saint-Saëns wrote the Mass in memory of his friend and patron Albert Libon. He conducted the first performance at Saint-Sulpice in Paris.",
+    "significance": "The original scoring puts four harps and two organs alongside soloists, choir and orchestra.",
+    "wikipediaSlug": "Requiem_(Saint-Saëns)",
+    "tags": [
+      "requiem",
+      "sacred",
+      "choral",
+      "late-romantic",
+      "french"
+    ]
+  },
+  {
     "id": "smetana-ma-vlast",
     "title": "Má vlast (My Fatherland)",
     "composerId": "bedrich-smetana",
@@ -2228,6 +2379,29 @@
     ]
   },
   {
+    "id": "faure-requiem",
+    "title": "Requiem in D minor",
+    "catalogueNumber": "Op. 48",
+    "composerId": "gabriel-faure",
+    "yearComposed": 1887,
+    "yearCompleted": 1900,
+    "genre": "requiem",
+    "instrumentation": "Soprano, baritone, chorus, orchestra, organ",
+    "key": "D minor",
+    "description": "Fauré sets only the Pie Jesu from the Dies irae sequence and closes with In Paradisum. A first version was heard at La Madeleine in 1888.",
+    "significance": "The choice of texts puts eternal rest and consolation at the centre of the Mass.",
+    "wikipediaSlug": "Requiem_(Fauré)",
+    "tags": [
+      "requiem",
+      "sacred",
+      "choral",
+      "late-romantic",
+      "french",
+      "iconic"
+    ],
+    "yearPremiere": 1888
+  },
+  {
     "id": "franck-symphony-d-minor",
     "title": "Symphony in D minor",
     "composerId": "cesar-franck",
@@ -2332,6 +2506,27 @@
       "russian",
       "exotic"
     ]
+  },
+  {
+    "id": "dvorak-requiem",
+    "title": "Requiem",
+    "catalogueNumber": "Op. 89",
+    "composerId": "antonin-dvorak",
+    "yearComposed": 1890,
+    "genre": "requiem",
+    "instrumentation": "Soloists, chorus, orchestra",
+    "key": "B-flat minor",
+    "description": "Dvořák completed the Mass in 1890 and conducted its first performance at the Birmingham Festival the following year.",
+    "significance": "A four-note chromatic motif recurs across the work.",
+    "wikipediaSlug": "Requiem_(Dvořák)",
+    "tags": [
+      "requiem",
+      "sacred",
+      "choral",
+      "late-romantic",
+      "czech"
+    ],
+    "yearPremiere": 1891
   },
   {
     "id": "tchaikovsky-nutcracker",
@@ -2521,6 +2716,26 @@
       "italian",
       "verismo"
     ]
+  },
+  {
+    "id": "stanford-requiem",
+    "title": "Requiem",
+    "catalogueNumber": "Op. 63",
+    "composerId": "charles-villiers-stanford",
+    "yearComposed": 1896,
+    "genre": "requiem",
+    "instrumentation": "Soloists, chorus, orchestra",
+    "key": "D minor",
+    "description": "Stanford composed this Latin Requiem in 1896. The work calls for soloists, chorus and orchestra.",
+    "significance": "It was one of the choral works that stayed in the repertoire after his death, championed by Thomas Beecham.",
+    "tags": [
+      "irish",
+      "late-romantic",
+      "requiem",
+      "sacred",
+      "choral"
+    ],
+    "wikipediaSlug": "List_of_compositions_by_Charles_Villiers_Stanford"
   },
   {
     "id": "schoenberg-verklarte-nacht",
@@ -2735,6 +2950,24 @@
     ]
   },
   {
+    "id": "stanford-songs-of-the-sea",
+    "title": "Songs of the Sea",
+    "catalogueNumber": "Op. 91",
+    "composerId": "charles-villiers-stanford",
+    "yearComposed": 1904,
+    "genre": "choral",
+    "instrumentation": "Baritone, male (or mixed) chorus, orchestra",
+    "description": "Stanford set five maritime poems by Henry Newbolt, including Drake’s Drum and The Old Superb.",
+    "significance": "Baritone Harry Plunket Greene gave the first performance at the Leeds Festival in 1904.",
+    "wikipediaSlug": "Songs_of_the_Sea_(Stanford)",
+    "tags": [
+      "irish",
+      "late-romantic",
+      "choral",
+      "vocal"
+    ]
+  },
+  {
     "id": "debussy-la-mer",
     "title": "La Mer",
     "composerId": "claude-debussy",
@@ -2839,6 +3072,25 @@
       "debut"
     ],
     "spotifyUrl": "https://open.spotify.com/search/Stravinsky%20The%20Firebird"
+  },
+  {
+    "id": "stanford-the-blue-bird",
+    "title": "The Blue Bird",
+    "catalogueNumber": "Op. 119, No. 3",
+    "composerId": "charles-villiers-stanford",
+    "yearComposed": 1910,
+    "genre": "choral",
+    "instrumentation": "Unaccompanied mixed chorus",
+    "key": "G-flat major",
+    "description": "A part-song on Mary Elizabeth Coleridge’s poem about a blue bird flying over a lake.",
+    "significance": "The high soprano line suggests the bird in flight above the other voices.",
+    "wikipediaSlug": "The_Blue_Bird_(Stanford)",
+    "tags": [
+      "irish",
+      "late-romantic",
+      "choral",
+      "iconic"
+    ]
   },
   {
     "id": "strauss-der-rosenkavalier",
@@ -3003,6 +3255,23 @@
     ]
   },
   {
+    "id": "boyle-the-magic-harp",
+    "title": "The Magic Harp",
+    "composerId": "ina-boyle",
+    "yearComposed": 1919,
+    "genre": "rhapsody",
+    "instrumentation": "Orchestra",
+    "description": "This orchestral rhapsody was an early success for Boyle.",
+    "significance": "A Carnegie Award helped bring the score into print and to the attention of conductor Dan Godfrey.",
+    "tags": [
+      "irish",
+      "modern",
+      "orchestral",
+      "pastoral"
+    ],
+    "wikipediaSlug": "Ina_Boyle"
+  },
+  {
     "id": "prokofiev-piano-concerto-3",
     "title": "Piano Concerto No. 3",
     "catalogueNumber": "Op. 26",
@@ -3020,6 +3289,25 @@
       "energetic"
     ],
     "spotifyUrl": "https://open.spotify.com/search/Prokofiev%20Piano%20Concerto%20No.%203"
+  },
+  {
+    "id": "boyle-glencree-symphony",
+    "title": "Symphony No. 1 \"Glencree\"",
+    "composerId": "ina-boyle",
+    "yearComposed": 1924,
+    "yearCompleted": 1927,
+    "genre": "symphony",
+    "instrumentation": "Orchestra",
+    "description": "Boyle’s first symphony uses three movements to depict places in the Wicklow Hills, including Lacken Hill and Lough Bray.",
+    "significance": "Completed in 1927, it was first heard in full in a radio studio concert in 1945.",
+    "tags": [
+      "irish",
+      "modern",
+      "symphony",
+      "pastoral"
+    ],
+    "yearPremiere": 1945,
+    "wikipediaSlug": "Ina_Boyle"
   },
   {
     "id": "puccini-turandot",
@@ -3432,6 +3720,44 @@
     ]
   },
   {
+    "id": "hindemith-lilacs-requiem",
+    "title": "When Lilacs Last in the Dooryard Bloom'd: A Requiem for Those We Love",
+    "composerId": "paul-hindemith",
+    "yearComposed": 1946,
+    "genre": "requiem",
+    "instrumentation": "Mezzo-soprano, baritone, chorus, orchestra",
+    "description": "Robert Shaw commissioned this work after Franklin D. Roosevelt’s death. Hindemith set Walt Whitman’s elegy for Abraham Lincoln in full.",
+    "significance": "The secular text makes this an American counterpart to settings of the Latin Mass for the Dead.",
+    "wikipediaSlug": "When_Lilacs_Last_in_the_Dooryard_Bloom'd_(Hindemith)",
+    "tags": [
+      "requiem",
+      "choral",
+      "modern",
+      "american",
+      "elegy"
+    ]
+  },
+  {
+    "id": "durufle-requiem",
+    "title": "Requiem",
+    "catalogueNumber": "Op. 9",
+    "composerId": "maurice-durufle",
+    "yearComposed": 1947,
+    "genre": "requiem",
+    "instrumentation": "Mezzo-soprano, baritone, chorus, organ (or orchestra)",
+    "description": "Duruflé adapted themes from Gregorian chant in a setting that, like Fauré’s, retains the Pie Jesu rather than the full Dies irae sequence.",
+    "significance": "The work exists in three scorings, from organ accompaniment to a full orchestra with organ.",
+    "wikipediaSlug": "Requiem_(Duruflé)",
+    "tags": [
+      "requiem",
+      "sacred",
+      "choral",
+      "modern",
+      "gregorian",
+      "french"
+    ]
+  },
+  {
     "id": "strauss-four-last-songs",
     "title": "Four Last Songs",
     "composerId": "richard-strauss",
@@ -3518,6 +3844,24 @@
       "choral",
       "anti-war",
       "british"
+    ]
+  },
+  {
+    "id": "stravinsky-requiem-canticles",
+    "title": "Requiem Canticles",
+    "composerId": "igor-stravinsky",
+    "yearComposed": 1966,
+    "genre": "requiem",
+    "instrumentation": "Contralto, bass, chorus, orchestra",
+    "description": "Stravinsky set parts of the Latin Mass in a concise work using twelve-tone technique.",
+    "significance": "First heard in 1966, it was performed at the composer’s funeral five years later.",
+    "wikipediaSlug": "Requiem_Canticles",
+    "tags": [
+      "requiem",
+      "sacred",
+      "choral",
+      "modern",
+      "serialism"
     ]
   }
 ]

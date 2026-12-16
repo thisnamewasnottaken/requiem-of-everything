@@ -40,6 +40,7 @@ const composers = new Map(data.composers.map(composer => [composer.id, composer]
 const targets = new Map();
 
 for (const work of data.compositions) {
+  if (!work.spotifyUrl) continue;
   targets.set(work.id, {
     title: work.title,
     composer: composers.get(work.composerId)?.shortName ?? "",

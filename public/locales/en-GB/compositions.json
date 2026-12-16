@@ -1060,5 +1060,121 @@
     "description": "A monumental anti-war statement interleaving the Latin Requiem Mass with Wilfred Owen's war poetry. Composed for the consecration of the rebuilt Coventry Cathedral, destroyed in the Blitz.",
     "instrumentation": "Soprano, tenor, baritone soloists, chorus, boys' choir, orchestra, chamber orchestra",
     "significance": "One of the most powerful musical statements against war."
+  },
+  "michael-haydn-requiem": {
+    "title": "Missa pro defuncto Archiepiscopo Sigismundo",
+    "instrumentation": "Soloists, chorus, orchestra",
+    "description": "Haydn finished this Mass by the end of 1771, shortly after the death of Salzburg’s Archbishop Schrattenbach.",
+    "significance": "Mozart attended its early performances; parallels with his Requiem include the opening rhythm and a fugue subject.",
+    "key": "C minor"
+  },
+  "cherubini-requiem-c-minor": {
+    "title": "Requiem in C minor",
+    "instrumentation": "Chorus, orchestra",
+    "description": "Written for a commemoration of Louis XVI, this Mass sets mixed chorus against the orchestra without vocal soloists.",
+    "significance": "A stroke of the tam-tam marks the opening of the Dies irae.",
+    "key": "C minor"
+  },
+  "schumann-requiem": {
+    "title": "Requiem in D-flat major",
+    "instrumentation": "Soloists, chorus, orchestra",
+    "description": "Schumann began this nine-movement Mass in 1852. It was published in 1865, after his death.",
+    "significance": "There is no known commission, and his reason for writing the Mass remains uncertain.",
+    "key": "D-flat major"
+  },
+  "saint-saens-requiem": {
+    "title": "Messe de Requiem",
+    "instrumentation": "Soloists, chorus, orchestra, grand organ",
+    "description": "Saint-Saëns wrote the Mass in memory of his friend and patron Albert Libon. He conducted the first performance at Saint-Sulpice in Paris.",
+    "significance": "The original scoring puts four harps and two organs alongside soloists, choir and orchestra."
+  },
+  "faure-requiem": {
+    "title": "Requiem in D minor",
+    "instrumentation": "Soprano, baritone, chorus, orchestra, organ",
+    "description": "Fauré sets only the Pie Jesu from the Dies irae sequence and closes with In Paradisum. A first version was heard at La Madeleine in 1888.",
+    "significance": "The choice of texts puts eternal rest and consolation at the centre of the Mass.",
+    "key": "D minor"
+  },
+  "dvorak-requiem": {
+    "title": "Requiem",
+    "instrumentation": "Soloists, chorus, orchestra",
+    "description": "Dvořák completed the Mass in 1890 and conducted its first performance at the Birmingham Festival the following year.",
+    "significance": "A four-note chromatic motif recurs across the work.",
+    "key": "B-flat minor"
+  },
+  "hindemith-lilacs-requiem": {
+    "title": "When Lilacs Last in the Dooryard Bloom'd: A Requiem for Those We Love",
+    "instrumentation": "Mezzo-soprano, baritone, chorus, orchestra",
+    "description": "Robert Shaw commissioned this work after Franklin D. Roosevelt’s death. Hindemith set Walt Whitman’s elegy for Abraham Lincoln in full.",
+    "significance": "The secular text makes this an American counterpart to settings of the Latin Mass for the Dead."
+  },
+  "durufle-requiem": {
+    "title": "Requiem",
+    "instrumentation": "Mezzo-soprano, baritone, chorus, organ (or orchestra)",
+    "description": "Duruflé adapted themes from Gregorian chant in a setting that, like Fauré’s, retains the Pie Jesu rather than the full Dies irae sequence.",
+    "significance": "The work exists in three scorings, from organ accompaniment to a full orchestra with organ."
+  },
+  "stravinsky-requiem-canticles": {
+    "title": "Requiem Canticles",
+    "instrumentation": "Contralto, bass, chorus, orchestra",
+    "description": "Stravinsky set parts of the Latin Mass in a concise work using twelve-tone technique.",
+    "significance": "First heard in 1966, it was performed at the composer’s funeral five years later."
+  },
+  "ocarolan-si-bheag-si-mhor": {
+    "title": "Sí Bheag, Sí Mhór",
+    "instrumentation": "Irish harp",
+    "description": "This traditional Irish air takes its name from two hills in County Leitrim and is often attributed to O’Carolan as his first song.",
+    "significance": "Its authorship and exact date are uncertain."
+  },
+  "ocarolan-carolans-concerto": {
+    "title": "Carolan's Concerto",
+    "instrumentation": "Irish harp",
+    "description": "Despite its name, this is an Irish harp tune rather than a scored orchestral concerto.",
+    "significance": "Its exact date is uncertain; it has circulated widely in arrangements and recordings."
+  },
+  "field-piano-concerto-2": {
+    "title": "Piano Concerto No. 2 in A-flat major",
+    "instrumentation": "Piano, orchestra",
+    "description": "Composed by 1811, Field’s Second Piano Concerto has a short slow movement and no solo cadenza at the end of the first movement.",
+    "significance": "Schumann rated it highly; it remained in print even as Field’s music became less well known.",
+    "key": "A-flat major"
+  },
+  "field-nocturnes": {
+    "title": "Eighteen Nocturnes",
+    "instrumentation": "Solo piano",
+    "description": "Field used the nocturne for short piano pieces with a singing melody and arpeggiated accompaniment.",
+    "significance": "Chopin admired the pieces, and Liszt later edited an edition of them."
+  },
+  "stanford-requiem": {
+    "title": "Requiem",
+    "instrumentation": "Soloists, chorus, orchestra",
+    "description": "Stanford composed this Latin Requiem in 1896. The work calls for soloists, chorus and orchestra.",
+    "significance": "It was one of the choral works that stayed in the repertoire after his death, championed by Thomas Beecham.",
+    "key": "D minor"
+  },
+  "stanford-songs-of-the-sea": {
+    "title": "Songs of the Sea",
+    "instrumentation": "Baritone, male (or mixed) chorus, orchestra",
+    "description": "Stanford set five maritime poems by Henry Newbolt, including Drake’s Drum and The Old Superb.",
+    "significance": "Baritone Harry Plunket Greene gave the first performance at the Leeds Festival in 1904."
+  },
+  "stanford-the-blue-bird": {
+    "title": "The Blue Bird",
+    "instrumentation": "Unaccompanied mixed chorus",
+    "description": "A part-song on Mary Elizabeth Coleridge’s poem about a blue bird flying over a lake.",
+    "significance": "The high soprano line suggests the bird in flight above the other voices.",
+    "key": "G-flat major"
+  },
+  "boyle-the-magic-harp": {
+    "title": "The Magic Harp",
+    "instrumentation": "Orchestra",
+    "description": "This orchestral rhapsody was an early success for Boyle.",
+    "significance": "A Carnegie Award helped bring the score into print and to the attention of conductor Dan Godfrey."
+  },
+  "boyle-glencree-symphony": {
+    "title": "Symphony No. 1 \"Glencree\"",
+    "instrumentation": "Orchestra",
+    "description": "Boyle’s first symphony uses three movements to depict places in the Wicklow Hills, including Lacken Hill and Lough Bray.",
+    "significance": "Completed in 1927, it was first heard in full in a radio studio concert in 1945."
   }
 }

@@ -11,6 +11,7 @@ Human contributions are recorded using the [All Contributors specification](http
   <tbody>
     <tr>
       <td align="center"><a href="https://github.com/thisnamewasnottaken"><img src="https://avatars.githubusercontent.com/u/8645373?s=80" width="80px;" alt=""/><br /><sub><b>thisnamewasnottaken</b></sub></a><br /><a href="#ideas-thisnamewasnottaken" title="Ideas, Planning, & Feedback">🤔</a> <a href="https://github.com/thisnamewasnottaken/requiem-of-everything/commits?author=thisnamewasnottaken" title="Code">💻</a> <a href="#content-thisnamewasnottaken" title="Content">🖋</a></td>
+      <td align="center"><a href="https://github.com/sumoward"><img src="https://avatars.githubusercontent.com/u/1354422?s=80" width="80px;" alt=""/><br /><sub><b>Brian Ward</b></sub></a><br /><a href="https://github.com/thisnamewasnottaken/requiem-of-everything/commits?author=sumoward" title="Code">💻</a> <a href="#content-sumoward" title="Content">🖋</a></td>
     </tr>
   </tbody>
 </table>
@@ -30,6 +31,7 @@ The [in-app credits](https://thisnamewasnottaken.github.io/requiem-of-everything
 
 - Composer biographies are courtesy of Wikipedia contributors. Follow the article links in the edition's data for source and attribution.
 - The [fact-check log](public/tools/factcheck-log.md) lists sources behind historical corrections. The [data architecture](docs/architecture/generated/arc42.md#data-architecture) identifies the shipped record sets and their provenance limits.
+- The Requiem and Irish corpus builds on [Brian Ward's staged Requiem](https://github.com/sumoward/requiem-of-everything/pull/1) and [Irish composer](https://github.com/sumoward/requiem-of-everything/pull/2) contributions. The [editorial source log](public/tools/factcheck-log.md#requiem-and-irish-corpus) lists factual citations; no recordings, scores or portraits were added with those entries.
 
 ## Media, audio, fonts, and licenses
 

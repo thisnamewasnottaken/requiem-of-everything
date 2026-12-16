@@ -68,6 +68,8 @@ When adding composers/compositions/events to `src/data/*.json`, match the existi
 
 When adding new data sets, or entries to existing sets remember to add translation entries for any user-facing fields (names, bios, descriptions) in the appropriate i18n JSON files (e.g. `public/locales/{lng}/{namespace}.json`).
 
+The V1 and V2 catalogs share composer and work IDs but remain separately bundled. See [ADR-0021](../adr/0021-expand-the-bundled-requiem-and-irish-corpus.md) for the corpus expansion and its disposition: a work can be listed without a Spotify mapping or media asset.
+
 ## Localisation / i18n
 
 Both experiences support English (en-GB, default), Afrikaans (af-ZA), Spanish (es-ES), French (fr-FR), and Polish (pl-PL). In legacy V1, i18next loads JSON files from `public/locales/{lng}/{ns}.json` via its HTTP backend. V2 uses separate locale sources and generated bundles as described in the [contribution guide](../../CONTRIBUTING.md#adding-data-or-translations).

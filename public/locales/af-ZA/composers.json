@@ -355,5 +355,61 @@
     "biography": "Die grootste Engelse operakomponis sedert Purcell. Britten het Engelse musiek laat herleef met werke van buitengewone dramatiese krag en tegniese meesterskap. Van Peter Grimes tot The Turn of the Screw en die War Requiem het sy oeuvre toeganklikheid met modernistiese sofistikasie gekombineer en Aldeburgh as 'n belangrike sentrum van die musieklewe gevestig.",
     "birthPlace": "Lowestoft, Engeland",
     "nationality": "Engels"
+  },
+  "michael-haydn": {
+    "name": "Michael Haydn",
+    "shortName": "M. Haydn",
+    "birthPlace": "Rohrau, Aartshertogdom Oostenryk",
+    "nationality": "Oostenryks",
+    "biography": "Joseph Haydn se jonger broer het die grootste deel van sy loopbaan in Salzburg deurgebring. Sy kerkmusiek sluit ’n requiem vir aartsbiskop Schrattenbach in wat Mozart se eie toonsetting beïnvloed het."
+  },
+  "luigi-cherubini": {
+    "name": "Luigi Cherubini",
+    "shortName": "Cherubini",
+    "birthPlace": "Florence, Groothertogdom Toskane",
+    "nationality": "Italiaans",
+    "biography": "Cherubini is in Florence gebore, het sy loopbaan in Parys opgebou en was direkteur van die konservatorium. Hy het operas soos Médée geskryf, asook gewyde werke soos die Requiem in C mineur wat by Beethoven se begrafnis uitgevoer is."
+  },
+  "gabriel-faure": {
+    "name": "Gabriel Fauré",
+    "shortName": "Fauré",
+    "birthPlace": "Pamiers, Frankryk",
+    "nationality": "Frans",
+    "biography": "Fauré het by Camille Saint-Saëns gestudeer, was orrelis by La Madeleine en het later die Paryse konservatorium gelei. Benewens sy liedere en kamermusiek is hy bekend vir sy Requiem, waarin rus en vertroosting sentraal staan."
+  },
+  "maurice-durufle": {
+    "name": "Maurice Duruflé",
+    "shortName": "Duruflé",
+    "birthPlace": "Louviers, Frankryk",
+    "nationality": "Frans",
+    "biography": "Duruflé het lietsang by die katedraal van Rouen leer ken en orrelis van Saint-Étienne-du-Mont in Parys geword. Vir sy Requiem het hy grootliks uit die Gregoriaanse dodemis geput."
+  },
+  "turlough-ocarolan": {
+    "name": "Turlough O'Carolan",
+    "shortName": "O'Carolan",
+    "birthPlace": "Nobber, graafskap Meath, Ierland",
+    "nationality": "Iers",
+    "biography": "O’Carolan was ’n rondreisende Ierse harpspeler, sanger en komponis. Hy het wysies vir beskermhere regoor Ierland geskryf; baie het in die spel van harpiste, violiste en doedelsakspelers voortgeleef voordat dit in druk versamel is."
+  },
+  "john-field": {
+    "name": "John Field",
+    "shortName": "Field",
+    "birthPlace": "Dublin, Ierland",
+    "nationality": "Iers",
+    "biography": "Field is in Dublin gebore en het in Londen by Muzio Clementi klavier gestudeer voordat hy hom in Rusland gevestig het. Chopin het sy klaviernokturnes met hul singende melodieë en arpeggiobegeleiding bewonder."
+  },
+  "charles-villiers-stanford": {
+    "name": "Charles Villiers Stanford",
+    "shortName": "Stanford",
+    "birthPlace": "Dublin, Ierland",
+    "nationality": "Iers",
+    "biography": "Stanford is in Dublin gebore en het in Cambridge, Leipzig en Berlyn gestudeer. Hy was een van die eerste professore aan die Royal College of Music. Hy het sewe simfonieë en talle koorwerke geskryf, waaronder sy Anglikaanse kerkmusiek en sy Latynse Requiem."
+  },
+  "ina-boyle": {
+    "name": "Ina Boyle",
+    "shortName": "Boyle",
+    "birthPlace": "Bushey Park, Enniskerry, graafskap Wicklow, Ierland",
+    "nationality": "Iers",
+    "biography": "Boyle het in die graafskap Wicklow gekomponeer en na Londen gereis vir lesse by Ralph Vaughan Williams. Haar werke is selde in haar leeftyd uitgevoer, maar sy het steeds orkes-, vokale en kamermusiek geskryf."
   }
 }

@@ -207,5 +207,37 @@
   "benjamin-britten": {
     "pts": [null, "Studeer aan die Royal College of Music", "Variasies op ’n tema van Frank Bridge is ’n sukses", "Keer tydens die oorlog terug na Engeland", "Peter Grimes maak hom beroemd", "Billy Budd open by Covent Garden", "Oorlogsrequiem gaan in Coventry in première", "Siekte dwing hom om minder te werk", "Sterf in Aldeburgh"],
     "links": ["Die oorlog beïnvloed sy terugkeer na Engeland", "Die komponiste raak bevriend en besoek mekaar", "Copland en Britten deel musiek en vriendskap"]
+  },
+  "michael-haydn": {
+    "pts": [null, "Word kapelmeester in Großwardein", "Word konsertmeester in Salzburg", "Trou met die sangeres Maria Magdalena Lipp", "Skryf die Requiem vir aartsbiskop Schrattenbach", "Vra Joseph oor aanbiedinge om Salzburg te verlaat", "Sterf in Salzburg"],
+    "links": ["Mozart hoor die Requiem, ’n voorbeeld vir sy eie", "Vra sy broer Joseph vir loopbaanraad"]
+  },
+  "luigi-cherubini": {
+    "pts": [null, "Démophoon word in Parys opgevoer", "Médée debuteer in Parys", "Faniska debuteer in Wene", "Requiem in C mineur word die eerste keer uitgevoer", "Lei die Paryse konservatorium", "Skryf sy Requiem in D mineur vir manskoor", "Sterf in Parys"],
+    "links": ["Lei die Théâtre de Monsieur in revolusionêre Parys", "Beethoven ontvang Faniska geesdriftig in Wene"]
+  },
+  "gabriel-faure": {
+    "pts": [null, "Studeer klavier by Saint-Saëns", "Word koorleier by La Madeleine", "Eerste weergawe van die Requiem by La Madeleine", "Word orrelis by La Madeleine", "Lei die Paryse konservatorium", "Tree by die konservatorium af", "Sy Requiem word by sy begrafnis uitgevoer"],
+    "links": ["Saint-Saëns leer hom klavier en moedig sy werk aan", "Gee vir Ravel les aan die Paryse konservatorium"]
+  },
+  "maurice-durufle": {
+    "pts": [null, "Begin aan die Paryse konservatorium studeer", "Word orrelis van Saint-Étienne-du-Mont", "Doseer harmonie aan die Paryse konservatorium", "Voltooi sy Requiem op Gregoriaanse sang", "Skryf vier motette op Gregoriaanse temas", "’n Motorongeluk beëindig sy uitvoeringsloopbaan", "Sterf in Louveciennes"],
+    "links": []
+  },
+  "turlough-ocarolan": {
+    "pts": ["Verhuis saam met sy gesin na Roscommon", "Verloor sy sig ná pokke", null, "Reis as harpspeler deur Ierland", "Trou met Mary Maguire", "Mary Maguire sterf", "Sterf in die graafskap Roscommon"],
+    "links": []
+  },
+  "john-field": {
+    "pts": ["Studeer in Londen by Muzio Clementi", "Speel sy Eerste Klavierkonsert in Londen", "Bly in Rusland nadat Clementi vertrek", "Publiseer vroeë klaviernokturnes", "Gee konserte in Moskou en bly daar", "Speel sy Sewende Klavierkonsert in Parys", "Sterf in Moskou"],
+    "links": ["Chopin bewonder Field se klaviernokturnes"]
+  },
+  "charles-villiers-stanford": {
+    "pts": ["Begin aan Queens’ College in Cambridge", "Studeer by Carl Reinecke in Leipzig", "Doseer aan die Royal College of Music", "Word professor in musiek aan Cambridge", "Komponeer sy Requiem, op. 63", "Songs of the Sea debuteer in Leeds", "Sterf in Londen en word in Westminster-abdy begrawe"],
+    "links": []
+  },
+  "ina-boyle": {
+    "pts": ["Studeer per briefwisseling by Charles Wood", "Studeer kontrapunt in Dublin", "Skryf die orkesrapsodie The Magic Harp", "Begin lesse by Ralph Vaughan Williams", "Voltooi haar Glencree-simfonie", "Skryf haar Strykkwartet in E mineur", "Lament for Bion kry ’n Olimpiese eervolle vermelding", "Sterf in Greystones, graafskap Wicklow"],
+    "links": []
   }
 }

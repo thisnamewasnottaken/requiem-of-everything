@@ -7,7 +7,7 @@ const life = (id, pts, links, extra = {}) => ({
   ...(extra.after ? {after: extra.after} : {}),
   links,
   ...(extra.note ? {note: extra.note} : {}),
-  sources: [wiki(id)]
+  sources: [wiki(id), ...(extra.sources ?? [])]
 });
 
 window.ROE_LIVES = {
@@ -317,5 +317,40 @@ window.ROE_LIVES = {
     event(1939,'world-war-2','War shapes his move back to England'),
     peer(1960,'dmitri-shostakovich','The composers become friends and visit each other'),
     peer(1945,'aaron-copland','Copland and Britten share music and a friendship')
-  ])
+  ]),
+  'michael-haydn': life('michael-haydn', [
+    [1750,.12,.18],[1760,.35,.38,'Becomes Kapellmeister in Großwardein'],[1762,.62,.58,'Appointed concertmaster in Salzburg'],[1768,.85,.78,'Marries the singer Maria Magdalena Lipp'],[1771,.92,.82,'Writes the Requiem for Archbishop Schrattenbach'],[1802,.72,.85,'Asks Joseph about offers to leave Salzburg'],[1806,.18,.82,'Dies in Salzburg']
+  ], [
+    peer(1772,'wolfgang-amadeus-mozart','Mozart hears the Requiem, a model for his own'),
+    peer(1802,'joseph-haydn','Asks his brother Joseph for career advice')
+  ], {sources:['https://en.wikipedia.org/wiki/Requiem_(Michael_Haydn)']}),
+  'luigi-cherubini': life('luigi-cherubini', [
+    [1773,.12,.18],[1788,.48,.5,'Démophoon is performed in Paris'],[1797,.82,.78,'Médée premieres in Paris'],[1806,.72,.82,'Faniska premieres in Vienna'],[1817,1,.9,'Requiem in C minor premieres'],[1822,.75,.94,'Directs the Paris Conservatoire'],[1836,.55,.9,'Writes his Requiem in D minor for male chorus'],[1842,.15,.86,'Dies in Paris']
+  ], [
+    event(1789,'french-revolution','Directs the Théâtre de Monsieur in revolutionary Paris'),
+    peer(1806,'ludwig-van-beethoven','Beethoven welcomes Faniska in Vienna')
+  ], {sources:['https://en.wikipedia.org/wiki/Requiem_in_C_minor_(Cherubini)']}),
+  'gabriel-faure': life('gabriel-faure', [
+    [1858,.12,.2],[1861,.35,.35,'Studies piano with Saint-Saëns'],[1877,.62,.58,'Becomes choirmaster at La Madeleine'],[1888,.92,.78,'First Requiem version is heard at La Madeleine'],[1896,.88,.85,'Becomes organist at La Madeleine'],[1905,.8,.95,'Directs the Paris Conservatoire'],[1920,.55,.92,'Retires from the Conservatoire'],[1924,.15,.95,'His Requiem is performed at his funeral']
+  ], [
+    peer(1861,'camille-saint-saens','Saint-Saëns teaches him piano and encourages his work'),
+    peer(1898,'maurice-ravel','Teaches Ravel at the Paris Conservatoire')
+  ], {sources:['https://en.wikipedia.org/wiki/Requiem_(Faur%C3%A9)']}),
+  'maurice-durufle': life('maurice-durufle', [
+    [1914,.12,.18],[1920,.35,.35,'Enters the Paris Conservatoire'],[1929,.65,.62,'Becomes organist of Saint-Étienne-du-Mont'],[1943,.75,.74,'Teaches harmony at the Paris Conservatoire'],[1947,1,.9,'Completes his Gregorian chant-based Requiem'],[1960,.62,.88,'Writes four motets on Gregorian themes'],[1975,.2,.85,'A car crash ends his performing career'],[1986,.1,.84,'Dies in Louveciennes']
+  ], [], {sources:['https://en.wikipedia.org/wiki/Requiem_(Durufl%C3%A9)']}),
+  'turlough-ocarolan': life('turlough-ocarolan', [
+    [1684,.08,.1,'Moves with his family to County Roscommon'],[1688,.15,.2,'Loses his sight after smallpox'],[1691,.35,.38],[1710,.65,.68,'Travels in Ireland as a harper'],[1720,.9,.82,'Marries Mary Maguire'],[1733,.55,.85,'Mary Maguire dies'],[1738,.15,.84,'Dies in County Roscommon']
+  ], [], {sources:['https://en.wikipedia.org/wiki/S%C3%AD_Bheag%2C_S%C3%AD_Mh%C3%B3r']}),
+  'john-field': life('john-field', [
+    [1794,.2,.28,'Studies with Muzio Clementi in London'],[1799,.38,.45,'Plays his First Piano Concerto in London'],[1803,.55,.58,'Stays in Russia after Clementi leaves'],[1812,.95,.85,'Publishes early piano nocturnes'],[1821,.75,.88,'Gives concerts in Moscow and stays there'],[1832,.4,.8,'Performs his Seventh Piano Concerto in Paris'],[1837,.12,.76,'Dies in Moscow']
+  ], [
+    peer(1832,'frederic-chopin','Chopin admires Field’s piano nocturnes')
+  ]),
+  'charles-villiers-stanford': life('charles-villiers-stanford', [
+    [1870,.2,.25,'Enters Queens’ College, Cambridge'],[1874,.4,.42,'Studies with Carl Reinecke in Leipzig'],[1883,.7,.72,'Teaches at the Royal College of Music'],[1887,.85,.82,'Becomes professor of music at Cambridge'],[1896,.95,.88,'Composes his Requiem, Op. 63'],[1904,.8,.9,'Songs of the Sea premieres at Leeds'],[1924,.18,.86,'Dies in London and is buried in Westminster Abbey']
+  ], [], {sources:['https://en.wikipedia.org/wiki/List_of_compositions_by_Charles_Villiers_Stanford','https://en.wikipedia.org/wiki/Songs_of_the_Sea_(Stanford)']}),
+  'ina-boyle': life('ina-boyle', [
+    [1904,.1,.12,'Studies by correspondence with Charles Wood'],[1913,.2,.2,'Studies counterpoint in Dublin'],[1919,.65,.55,'Writes the orchestral rhapsody The Magic Harp'],[1923,.75,.6,'Begins lessons with Ralph Vaughan Williams'],[1927,.95,.68,'Completes her Glencree symphony'],[1934,.7,.65,'Writes her String Quartet in E minor'],[1948,.55,.5,'Lament for Bion earns an Olympic honourable mention'],[1967,.12,.45,'Dies in Greystones, County Wicklow']
+  ], [])
 };

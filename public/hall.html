@@ -234,12 +234,12 @@ function openInstrument(sid){ if(!Object.hasOwn(S,sid))return; const [label,fam,
   $('cHear').onclick=()=>{sound.unlock().then(()=>motif(sid,.7,0,.4));};
   $('card').classList.add('open'); if(tip.style.opacity==='1')positionTip(mouse); $('card').scrollTop=0; $('hint').style.opacity=0; if(sound.started) motif(sid,.6,0,.34); }
 function openComposer(id){ if(!Object.hasOwn(COMP,id))return; const c=COMP[id]; card={kind:'comp',id}; const Lf=Object.hasOwn(LIVES,id)?LIVES[id]:undefined;
-  const works=D.compositions.filter(w=>w.composerId===id).sort((a,b)=>a.yearComposed-b.yearComposed).slice(0,5);
+  const works=D.compositions.filter(w=>w.composerId===id).sort((a,b)=>a.yearComposed-b.yearComposed);
   const seated=st.composer===id;
   $('card').innerHTML=`<div class="k">${esc(Object.hasOwn(ERAN,c.era)?ERAN[c.era]:c.era)} · ${esc(c.nationality)}</div><h3>${esc(c.name)}</h3><div class="k dim">${esc(c.birthYear)} – ${esc(c.deathYear)} · ${esc(c.birthPlace)}</div>
    ${Lf?`<canvas id="mini"></canvas><div class="mlg"><span><i style="background:#e7c784"></i>${esc(t('river.legend.music'))}</span><span><i style="background:#cfe0ff"></i>${esc(t('river.legend.standing'))}</span></div>`:''}
    <div class="bio">${esc(c.biography)}</div>
-   <div class="k">${esc(t('hall.card.works'))}</div><ul>${works.map(w=>`<li><b>${esc(w.title)}</b> · ${esc(w.yearComposed)}<a href="${esc(w.spotifyUrl)}" data-roe-key="${esc(w.id)}">${esc(t('hall.card.listen'))}</a><div class="spotify-player"></div></li>`).join('')}</ul>
+   <div class="k">${esc(t('hall.card.works'))}</div><ul>${works.map(w=>`<li><b>${esc(w.title)}</b> · ${esc(w.yearComposed)}${w.spotifyUrl?`<a href="${esc(w.spotifyUrl)}" data-roe-key="${esc(w.id)}">${esc(t('hall.card.listen'))}</a><div class="spotify-player"></div>`:''}</li>`).join('')}</ul>
    <div class="row"><a class="btn" href="river.html#focus=${esc(id)}">${esc(t('hall.card.followLife'))}</a>${seated?'':`<button class="btn" id="cSeat">${esc(t('hall.card.seatOrchestra'))}</button>`}</div>`;
   if(!seated) $('cSeat').onclick=()=>setComposer(id);
   $('card').classList.add('open'); $('card').scrollTop=0; $('hint').style.opacity=0; if(Lf) requestAnimationFrame(()=>drawMini(c,Lf)); }

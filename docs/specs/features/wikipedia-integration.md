@@ -4,7 +4,7 @@
 
 ## Overview
 
-V1 renders biographies and event descriptions from bundled data. Composer bars and cards use the stored `portraitUrl`, not a REST response. Wikipedia articles are available as outbound links; the app does not fetch or cache Wikipedia article content. See [ADR-0021](../../adr/0021-remove-unused-v1-service-clients.md).
+V1 renders biographies and event descriptions from bundled data. Composer bars and cards use the stored `portraitUrl`, not a REST response. Wikipedia articles are available as outbound links; the app does not fetch or cache Wikipedia article content. See [ADR-0022](../../adr/0022-remove-unused-v1-service-clients.md).
 
 Article links use the primary language subtag of the active locale and the entity's `wikipediaSlug`. Locale namespace files can override the slug when a target Wikipedia uses a different article title; otherwise V1 uses the bundled slug.
 
