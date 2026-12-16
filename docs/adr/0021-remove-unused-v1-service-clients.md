@@ -6,7 +6,7 @@ Proposed
 
 ## Context and problem statement
 
-The V1 AI and Wikipedia REST clients are imported only by their own tests. V1 uses bundled content and localized outbound article links, as described in the [Wikipedia integration spec](../specs/features/wikipedia-integration.md). Only Vite's development server offered an AI proxy; the static Pages artifact never exposed it.
+Before removal, the V1 AI and Wikipedia REST clients were imported only by their own tests. V1 uses bundled content and localized outbound article links, as described in the [Wikipedia integration spec](../specs/features/wikipedia-integration.md). Only Vite's development server offered an AI proxy; the static Pages artifact never exposed it.
 
 ## Considered options
 

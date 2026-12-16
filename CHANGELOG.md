@@ -46,16 +46,15 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - **v2 River of Time bottom band** — era captions stay legible without colliding, and the event key has its own row below the minimap instead of covering the event diamonds. On short landscape screens, country hover and pin targets remain separate and the life chart scrolls rather than collapsing.
 - **Repository lint command** — restored `npm run lint` for JavaScript and TypeScript with an ESLint 9 flat config.
 - **V2 Home text** — dragging across the page no longer highlights text. Links and controls still work.
-- **Locale-specific Wikipedia article slugs** — `useData` now localises `wikipediaSlug` fields for composers, compositions, events, terms, and instruments. This lets Polish locale files point links and REST lookups at working article titles such as `Fryderyk_Chopin` and `Rewolucja_francuska` instead of assuming direct subdomain swaps of English slugs will resolve.
+- **Locale-specific Wikipedia article slugs** — `useData` localises `wikipediaSlug` fields for composers, compositions, events, terms, and instruments. This lets Polish locale files point outbound links at working article titles such as `Fryderyk_Chopin` and `Rewolucja_francuska` instead of assuming direct subdomain swaps of English slugs will resolve.
 - **Timeline event backdrop noise** — historical events no longer render full-height translucent colour bands. Vertical backdrop bands are now reserved for musical eras only, while historical events remain visible as top-band markers with dashed lines and tooltips.
 - **App title and description now update when switching language** — `app.title` and `app.subtitle` translations in `fr-FR` ("Requiem de Tout" / "Une chronologie interactive de la musique classique") and `af-ZA` ("Requiem van Alles") were incorrect (still showing English). Fixed the translation values. `document.title` now updates on every language change via a `useEffect` in `App.tsx`. The `<html lang>` attribute also updates dynamically. A visually-hidden `aria-live` region announces the new app title to screen readers on language switch.
 
 - **Tour close defers instead of completing** — pressing × or Escape during the guided tour now marks it as deferred (instead of completed), so users are re-prompted on their next visit via the subtle "Take a tour" prompt. The same applies to the What's New tour: early close no longer advances the seen-version, so the prompt reappears on next visit.
 - **Hide search input when comparison mode active**— Search input in the header is hidden (removed from the DOM) while comparison mode is active; it reappears when comparison is cleared. This prevents conflicting auto-zoom/filter behaviour. (issue #7)
 
-- **Composer portraits always load from English Wikipedia** — `WikipediaService.getSummary()` now fetches thumbnail images from `en.wikipedia.org` in parallel with the localised text fetch, regardless of the user's language setting. This fixes missing portraits when switching to French or Afrikaans (issue #8). Article text, extracts, and "Read on Wikipedia" links continue to use the localised Wikipedia subdomain.
-- **CSP blocks non-English Wikipedia** — Content Security Policy `connect-src` and `img-src` directives now use `https://*.wikipedia.org` wildcard instead of only `https://en.wikipedia.org`, allowing Wikipedia API calls and images to work for all localised subdomains (fr, af, etc.).
-- **`.env.example` API key footgun** — removed `VITE_AI_API_KEY` entry (the `VITE_` prefix causes Vite to expose the value in the client bundle). Added comment explaining that API authentication must be server-side only.
+- **Wikipedia images on non-English subdomains** — the V1 Content Security Policy's `img-src` allows `https://*.wikipedia.org`. Portraits use the stored `portraitUrl`; V1 does not request Wikipedia thumbnails through the REST API.
+- **Client-side credential exposure** — removed the API-key example from the former AI configuration. Vite exposes `VITE_*` variables to the browser, so they must not contain secrets.
 
 ### Changed
 
@@ -76,7 +75,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - **Focus mode dimming/collapse** — "Focus Timeline" button in ComposerCard now activates full focus mode: non-focused composers are dimmed and collapse after 1.5s, matching comparison mode's visual treatment. Toggleable; auto-clears on comparison mode entry.
 - **Auto-zoom on filter change** — applying filters now auto-zooms the timeline to fit filtered composers' combined lifespan. Viewport is saved and restored when filters are cleared. Skipped when comparison mode is active.
 - **Inline search bar in header** — replaced the standalone "⚙ Filters" button with a `SearchFilterBar` component containing an inline search input and a filter toggle button. Typing in the search box filters the timeline immediately via `useFilterStore.searchQuery`. The filter button shows an active-filter count badge when sidebar filters are engaged. Spec at `docs/specs/components/SearchFilterBar.md`.
-- **Wikipedia link localisation** — all "Read on Wikipedia" links (ComposerCard, CompositionDetail, EventMarker) and the WikipediaService API calls now use the Wikipedia subdomain matching the current i18n language (e.g. `fr.wikipedia.org` when the UI is set to French). Centralised in `src/utils/wikipedia.ts`.
+- **Wikipedia link localisation** — outbound Wikipedia links use the subdomain matching the current i18n language (e.g. `fr.wikipedia.org` when the UI is set to French). Centralised in `src/utils/wikipedia.ts`.
 
 ### Changed
 
@@ -121,7 +120,6 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - **EventMarker keyboard accessibility** — Enter/Space on focused marker toggles the card; Escape closes any pinned event card.
 - **ComposerCard portrait** — portrait container is now hidden when the image URL returns a 404 or any other load error, instead of showing a broken image icon.
 - **Duplicate composition IDs** — removed 9 duplicate entries from `compositions.json` (e.g. `dvorak-symphony-9`, `bartok-concerto-for-orchestra`). Kept the richer version of each pair and merged missing `wikipediaSlug` fields. Total compositions: 205 → 196.
-- **Security: VITE_AI_API_KEY removed from client bundle** — `AIService.ts` no longer reads or sends `VITE_AI_API_KEY`. A comment now documents that API authentication must live in the Vite dev-server proxy or a server-side reverse proxy only.
 - **Content Security Policy** — added CSP `<meta>` tag to `index.html` restricting `default-src`, `script-src`, `style-src`, `font-src`, `img-src`, `connect-src`, `frame-ancestors`, `base-uri`, and `form-action`.
 - **GitHub Pages base path** — `vite.config.ts` now reads `VITE_BASE_PATH` env var (defaults `/`) so the app deploys correctly to sub-path Pages URLs (e.g. `username.github.io/repo-name/`).
 - **Favicon relative path** — changed `/favicon.svg` → `./favicon.svg` in `index.html` to work with any base path.
@@ -141,6 +139,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - **Composer portraits** — all 31 composers now have `portraitUrl` fields pointing to Wikimedia Commons images (via `Special:FilePath` redirect URLs). Portraits appear in the ComposerCard header (120px circular) and in the ComposerBar hover tooltip (48px circular).
 - **Event dimming** — historical event markers and composition markers dim during both single-composer focus and comparison mode to reduce visual clutter.
 - **Comparison mode UX** — redesigned from single-click-then-button to Ctrl+click (Cmd+click on Mac) multi-select. If a composer detail panel is open, Ctrl+clicking another bar transfers both into comparison automatically. Comparison mode activates when 2+ composers are in the list. The ComposerCard `+ Compare` button remains as a secondary entry point, auto-closes the detail panel so the timeline is unblocked. Adding/removing any composer resets the 3-second collapse timer, keeping bars full-size while actively building the comparison.
+
+### Removed
+
+- **Unused V1 service clients** — removed the AI wrapper, its Vite development proxy and `.env.example`, and the Wikipedia REST client and its cache code. V1 uses bundled content and still opens localized Wikipedia article links. Its Content Security Policy now limits `connect-src` to `'self'`.
 
 ## [0.1.0] — 2026-03-21
 

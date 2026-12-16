@@ -95,9 +95,9 @@ export function useComposers(): Composer[] {
 **Endpoints supported by the former client**:
 
 - `/page/summary/{slug}` — Short summary and thumbnail
-- `/page/mobile-html/{slug}` — Raw article HTML returned by the service; it is not rendered by the app
+- `/page/mobile-html/{slug}` — Raw article HTML; the app never rendered it
 
-**Caching**: Responses are cached in `localStorage` with a 24-hour TTL to avoid redundant requests.
+**Caching**: The former client cached responses in `localStorage` with a 24-hour TTL to avoid redundant requests.
 
 ---
 
