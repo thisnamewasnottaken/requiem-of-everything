@@ -39,7 +39,10 @@ The [repository license](LICENSE) is CC0 1.0. Third-party material keeps its own
 | --- | --- |
 | MusyngKite soundfont | [midi-js-soundfonts](https://github.com/gleitz/midi-js-soundfonts), credited in the app as CC BY-SA 3.0. |
 | Orchestral samples | [VSCO 2 Community Edition](https://github.com/sgossner/VSCO-2-CE), Versilian Studios, CC0. |
-| Choir, harpsichord, and celesta samples | [Sonatina Symphonic Orchestra](https://github.com/peastman/sso), Mattias Westlund, CC Sampling Plus 1.0. |
+| Shipped Hall choir | [Sonatina Symphonic Orchestra](https://github.com/peastman/sso), distributed as CC Sampling Plus 1.0; the original chorus sample provenance and reuse rights are unresolved. |
+| Shipped Hall harpsichord and celesta | Via Sonatina Symphonic Orchestra: [VCSL Flemish harpsichord](https://github.com/peastman/sso/tree/master/Sonatina%20Symphonic%20Orchestra/Harpsichord) and [stamperadam's Celeste Samples](https://freesound.org/people/stamperadam/packs/6166/), CC0. |
+| Standalone audition piano | Steinway B by Versilian Studios, [Versilian Community Sample Library](https://github.com/sgossner/VCSL), CC0 1.0. |
+| Standalone audition choir | epic-choir by thepok, derived from VocalSet (Julia Wilkins, Prem Seetharaman, Alison Wahl, and Bryan Pardo), CC BY 4.0. See [per-file audition attribution](public/samples/audition/ATTRIBUTION.txt) and the [audio comparison](docs/audio-sample-audition.md). |
 | Cormorant Garamond and Cinzel | [Cormorant Garamond](https://fonts.google.com/specimen/Cormorant+Garamond) and [Cinzel](https://fonts.google.com/specimen/Cinzel) via Google Fonts; SIL Open Font License 1.1. |
 | Spotify playback and artwork | Linked or embedded from Spotify; not licensed by the repository. |
 

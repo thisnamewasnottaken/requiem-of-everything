@@ -57,6 +57,11 @@ V2 is a static HTML/CSS/JavaScript experience served at the application root (on
 - Home, River and Hall share the `roe-sound` localStorage setting. Lexicon demos are started explicitly with Hear it and do not use that setting. Switching terms or closing the term card stops active demo playback via `sound.stopAll()` and clears pending pulse timers.
 - Silence (Home, River, Hall; `roe-sound=off`) calls `sound.stopAll()`. Every tracked voice fades out over 80 ms and stops, including notes scheduled for later. Notes still loading are dropped, and the reverb's convolver is replaced so its tail is cut too. The audio context is not suspended, so nothing queued plays again on unmute. The Hall also cancels its pending sync and motif-light timers.
 
+### Standalone audio audition
+- The unlinked `samples/audition/` page compares the shipped Hall piano with a VCSL Steinway B, and the shipped Hall choir (rights unresolved) with a VocalSet-derived SATB ah choir. It references shipped samples in place without repackaging them and does not change production playback or navigation.
+- Both sides of each comparison play the same pitches, timing and nominal loudness without extra effects. Play and Stop work with touch and keyboard. Only the selected side loads samples, and only after explicit play. Switching or stopping cancels pending playback; failures are reported without playing an older selection.
+- New audio is limited to 450 KiB total and 200 KiB on first candidate play. Document per-file provenance, licences, level matching and browser evidence alongside the comparison.
+
 ## Validation
 From the repo root, use `npm ci` and `npm run dev`, then open `http://localhost:5173/` for V2 or `http://localhost:5173/legacy/v1/` for V1. For V2 UI changes, also complete the [UI acceptance checklist](../../../CONTRIBUTING.md#ui-acceptance-checklist) and record the results in the PR.
 
