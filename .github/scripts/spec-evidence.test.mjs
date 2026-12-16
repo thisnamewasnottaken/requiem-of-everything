@@ -49,14 +49,17 @@ const validEvidence = `# Scenario-to-Evidence Mapping: Sample
 | \`manual:review-artifact\` | PR section ([checklist](../../CONTRIBUTING.md#ui-acceptance-checklist)) | Human-verified outcome. |
 `;
 
-test("extracts requirement IDs from both tables and Spec Kit bullets while ignoring code fences", () => {
+test("extracts requirement IDs from tables, bullets, and numbered lists while ignoring code fences", () => {
   const markdown = `${validSpec}
+1. **SC-002**: Numbered acceptance scenario.
+
 \`\`\`markdown
 - **FR-999**: Ignored example
+1. **SC-999**: Ignored numbered example
 \`\`\`
 `;
   const { ids, duplicates } = extractRequirementIds(markdown);
-  assert.deepEqual(ids, ["REQ-01", "FR-001", "SC-001"]);
+  assert.deepEqual(ids, ["REQ-01", "FR-001", "SC-001", "SC-002"]);
   assert.deepEqual(duplicates, []);
 });
 

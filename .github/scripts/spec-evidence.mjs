@@ -100,7 +100,7 @@ export function extractRequirementIds(specMarkdown) {
   };
 
   for (let i = 0; i < lines.length; i += 1) {
-    const bullet = lines[i].match(/^\s*-\s+\*\*((?:FR|SC|REQ)-\d{2,3})\*\*\s*:/);
+    const bullet = lines[i].match(/^\s*(?:[-*]|\d+\.)\s+\*\*((?:FR|SC|REQ)-\d{2,3})\*\*\s*:/);
     if (bullet) {
       record(bullet[1]);
       continue;
