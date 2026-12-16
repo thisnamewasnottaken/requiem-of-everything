@@ -32,6 +32,7 @@ V2 is a static HTML/CSS/JavaScript experience served at the application root (on
 - Home keeps the 16 most recent votives. With sound on, each one plays a choir and bell note from the current chord, higher when placed higher and panned by its horizontal position. The CSS fallback hall draws no votives, and no votive is lit while the portrait rotate overlay is showing.
 
 ## Lexicon connections
+- The WebGL haze drifts when motion is allowed. With reduced motion, it keeps a static frame and redraws only at initialization, after viewport or display density changes, and after WebGL context restoration.
 - The selected term's direct connections can be hovered, clicked, long-pressed, or keyboard-focused to reveal a translated **Follow** button. Following opens the connected term; a double-click on the line skips the button. **Back** returns to the term from which the link was followed.
 - Direct neighbors draw closer to the focused term without losing their perspective scale or depth order. Deselecting restores the layout. Reduced motion disables the camera and pull-in transitions.
 
