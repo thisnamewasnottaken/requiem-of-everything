@@ -13,20 +13,20 @@ The same seven-note piano phrase (using E3, A3, E4 and A4) and the same four-par
 
 ## Current inventory
 
-Hall has **23 patch IDs, 28 velocity layers and 377 distinct MP3s**. Audio totals **34,442,938 bytes** (32.85 MiB), plus a **22,688-byte** manifest. Its [builder](../public/tools/build-hall-samples.py) uses mono 44.1 kHz, 128 kbps MP3, at most six seconds per note. The [manifest](../public/samples/manifest.json) maps MIDI keys and dynamics to the individual paths under `public/samples/`. Counts and byte totals below are from the checked-in media.
+Hall has **23 patch IDs, 28 velocity layers and 377 distinct MP3s**. Audio totals **34,442,938 bytes** (32.85 MiB). Its [builder](../public/tools/build-hall-samples.py) uses mono 44.1 kHz, 128 kbps MP3, at most six seconds per note. The [manifest](../public/samples/manifest.json) maps MIDI keys and dynamics to individual sample paths and records upstream provenance; see the [sample licence map](sample-licences.md) for evidence and unresolved rights. Counts and audio byte totals below cover the checked-in Hall media, not the audition candidates.
 
 | Path under `public/samples/` | MP3s | Bytes | Upstream |
 | --- | ---: | ---: | --- |
 | `bass/` | 26 | 2,522,260 | VSCO 2 CE solo contrabass, sustain/vibrato |
 | `bassoon/` | 13 | 1,260,712 | VSCO 2 CE bassoon sustain |
-| `celesta/` | 12 | 1,001,534 | SSO Celeste soft layer, stamperadam (CC0) |
+| `celesta/` | 12 | 1,001,534 | SSO Celeste soft layer, stamperadam (partial licence evidence) |
 | `cello/` | 26 | 2,522,260 | VSCO 2 CE cello section, sustain/vibrato |
 | `choir/` | 42 | 4,074,420 | SSO Chorus; original rights unresolved |
 | `clarinet/` | 11 | 1,067,110 | VSCO 2 CE clarinet long sustain |
 | `flute/` | 10 | 971,777 | VSCO 2 CE flute, sustain/no vibrato |
 | `glock/` | 6 | 511,007 | VSCO 2 CE glockenspiel |
 | `harp/` | 22 | 1,796,092 | VSCO 2 CE harp |
-| `harpsichord/` | 38 | 3,316,490 | SSO Flemish harpsichord, from VCSL (CC0) |
+| `harpsichord/` | 38 | 3,316,490 | SSO Flemish harpsichord, from VCSL (partial licence evidence) |
 | `horn/` | 19 | 1,777,988 | VSCO 2 CE F horn sustain |
 | `oboe/` | 9 | 873,090 | VSCO 2 CE oboe sustain |
 | `organ/` | 21 | 2,037,210 | VSCO 2 CE organ, loud layer |

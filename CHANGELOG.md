@@ -8,6 +8,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ### Added
 
+- **Standalone audio audition** — compare the Concert Hall’s current piano and choir samples with a VCSL Steinway B and a VocalSet-derived SATB choir at `samples/audition/`. Production playback and navigation are unchanged. See the [audio comparison](docs/audio-sample-audition.md).
 - **Security reporting** — added a [security policy](SECURITY.md) and a [Security report issue form](https://github.com/thisnamewasnottaken/requiem-of-everything/issues/new?template=security-report.yml) for reporting vulnerabilities and security concerns.
 - **Light votives from Home** — visitors can light a votive on Home before entering, by clicking or tapping the hall or with the new keyboard-accessible **Light a votive** button, localized in all five languages. Spec: `docs/specs/features/rebuild-v2.md`.
 - **Lexicon connections** — follow a highlighted line to its related term. Connected terms draw closer to the selection while keeping the constellation's 3D depth.

@@ -61,6 +61,7 @@ V2 is a static HTML/CSS/JavaScript experience served at the application root (on
 - The unlinked `samples/audition/` page compares the shipped Hall piano with a VCSL Steinway B, and the shipped Hall choir (rights unresolved) with a VocalSet-derived SATB ah choir. It references shipped samples in place without repackaging them and does not change production playback or navigation.
 - Both sides of each comparison play the same pitches, timing and nominal loudness without extra effects. Play and Stop work with touch and keyboard. Only the selected side loads samples, and only after explicit play. Switching or stopping cancels pending playback; failures are reported without playing an older selection.
 - New audio is limited to 450 KiB total and 200 KiB on first candidate play. Document per-file provenance, licences, level matching and browser evidence alongside the comparison.
+- Audition candidates are not Hall patches. The Hall manifest and its provenance validator cover Hall media, while the audition attribution documents the separate audition files.
 
 ## Validation
 From the repo root, use `npm ci` and `npm run dev`, then open `http://localhost:5173/` for V2 or `http://localhost:5173/legacy/v1/` for V1. For V2 UI changes, also complete the [UI acceptance checklist](../../../CONTRIBUTING.md#ui-acceptance-checklist) and record the results in the PR.
@@ -68,7 +69,7 @@ From the repo root, use `npm ci` and `npm run dev`, then open `http://localhost:
 Run the offline v2 checks with Node:
 
 ```sh
-for check in i18n river-nationality hall instrument-eras lives; do
+for check in i18n river-nationality hall instrument-eras lives samples; do
   node "public/tools/check-$check.mjs" || exit 1
 done
 ```

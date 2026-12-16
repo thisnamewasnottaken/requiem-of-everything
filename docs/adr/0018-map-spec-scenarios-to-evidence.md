@@ -22,6 +22,8 @@ Adopt a sibling `evidence.md` artifact (from [.specify/templates/evidence-templa
 
 Validate all `specs/*/evidence.md` mappings with `.github/scripts/spec-evidence.mjs` (`npm run spec:evidence` / `npm run spec:check`) in the Architecture PR workflow and guard `.github/scripts/spec-evidence` under the ADR guard. This change updates specification tooling and governance only; it introduces no runtime, data, or deployment boundary change (H1–H3 remain unchanged).
 
+The Spec Kit command prompts hand off planned evidence from planning to task generation, preserve mappings when requirements change, and verify the completed mapping before opening a PR. This documentation alignment does not change validator behavior or architecture boundaries.
+
 ## Consequences
 
 - Adding a requirement to `spec.md` or renaming/deleting a referenced test or validator fails CI until `evidence.md` is updated.

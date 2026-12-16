@@ -1,6 +1,6 @@
-Requiem audio audition — sample sources and licences
+Requiem audio audition - sample sources and licences
 
-Steinway B — Versilian Studios LLC, Versilian Community Sample Library
+Steinway B - Versilian Studios LLC, Versilian Community Sample Library
 CC0 1.0 Universal: https://creativecommons.org/publicdomain/zero/1.0/
 Pinned licence: https://github.com/sgossner/VCSL/blob/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/LICENSE
 Original files under Chordophones/Zithers/Grand Piano, Steinway B/Sus/:
@@ -16,7 +16,7 @@ silence and limited to three seconds with a 100 ms end fade; stereo 44.1 kHz
 MP3 at 128 kbps. The audition additionally adjusts pitch, gain and envelopes
 at playback.
 
-SATB ah — epic-choir v1.0 by thepok, derived from VocalSet
+SATB ah - epic-choir v1.0 by thepok, derived from VocalSet
 CC BY 4.0 International: https://creativecommons.org/licenses/by/4.0/
 Pinned licence: https://github.com/thepok/epic-choir/blob/38df98f5dbb170da6d8e3ea2d52c7170d2a2b8e3/LICENSE
 Original release: https://github.com/thepok/epic-choir/releases/tag/v1.0
