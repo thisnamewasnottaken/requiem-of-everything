@@ -141,7 +141,7 @@ The tasks.md should be immediately executable - each task must be specific enoug
 
 **CRITICAL**: Tasks MUST be organized by user story to enable independent implementation and testing.
 
-**Tests are OPTIONAL**: Only generate test tasks if explicitly requested in the feature specification or if user requests TDD approach.
+**Tests are OPTIONAL unless requested**: Automated tests mapped in `evidence.md` count as explicitly requested; generate tasks for those that still need to be written even if the user does not request TDD. For other tests, generate tasks only if explicitly requested in the feature specification or if the user requests TDD.
 
 ### Checklist Format (REQUIRED)
 
