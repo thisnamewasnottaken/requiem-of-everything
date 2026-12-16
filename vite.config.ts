@@ -77,6 +77,10 @@ export default defineConfig({
           next();
         });
       },
+    },
+    {
+      name: "package-static-versions-build",
+      apply: "build",
       closeBundle() {
         const distDir = path.resolve(import.meta.dirname, "dist");
         for (const copy of staticDirCopies) {
