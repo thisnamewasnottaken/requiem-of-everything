@@ -23,7 +23,8 @@ Before opening a report:
 
 The [Security report](https://github.com/thisnamewasnottaken/requiem-of-everything/issues/new?template=security-report.yml) form asks for:
 
-- **Affected area:** V2 site (`/`), legacy V1 edition (`/legacy/v1/`), dependencies, CI/workflows, or repository files.
+- **Affected area:** V2 site (`/`), legacy V1 edition (`/legacy/v1/`), both editions, dependencies, CI / GitHub Actions workflows, or repository / documentation.
+- **Estimated severity (required):** Your initial assessment of the potential impact.
 - **Affected route, file, or package:** Exact URL path, file path, workflow, or package name and version.
 - **Summary and impact:** What the issue is and how it could affect visitors, contributors, or the repository.
 - **Minimal reproduction steps:** Safe, concise steps to reproduce or verify the finding.
