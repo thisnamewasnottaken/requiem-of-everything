@@ -20,7 +20,7 @@ export default defineConfig({
         server.middlewares.use((req, _res, next) => {
           const url = req.url ?? "";
           const pathname = url.split("?", 1)[0];
-          if (pathname === root || pathname === `${root}v2/`) {
+          if (pathname === root || pathname === `${root}v2/` || pathname === `${root}samples/audition/`) {
             req.url = `${pathname}index.html${url.slice(pathname.length)}`;
           }
           next();

@@ -1,7 +1,23 @@
 import { expect, test, type Page } from "@playwright/test";
+import { createServer } from "vite";
+import type { AddressInfo } from "node:net";
 
 const audition = "samples/audition/";
 const isSample = (url: string) => url.endsWith(".mp3");
+
+test("Vite dev serves the audition directory under the project base path", async ({ request }) => {
+  const base = "/requiem-of-everything/";
+  const server = await createServer({ base, server: { host: "127.0.0.1", port: 0, hmr: false } });
+  try {
+    await server.listen();
+    const { port } = server.httpServer!.address() as AddressInfo;
+    const response = await request.get(`http://127.0.0.1:${port}${base}${audition}?from=dev`);
+    expect(response.status()).toBe(200);
+    expect(await response.text()).toContain("Play Steinway B");
+  } finally {
+    await server.close();
+  }
+});
 
 async function monitorAudio(page: Page) {
   await page.addInitScript(() => {
