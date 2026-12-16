@@ -151,7 +151,13 @@ test("verifyPagesDist scales with versions.json after V1 retirement and V2 promo
     );
 
     const v3DistDir = path.join(root, "dist-v3");
-    for (const relPath of ["index.html", "assets/v3.js", "legacy/v2/index.html", "legacy/v2/river.html"]) {
+    const v3PublicDir = path.join(root, "public-v3");
+    for (const relPath of ["locales/en-GB/translation.json", "v2/index.html"]) {
+      const file = path.join(v3PublicDir, relPath);
+      mkdirSync(path.dirname(file), { recursive: true });
+      writeFileSync(file, "shared\n");
+    }
+    for (const relPath of ["index.html", "assets/v3.js", "legacy/v2/index.html", "legacy/v2/river.html", "legacy/v1/index.html"]) {
       const file = path.join(v3DistDir, relPath);
       mkdirSync(path.dirname(file), { recursive: true });
       writeFileSync(file, "built\n");
@@ -167,11 +173,17 @@ test("verifyPagesDist scales with versions.json after V1 retirement and V2 promo
           build: { type: "static-dir", sourceDir: "legacy/v2" },
           routes: [{ path: "" }, { path: "river.html" }],
         },
+        { id: "v1", status: "legacy", route: "/legacy/v1/", build: { type: "vite-entry" }, routes: [{ path: "" }] },
       ],
-      retired: [{ id: "v1" }],
+      retired: [],
     };
+    assert.throws(
+      () => verifyPagesDist({ publicDir: v3PublicDir, distDir: v3DistDir, manifest: v3PromotedManifest }),
+      /locales\/en-GB\/translation\.json/,
+    );
+    copyRuntimePublicAssets(v3PublicDir, v3DistDir, { manifest: v3PromotedManifest });
     assert.doesNotThrow(() =>
-      verifyPagesDist({ publicDir: path.join(root, "missing-public"), distDir: v3DistDir, manifest: v3PromotedManifest }),
+      verifyPagesDist({ publicDir: v3PublicDir, distDir: v3DistDir, manifest: v3PromotedManifest }),
     );
   } finally {
     rmSync(root, { recursive: true, force: true });

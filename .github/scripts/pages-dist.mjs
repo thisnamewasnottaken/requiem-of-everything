@@ -46,14 +46,34 @@ export const REQUIRED_DIST_PATHS = Object.freeze([
   "v2/index.html",
 ]);
 
-export function copyRuntimePublicAssets(publicDir, outDir) {
+export function copyRuntimePublicAssets(publicDir, outDir, options = {}) {
+  const { manifest = null } = options;
+  const hasPublicStatic = manifest
+    ? manifest.versions.some((version) => version.build?.type === "public-static")
+    : true;
   mkdirSync(outDir, { recursive: true });
-  for (const entry of RUNTIME_PUBLIC_ASSETS) {
-    const src = path.join(publicDir, entry);
-    if (!existsSync(src)) {
-      throw new Error(`Missing runtime public asset: ${src}`);
+  if (hasPublicStatic) {
+    for (const entry of RUNTIME_PUBLIC_ASSETS) {
+      const src = path.join(publicDir, entry);
+      if (!existsSync(src)) {
+        throw new Error(`Missing runtime public asset: ${src}`);
+      }
+      cpSync(src, path.join(outDir, entry), { recursive: true });
     }
-    cpSync(src, path.join(outDir, entry), { recursive: true });
+    return;
+  }
+
+  const hasV1 = manifest.versions.some((version) => version.id === "v1");
+  const localesSrc = path.join(publicDir, "locales");
+  if (hasV1) {
+    if (!existsSync(localesSrc)) {
+      throw new Error(`Missing runtime public asset for active V1: ${localesSrc}`);
+    }
+    cpSync(localesSrc, path.join(outDir, "locales"), { recursive: true });
+  }
+  const v2RedirectSrc = path.join(publicDir, "v2");
+  if (existsSync(v2RedirectSrc)) {
+    cpSync(v2RedirectSrc, path.join(outDir, "v2"), { recursive: true });
   }
 }
 
@@ -110,6 +130,12 @@ export function verifyPagesDist({ publicDir, distDir, manifest = null }) {
       if (!distEntries.includes(entry)) {
         errors.push(`Missing expected top-level dist entry: ${entry}`);
       }
+    }
+    if (manifest?.versions.some((version) => version.id === "v1") && !existsSync(path.join(distDir, "locales/en-GB/translation.json"))) {
+      errors.push("Missing required runtime dist path for active V1: locales/en-GB/translation.json");
+    }
+    if (existsSync(path.join(publicDir, "v2")) && !existsSync(path.join(distDir, "v2/index.html"))) {
+      errors.push("Missing required runtime dist path: v2/index.html");
     }
   }
 
