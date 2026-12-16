@@ -21,12 +21,13 @@ Use [Markdown Architectural Decision Records (MADR)](https://adr.github.io/madr/
 - [ADR-0017: Limit GitHub Pages published files to runtime site assets](0017-limit-pages-published-files.md) — Proposed (allowlist runtime `public/` assets copied into `dist/` and verify before Pages upload).
 - [ADR-0018: Map spec scenarios to verification evidence](0018-map-spec-scenarios-to-evidence.md) — Proposed (Spec Kit `evidence.md` mapping and CI validator; no runtime or deployment boundary change).
 - [ADR-0019: Record audio sample provenance and licence evidence in the sample manifest](0019-record-audio-sample-provenance-and-licence-evidence.md) — Proposed (manifest provenance metadata, pinned sample builder commits, and offline validation; no runtime or deployment boundary change).
-- [ADR-0020: Generate V2 English UI copy from one catalog](0020-generate-v2-english-ui-copy.md) — Proposed (one editable catalog; retain static script loading).
+- [ADR-0020: Refresh build and test tooling](0020-refresh-build-and-test-tooling.md) — Proposed (dependency and GitHub Actions updates with Node.js 22 for CI; no application runtime or hosting boundary change).
+- [ADR-0021: Generate V2 English UI copy from one catalog](0021-generate-v2-english-ui-copy.md) — Proposed (one editable catalog; retain static script loading).
 - [ADR-001 through ADR-007](../history/v1-architecture.md#2-key-architecture-decisions) — Historical V1 decisions; their original IDs are unchanged. None constitutes a mandate for future rebuilds.
 
 ## Make a decision
 
 1. Start from [the template](template.md) in a new `NNNN-short-title.md` file. Choose the next unused four-digit ID; keep that ID after merge and cross-link related specs, model nodes and principles.
 2. Record a **Proposed** decision and give reviewers the context, viable options, choice and downsides. Use **Accepted** only for a decision with explicit approval; a proposed implementation choice is not a rebuild constraint. Use **Rejected** for a declined proposal and **Superseded** when a later accepted decision replaces it; link both records. Do not rewrite an accepted trade-off in place.
-3. Architecture-sensitive changes need a real ADR addition or update in the PR. If a check is triggered but no boundary changes, record that explicit disposition and why in an applicable ADR or a new scoped record. A label, PR checkbox, deletion, template edit or filename-only change is not a substitute. Outside the automated paths, reviewers still require an ADR for architecture decisions.
+3. Architecture-sensitive changes need a real ADR addition or update in the PR. The [path-based guard](../../CONTRIBUTING.md#architecture-review) checks specific boundary files, not routine implementation changes. Reviewers still require a record for architecture decisions outside those paths. A label, PR checkbox, deletion, template edit or filename-only change is not a substitute.
 4. Fill in `## Decision outcome` and remove the template instruction entirely. The guard rejects an empty outcome or one that still contains the placeholder, even if other text was added.

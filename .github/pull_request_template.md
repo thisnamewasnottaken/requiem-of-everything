@@ -12,7 +12,7 @@
 
 ## Architecture impact
 
-<!-- Describe the impact and model/design updates, or say what remains unchanged. For a guarded change with no impact, link the ADR recording that disposition. -->
+<!-- Describe the impact and model/design updates, linking the ADR for a boundary change, or say what remains unchanged. -->
 
 ## Verification and evidence
 
