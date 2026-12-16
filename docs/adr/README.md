@@ -21,6 +21,7 @@ Use [Markdown Architectural Decision Records (MADR)](https://adr.github.io/madr/
 - [ADR-0017: Limit GitHub Pages published files to runtime site assets](0017-limit-pages-published-files.md) — Proposed (allowlist runtime `public/` assets copied into `dist/` and verify before Pages upload).
 - [ADR-0018: Map spec scenarios to verification evidence](0018-map-spec-scenarios-to-evidence.md) — Proposed (Spec Kit `evidence.md` mapping and CI validator; no runtime or deployment boundary change).
 - [ADR-0019: Record audio sample provenance and licence evidence in the sample manifest](0019-record-audio-sample-provenance-and-licence-evidence.md) — Proposed (manifest provenance metadata, pinned sample builder commits, and offline validation; no runtime or deployment boundary change).
+- [ADR-0020: Refresh build and test tooling](0020-refresh-build-and-test-tooling.md) — Proposed (dependency and GitHub Actions updates with Node.js 22 for CI; no application runtime or hosting boundary change).
 - [ADR-001 through ADR-007](../history/v1-architecture.md#2-key-architecture-decisions) — Historical V1 decisions; their original IDs are unchanged. None constitutes a mandate for future rebuilds.
 
 ## Make a decision

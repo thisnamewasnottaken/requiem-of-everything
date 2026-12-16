@@ -3,7 +3,7 @@
 ## Getting started
 
 1. Fork the [repository](https://github.com/thisnamewasnottaken/requiem-of-everything) if you don't have write access, then clone your fork. If you have write access, you can clone the repository directly. Open the clone in your terminal.
-2. Install Git and Node.js with npm. **Node 24 LTS is recommended**; Node 20.19+ on the 20.x line (used by Pages CI) and Node 22.13+ on the 22.x line also meet the locked tooling requirements.
+2. Install Git and Node.js with npm. **Node 24 LTS is recommended**; Node 22.18+ on the 22.x line (used by CI) also meets the locked tooling requirements.
 3. Run `npm ci` from the repository root to install the locked dependencies. Use `npm install` when intentionally changing dependencies, and include the resulting lockfile changes in your PR.
 4. Run `npm run dev` and open the URL Vite prints (usually `http://localhost:5173/`).
 
