@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <title>Requiem audio audition</title>
+  <style>
+    :root { color-scheme: light dark; }
+    body { font: 1rem/1.6 system-ui, sans-serif; margin: 2rem auto; max-width: 38rem; padding: 0 1rem; }
+    fieldset { margin: 1rem 0; min-inline-size: 0; }
+    legend { font-weight: bold; }
+    button { min-height: 44px; padding: .4rem .8rem; font: inherit; text-align: start; }
+    .choices { display: flex; flex-wrap: wrap; gap: .5rem; }
+    #status { min-height: 1.6em; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Requiem audio audition</h1>
+    <p>Hear the same notes and timing on both sides. Listen for the piano’s attack and decay, and for how the choir’s voices blend on a held chord. Headphones help.</p>
+    <fieldset>
+      <legend>Piano</legend>
+      <div class="choices">
+        <button type="button" data-clip="piano-current">A · Play current upright</button>
+        <button type="button" data-clip="piano-candidate">B · Play Steinway B</button>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>Choir</legend>
+      <div class="choices">
+        <button type="button" data-clip="choir-current">A · Play current (rights unresolved)</button>
+        <button type="button" data-clip="choir-candidate">B · Play VocalSet SATB ah</button>
+      </div>
+    </fieldset>
+    <button type="button" id="stop">Stop</button>
+    <p id="status" role="status">Ready.</p>
+    <p><a href="./ATTRIBUTION.txt">Sample sources and licences</a></p>
+  </main>
+  <script type="module" src="./audition.js"></script>
+</body>
+</html>

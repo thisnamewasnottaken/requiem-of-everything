@@ -1,0 +1,47 @@
+Requiem audio audition - sample sources and licences
+
+Steinway B - Versilian Studios LLC, Versilian Community Sample Library
+CC0 1.0 Universal: https://creativecommons.org/publicdomain/zero/1.0/
+Pinned licence: https://github.com/sgossner/VCSL/blob/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/LICENSE
+Original files under Chordophones/Zithers/Grand Piano, Steinway B/Sus/:
+https://github.com/sgossner/VCSL/tree/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Chordophones/Zithers/Grand%20Piano%2C%20Steinway%20B/Sus
+
+media/steinway-52.mp3 <- JHPiano_Sus_Close_E3_vl3_rr1.wav
+media/steinway-58.mp3 <- JHPiano_Sus_Close_A#3_vl3_rr1.wav
+media/steinway-64.mp3 <- JHPiano_Sus_Close_E4_vl3_rr1.wav
+media/steinway-70.mp3 <- JHPiano_Sus_Close_A#4_vl3_rr1.wav
+
+Changes: selected close-mic sustain notes at velocity layer 3, trimmed leading
+silence and limited to three seconds with a 100 ms end fade; stereo 44.1 kHz
+MP3 at 128 kbps. The audition additionally adjusts pitch, gain and envelopes
+at playback.
+
+SATB ah - epic-choir v1.0 by thepok, derived from VocalSet
+CC BY 4.0 International: https://creativecommons.org/licenses/by/4.0/
+Pinned licence: https://github.com/thepok/epic-choir/blob/38df98f5dbb170da6d8e3ea2d52c7170d2a2b8e3/LICENSE
+Original release: https://github.com/thepok/epic-choir/releases/tag/v1.0
+Original attribution: https://github.com/thepok/epic-choir/blob/38df98f5dbb170da6d8e3ea2d52c7170d2a2b8e3/ATTRIBUTION.txt
+VocalSet: Julia Wilkins, Prem Seetharaman, Alison Wahl, and Bryan Pardo (2018).
+VocalSet: A Singing Voice Dataset. Zenodo. https://doi.org/10.5281/zenodo.1442513
+Paper: Wilkins et al., VocalSet: A Singing Voice Dataset, ISMIR 2018.
+
+media/choir-b.mp3 <- epic-choir-v1.0-B.zip, samples/B/B_ah_mf_C3.wav
+media/choir-t.mp3 <- epic-choir-v1.0-T.zip, samples/T/T_ah_mf_Fs3.wav
+media/choir-a.mp3 <- epic-choir-v1.0-A.zip, samples/A/A_ah_mf_E4.wav
+media/choir-s.mp3 <- epic-choir-v1.0-S.zip, samples/S/S_ah_mf_C5.wav
+
+Changes: thepok cut, tuned and layered recordings of VocalSet singers into
+sections, with simulated hall placement. For Requiem, selected one mezzo-forte
+ah note per section, removed the opening 80 ms (the upstream SFZ offset),
+limited to three seconds with a 100 ms end fade, and converted to stereo
+44.1 kHz MP3 at 128 kbps. The audition additionally adjusts pitch, gain and
+envelopes at playback. No endorsement by any source contributor is implied.
+
+Existing baselines (referenced at their original Hall sample URLs)
+../piano/F3.mp3, ../piano/A3.mp3, ../piano/F4.mp3, ../piano/A4.mp3:
+Versilian Studios, VSCO 2 Community Edition, CC0 1.0.
+https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/LICENSE
+../choir/C3.mp3, ../choir/G3.mp3, ../choir/E4.mp3, ../choir/C5.mp3:
+Sonatina Symphonic Orchestra Chorus (rights unresolved); see upstream terms.
+https://github.com/peastman/sso/blob/825e240ee518103e11903c49f42983914ed713cc/README.md#license
+No baseline audio files were copied, re-encoded or added to the audition.

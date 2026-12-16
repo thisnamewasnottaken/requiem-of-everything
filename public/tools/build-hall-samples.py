@@ -403,7 +403,7 @@ def main():
 
         expected = {ROOT / urllib.parse.unquote(asset[-1]) for asset in assets}
         for path in SAMPLES.rglob("*.mp3"):
-            if path not in expected:
+            if path not in expected and not path.is_relative_to(SAMPLES / "audition"):
                 path.unlink()
     (SAMPLES / "manifest.json").write_text(
         json.dumps(manifest, indent=2) + "\n", encoding="utf-8"

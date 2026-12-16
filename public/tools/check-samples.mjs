@@ -6,6 +6,7 @@ import { fileURLToPath } from 'node:url';
 const rootDir = fileURLToPath(new URL('../..', import.meta.url));
 const publicDir = join(rootDir, 'public');
 const samplesDir = join(publicDir, 'samples');
+const auditionDir = join(samplesDir, 'audition');
 const manifestPath = join(samplesDir, 'manifest.json');
 const soundPath = join(publicDir, 'common', 'sound.js');
 const docPath = join(rootDir, 'docs', 'sample-licences.md');
@@ -17,6 +18,7 @@ const EXPECTED_FALLBACK_PATCHES = ['bells', 'englishhorn', 'lute', 'recorder', '
 function walkMp3(dir, out = []) {
   for (const entry of readdirSync(dir, { withFileTypes: true })) {
     const full = join(dir, entry.name);
+    if (full === auditionDir) continue;
     if (entry.isDirectory()) walkMp3(full, out);
     else if (entry.isFile() && entry.name.toLowerCase().endsWith('.mp3')) out.push(full);
   }

@@ -24,8 +24,10 @@ Every patch in `public/samples/manifest.json` now carries a `provenance` object 
 
 The CALM `v2-content` node describes the Hall samples as bundled third-party audio: they are distributed with the site, not authored by the project. This description does not change the node's ownership, relationships, or deployment boundary.
 
+The [standalone audition](../audio-sample-audition.md) records candidate provenance in [per-file attribution](../../public/samples/audition/ATTRIBUTION.txt) instead of registering the candidates as Hall patches. The Hall builder preserves the audition subtree when removing stale Hall samples. The audition reuses the existing static delivery boundary and does not change the Hall manifest, production audio engine, or CALM relationships.
+
 ## Consequences
 
-- **Gains:** Every bundled MP3 file is traceable to an exact upstream commit and licence record; unresolved rights (`peastman/sso` `choir`/`oohs`, `harpsichord`/`celesta` repo-vs-instrument licence discrepancy, and `MusyngKite` runtime fallback) are explicitly surfaced rather than assumed.
+- **Gains:** Every bundled Concert Hall MP3 file is traceable to an exact upstream commit and licence record; unresolved rights (`peastman/sso` `choir`/`oohs`, `harpsichord`/`celesta` repo-vs-instrument licence discrepancy, and `MusyngKite` runtime fallback) are explicitly surfaced rather than assumed.
 - **Downsides:** `public/samples/manifest.json` grows from ~21 KiB to ~169 KiB uncompressed (downloaded once when opening Concert Hall); future sample updates must keep provenance in sync.
 - **Verification:** Run `node public/tools/check-samples.mjs`, `npm run architecture:check`, and `npm run architecture:guard -- origin/main HEAD`.
