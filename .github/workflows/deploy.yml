@@ -21,6 +21,9 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          fetch-tags: true
 
       - name: Set up Node
         uses: actions/setup-node@v4
@@ -37,6 +40,9 @@ jobs:
       - name: Run unit tests
         run: npm test -- --run
 
+      - name: Validate version manifest
+        run: npm run versions:check
+
       - name: Build
         # VITE_BASE_PATH must match the GitHub Pages deployment path.
         # For a project page at https://<user>.github.io/<repo>/ set it to /<repo>/.
@@ -44,6 +50,9 @@ jobs:
         run: npm run build
         env:
           VITE_BASE_PATH: ${{ vars.VITE_BASE_PATH || '/' }}
+
+      - name: Verify built version routes
+        run: npm run versions:check:dist
 
       - name: Verify Pages artifact
         run: npm run pages:check

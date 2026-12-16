@@ -18,6 +18,8 @@
     "architecture:generate": "node .github/scripts/architecture-docs.mjs --write",
     "architecture:drift": "node .github/scripts/architecture-docs.mjs --check",
     "architecture:guard": "node .github/scripts/architecture-guard.mjs",
+    "versions:check": "node .github/scripts/versions-manifest.mjs --check && node --test .github/scripts/versions-manifest.test.mjs",
+    "versions:check:dist": "node .github/scripts/versions-manifest.mjs --check-dist",
     "pages:check": "node --test .github/scripts/pages-dist.test.mjs && node .github/scripts/pages-dist.mjs",
     "spec:evidence": "node .github/scripts/spec-evidence.mjs",
     "spec:check": "node --test .github/scripts/spec-evidence.test.mjs && npm run spec:evidence",
