@@ -54,6 +54,7 @@ npm run type-check
 npm run test:run
 npm run build
 npm run architecture:check
+npm run spec:check
 npm run architecture:guard -- origin/main HEAD
 bash .githooks/pre-commit
 ```
