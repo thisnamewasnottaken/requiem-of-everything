@@ -20,7 +20,7 @@ Proposed
 
 Adopt a sibling `evidence.md` artifact (from [.specify/templates/evidence-template.md](../../.specify/templates/evidence-template.md)) in every Spec Kit feature package under `specs/NNN-feature/`. Give each requirement or acceptance scenario in `spec.md` a stable ID (`FR-###`, `SC-###`, or `REQ-##`), map every ID in `evidence.md` as `automated`, `manual`, or `mixed`, and register every named manual acceptance artifact (`manual:<kebab-id>`) in `## Manual acceptance artifacts`.
 
-Validate all `specs/*/evidence.md` mappings with `.github/scripts/spec-evidence.mjs` (`npm run spec:evidence` / `npm run spec:check`) in the Architecture PR workflow and guard `.github/scripts/spec-evidence` under the ADR guard. This change updates specification tooling and governance only; it introduces no runtime, data, or deployment boundary change (H1–H3 remain unchanged).
+Validate all `specs/*/evidence.md` mappings with `.github/scripts/spec-evidence.mjs` (`npm run spec:evidence` / `npm run spec:check`) in the Architecture PR workflow. Changes to the validator do not trigger the [path-based ADR guard](../../CONTRIBUTING.md#architecture-review) on their own. This change updates specification tooling and governance only; it introduces no runtime, data, or deployment boundary change (H1–H3 remain unchanged).
 
 The Spec Kit command prompts hand off planned evidence from planning to task generation, preserve mappings when requirements change, and verify the completed mapping before opening a PR. This documentation alignment does not change validator behavior or architecture boundaries.
 

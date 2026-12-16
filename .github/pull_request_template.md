@@ -14,7 +14,7 @@
 
 ## Architecture impact
 
-<!-- Describe the impact and model/design updates, linking the ADR for a boundary change, or say what remains unchanged. -->
+<!-- Describe the impact and model/design updates, or say what remains unchanged. Link the numbered ADR for an architecture decision or an automatically guarded change, even if the guarded change leaves boundaries intact. -->
 
 ## Verification and evidence
 
