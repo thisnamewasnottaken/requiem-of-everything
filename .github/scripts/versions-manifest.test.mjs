@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -280,6 +281,48 @@ test("detects unregistered legacy dirs, missing dist outputs, and leftover retir
     );
     rmSync(join(root, "dist", "legacy", "v1"), { recursive: true, force: true });
     assert.doesNotThrow(() => validateManifest(retired, { rootDir: root, checkFiles: true, checkDist: true }));
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
+test("retirement tag validation rejects nonexistent git tags and accepts existing tags", () => {
+  const root = mkdtempSync(join(tmpdir(), "requiem-versions-tag-test-"));
+  try {
+    execFileSync("git", ["init"], { cwd: root, stdio: "ignore" });
+    execFileSync("git", ["config", "user.email", "test@example.com"], { cwd: root, stdio: "ignore" });
+    execFileSync("git", ["config", "user.name", "Test"], { cwd: root, stdio: "ignore" });
+    writeFileSync(join(root, "README.md"), "test\n");
+    execFileSync("git", ["add", "README.md"], { cwd: root, stdio: "ignore" });
+    execFileSync("git", ["commit", "-m", "init"], { cwd: root, stdio: "ignore" });
+    execFileSync("git", ["tag", "-a", "legacy-v1-final", "-m", "Retire V1"], { cwd: root, stdio: "ignore" });
+
+    assert.throws(
+      () =>
+        retireVersion(
+          createFixtureManifest(),
+          {
+            id: "v1",
+            retiredTag: "legacy-v1-typo",
+            retirementAdr: "docs/adr/0017-retire-v1.md",
+            reason: "Artifact limit",
+          },
+          { rootDir: root, checkTags: true },
+        ),
+      /does not exist as a git tag/,
+    );
+
+    const retired = retireVersion(
+      createFixtureManifest(),
+      {
+        id: "v1",
+        retiredTag: "legacy-v1-final",
+        retirementAdr: "docs/adr/0017-retire-v1.md",
+        reason: "Artifact limit",
+      },
+      { rootDir: root, checkTags: true },
+    );
+    assert.equal(retired.retired[0].retiredTag, "legacy-v1-final");
   } finally {
     rmSync(root, { recursive: true, force: true });
   }

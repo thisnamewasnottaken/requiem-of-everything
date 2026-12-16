@@ -1,3 +1,4 @@
+import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
@@ -15,6 +16,18 @@ function isPositiveInteger(value) {
 function versionNumber(id) {
   const match = versionIdPattern.exec(id);
   return match ? Number(match[1]) : NaN;
+}
+
+function gitTagExists(tag, rootDir) {
+  try {
+    execFileSync("git", ["rev-parse", "--verify", "--quiet", `refs/tags/${tag}`], {
+      cwd: rootDir,
+      stdio: "ignore",
+    });
+    return true;
+  } catch {
+    return false;
+  }
 }
 
 export function resolveVersionRouteUrl(version, routePath = "") {
@@ -41,7 +54,7 @@ export function expectsRotatePrompt(version, formFactor) {
 }
 
 export function validateManifest(manifest, options = {}) {
-  const { rootDir = defaultRoot, checkFiles = false, checkDist = false, distDir = "dist" } = options;
+  const { rootDir = defaultRoot, checkFiles = false, checkDist = false, checkTags = false, distDir = "dist" } = options;
   const errors = [];
 
   if (!manifest || typeof manifest !== "object") {
@@ -246,8 +259,10 @@ export function validateManifest(manifest, options = {}) {
       if (entry.route !== expectedRoute) {
         errors.push(`Retired version "${entry.id}" must record route "${expectedRoute}" (got "${entry.route}").`);
       }
-      if (typeof entry.retiredTag !== "string" || !entry.retiredTag.trim()) {
-        errors.push(`Retired version "${entry.id}" must declare a non-empty retiredTag.`);
+      if (typeof entry.retiredTag !== "string" || !entry.retiredTag.trim() || /\s/.test(entry.retiredTag)) {
+        errors.push(`Retired version "${entry.id}" must declare a non-empty retiredTag without whitespace.`);
+      } else if (checkTags && !gitTagExists(entry.retiredTag, rootDir)) {
+        errors.push(`Retired version "${entry.id}" retiredTag "${entry.retiredTag}" does not exist as a git tag.`);
       }
       if (typeof entry.retirementAdr !== "string" || !adrPathPattern.test(entry.retirementAdr)) {
         errors.push(`Retired version "${entry.id}" must link a numbered ADR path in retirementAdr (got ${JSON.stringify(entry.retirementAdr)}).`);
@@ -273,11 +288,11 @@ export function validateManifest(manifest, options = {}) {
 }
 
 export function loadVersionsManifest(options = {}) {
-  const { rootDir = defaultRoot, checkFiles = false, checkDist = false, distDir = "dist" } = options;
+  const { rootDir = defaultRoot, checkFiles = false, checkDist = false, checkTags = false, distDir = "dist" } = options;
   const manifestPath = resolve(rootDir, "versions.json");
   const raw = readFileSync(manifestPath, "utf8");
   const manifest = JSON.parse(raw);
-  return validateManifest(manifest, { rootDir, checkFiles, checkDist, distDir });
+  return validateManifest(manifest, { rootDir, checkFiles, checkDist, checkTags, distDir });
 }
 
 export function getViteBuildInputs(manifest, rootDir = defaultRoot) {
@@ -342,7 +357,7 @@ export function promoteVersion(manifest, { incoming, outgoingEntryHtml, outgoing
   return validateManifest(next);
 }
 
-export function retireVersion(manifest, { id, retiredTag, retirementAdr, reason }) {
+export function retireVersion(manifest, { id, retiredTag, retirementAdr, reason }, options = {}) {
   const next = structuredClone(manifest);
   const index = next.versions.findIndex((v) => v.id === id);
   if (index === -1) throw new Error(`Version "${id}" is not registered in "versions".`);
@@ -368,7 +383,7 @@ export function retireVersion(manifest, { id, retiredTag, retirementAdr, reason 
     retirementAdr,
     reason,
   });
-  return validateManifest(next);
+  return validateManifest(next, options);
 }
 
 function parseFlags(args) {
@@ -393,12 +408,16 @@ function main(args) {
       );
     }
     const manifest = loadVersionsManifest({ checkFiles: false });
-    const updated = retireVersion(manifest, {
-      id,
-      retiredTag: flags.tag,
-      retirementAdr: flags.adr,
-      reason: flags.reason,
-    });
+    const updated = retireVersion(
+      manifest,
+      {
+        id,
+        retiredTag: flags.tag,
+        retirementAdr: flags.adr,
+        reason: flags.reason,
+      },
+      { rootDir: defaultRoot, checkTags: true },
+    );
     writeFileSync(resolve(defaultRoot, "versions.json"), `${JSON.stringify(updated, null, 2)}\n`);
     console.log(`Retired ${id} in versions.json (tag=${flags.tag}, adr=${flags.adr}). Remove legacy/${id}/ and run npm run versions:check.`);
     return;
@@ -410,6 +429,7 @@ function main(args) {
   const manifest = loadVersionsManifest({
     checkFiles: true,
     checkDist: mode === "--check-dist",
+    checkTags: true,
   });
   const legacyList = manifest.versions.filter((v) => v.status === "legacy").map((v) => `${v.id} (${v.route})`);
   const retiredList = manifest.retired.map((v) => v.id);
