@@ -158,11 +158,22 @@ def build_provenance(patch, source, file_map, shared_with=None):
 
 def tree(repo, commit, cached_path=None):
     if cached_path:
-        return json.loads(Path(cached_path).read_text(encoding="utf-8"))["tree"]
-    result = subprocess.check_output(
-        ["gh", "api", f"repos/{repo}/git/trees/{commit}?recursive=1"], text=True
-    )
-    return json.loads(result)["tree"]
+        data = json.loads(Path(cached_path).read_text(encoding="utf-8"))
+    else:
+        result = subprocess.check_output(
+            ["gh", "api", f"repos/{repo}/git/trees/{commit}?recursive=1"], text=True
+        )
+        data = json.loads(result)
+    if data.get("truncated"):
+        raise RuntimeError(f"GitHub tree for {repo}@{commit} is truncated; refusing incomplete inventory.")
+    entries = data.get("tree")
+    if not isinstance(entries, list) or not any(
+        entry.get("type") == "blob" and "/" in entry.get("path", "") for entry in entries
+    ):
+        raise RuntimeError(
+            f"GitHub tree for {repo}@{commit} is not a complete recursive tree (?recursive=1 required)."
+        )
+    return entries
 
 
 def midi_for(token):
