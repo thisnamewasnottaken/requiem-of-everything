@@ -21,7 +21,7 @@ For security vulnerabilities or concerns, follow the [security policy](SECURITY.
 ## Workflow
 
 1. Start from `main` on a focused branch: `feat/<short-desc>`, `fix/<short-desc>`, or `docs/<short-desc>`.
-2. Before changing code, read the [constitution](.specify/memory/constitution.md) and use the [architecture index](docs/architecture/generated/index.md) to find the affected specs and decisions. For new features, use the [Spec Kit workflow](.specify/README.md) to write a spec, plan, and tasks. For minor changes update the affected [feature or legacy component spec](docs/specs/README.md). The [rebuild spec](specs/001-clean-room-rebuild/spec.md) starts the next rebuild. Ask the owner about unresolved choices rather than treating the reference implementation as a mandate.
+2. Before changing code, read the [constitution](.specify/memory/constitution.md) and use the [architecture index](docs/architecture/generated/index.md) to find the affected specs and decisions. For new features, use the [Spec Kit workflow](.specify/README.md) to write a spec, plan, and tasks, and map each requirement or acceptance scenario ID to automated or named manual evidence in `evidence.md`. For minor changes update the affected [feature or legacy component spec](docs/specs/README.md). The [rebuild spec](specs/001-clean-room-rebuild/spec.md) starts the next rebuild. Ask the owner about unresolved choices rather than treating the reference implementation as a mandate.
 3. Add or update tests for behavior changes. For user-visible changes, add a [Keep a Changelog](https://keepachangelog.com/en/1.0.0/) entry under `[Unreleased]` in [CHANGELOG.md](CHANGELOG.md).
 4. Use imperative, area-prefixed commit messages, for example `timeline: add zoom-to-era shortcut`. Push your branch to your fork or the repository, then open a focused PR against the original repository's `main` and complete the [PR template](.github/pull_request_template.md).
 
@@ -44,7 +44,7 @@ For visual maintenance of the current edition, consult the [V2 design input pack
 
 For changes to system boundaries, runtime dependencies, deployment, data ownership, or other architectural decisions, add or update a [numbered ADR](docs/adr/README.md), update the [design and CALM model](docs/architecture/README.md) as applicable, and link the record in your PR. Do this even when the changed code is outside the paths checked automatically.
 
-After changing the CALM model, Docify templates, ADR summaries, or a dataset used by the schema inventory, run `npm run architecture:generate` and commit the resulting changes, including the generated block in `DATA_SCHEMA.md` when it changes. The PR check rejects stale output and requires a substantive numbered ADR addition or update for changes to the constitution, rebuild package, Spec Kit scaffolding, shared agent instructions, model or design, dependency manifests, application entry and build/deployment boundaries, shared V2 runtime code and generators (not generated locale bundles), V1 data access, state, i18n or services, or the guard itself. It also covers adding/removing top-level V2 HTML routes and deleting decision records. A guarded change with no architecture impact still needs a recorded disposition in an ADR; there is no label or PR-text bypass. Reviewers confirm the disposition is justified and the model and specs remain accurate. The repository administrator can make the **Architecture check** required; the workflow alone does not configure GitHub rulesets.
+After changing the CALM model, Docify templates, ADR summaries, or a dataset used by the schema inventory, run `npm run architecture:generate` and commit the resulting changes, including the generated block in `DATA_SCHEMA.md` when it changes. The PR check rejects stale output and requires a substantive numbered ADR addition or update for changes to the constitution, rebuild package, Spec Kit scaffolding, shared agent instructions, model or design, dependency manifests, application entry and build/deployment boundaries, shared V2 runtime code and generators (not generated locale bundles), V1 data access, state, i18n or services, or the architecture workflow and its guard, documentation generator, and spec evidence validator. It also covers adding/removing top-level V2 HTML routes and deleting decision records. A guarded change with no architecture impact still needs a recorded disposition in an ADR; there is no label or PR-text bypass. Reviewers confirm the disposition is justified and the model and specs remain accurate. The repository administrator can make the **Architecture check** required; the workflow alone does not configure GitHub rulesets.
 
 ## Verify before opening a PR
 
@@ -59,6 +59,7 @@ npm run build
 npm run versions:check:dist
 npm run pages:check
 npm run architecture:check
+npm run spec:check
 npm run architecture:guard -- origin/main HEAD
 ```
 
@@ -74,7 +75,7 @@ The [Browser check workflow](.github/workflows/browser-check.yml) runs on pull r
   2. Run `node .github/scripts/versions-manifest.mjs --retire <vN> --tag <git-tag> --adr <docs/adr/NNNN-....md> --reason "<reason>"` to move the oldest legacy edition from `versions` to `retired` in [`versions.json`](versions.json).
   3. Delete `legacy/<vN>/` (and any retired-only source tree), then run `npm run versions:check`, `npm run build`, `npm run versions:check:dist`, and `npm run test:e2e`. The manifest checks reject leftover `legacy/<vN>/` directories on disk or in `dist/`.
 
-The [Architecture workflow](.github/workflows/architecture.yml) runs on PRs targeting `main`, including docs-only PRs. `architecture:check` validates the CALM model, runs the ADR guard and generator tests, and runs `architecture:drift` to check the generated architecture views and the generated block in `DATA_SCHEMA.md`, ignoring LF/CRLF differences. `architecture:guard` checks committed changes from the base/head merge base; fetch the target branch and commit your changes before running it locally.
+The [Architecture workflow](.github/workflows/architecture.yml) runs on PRs targeting `main`, including docs-only PRs. `architecture:check` validates the CALM model, runs the ADR guard and generator tests, and runs `architecture:drift` to check the generated architecture views and the generated block in `DATA_SCHEMA.md`, ignoring LF/CRLF differences. `spec:check` runs the evidence validator's unit tests and checks that each Spec Kit feature spec has a complete `evidence.md` mapping with valid automated evidence paths and registered manual artifacts. `architecture:guard` checks committed changes from the base/head merge base; fetch the target branch and commit your changes before running it locally.
 
 The pre-commit script runs `npm run i18n:strict` first. By default it runs related Vitest tests when staged source or test-relevant config files match its filters. With `CI=true` or `PRECOMMIT_TEST_SCOPE=full`, it runs the full unit suite. Run `npm run hooks:install` once per clone to point Git's `core.hooksPath` at `.githooks` so Git executes `.githooks/pre-commit` automatically on `git commit` across Linux, macOS, and Windows (Git Bash). You can also run it directly after staging changes with `.githooks/pre-commit` (or `bash .githooks/pre-commit`), and verify the hook setup with `node --test .github/scripts/pre-commit-hook.test.mjs`.
 
@@ -95,6 +96,7 @@ node public/tools/check-river-nationality.mjs
 node public/tools/check-hall.mjs
 node public/tools/check-instrument-eras.mjs
 node public/tools/check-lives.mjs
+node public/tools/check-samples.mjs
 ```
 
 For Spotify ID changes, run `(cd public && node tools/check-spotify.mjs)` separately. It requires network access to Spotify's public oEmbed endpoint.

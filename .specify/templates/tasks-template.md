@@ -7,9 +7,9 @@ description: "Task list template for feature implementation"
 
 **Input**: Design documents from `/specs/[###-feature-name]/`
 
-**Prerequisites**: plan.md (required), spec.md (required for user stories), research.md, data-model.md, contracts/
+**Prerequisites**: plan.md (required), spec.md (required for user stories), evidence.md (scenario-to-evidence mapping, validated with `npm run spec:evidence`), research.md, data-model.md, contracts/
 
-**Tests**: Include focused verification for changed behavior. For UI, include affected desktop, tablet, and phone layouts, touch and keyboard/focus, and applicable reduced-motion checks. For major rebuilds, include the before-and-after artifact and maintainer approval.
+**Tests**: Include focused verification for changed behavior and keep `evidence.md` in sync so every requirement points to its automated test or named manual acceptance artifact. For UI, include affected desktop, tablet, and phone layouts, touch and keyboard/focus, and applicable reduced-motion checks. For major rebuilds, include the before-and-after artifact and maintainer approval.
 
 **Organization**: Tasks are grouped by user story to enable independent implementation and testing of each story.
 

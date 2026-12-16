@@ -41,7 +41,119 @@
       }
     ],
     "attack": 0.1,
-    "release": 0.9
+    "release": 0.9,
+    "provenance": {
+      "source": "VSCO 2 Community Edition",
+      "repository": "https://github.com/sgossner/VSCO-2-CE",
+      "branch": "master",
+      "commit": "440300901dfe9275fd84e0b7763af1f8443ae62e",
+      "upstreamVersion": "1.1.0 (master @ 440300901dfe)",
+      "license": "CC0-1.0",
+      "licenseStatus": "verified",
+      "attribution": "Versilian Studios (Sam Gossner & Simon Dalzell; sample cutting by Elan Hickler/Soundemote)",
+      "verifiedAt": "2026-12-16",
+      "evidence": [
+        {
+          "label": "Repository LICENSE (CC0 1.0 Universal)",
+          "url": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/LICENSE"
+        },
+        {
+          "label": "Repository Readme.txt",
+          "url": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Readme.txt"
+        }
+      ],
+      "unresolved": null,
+      "files": {
+        "samples/violin/G2-soft.mp3": {
+          "upstreamPath": "Strings/Violin Section/susVib/VlnEns_susVib_G2_v1.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Violin%20Section/susVib/VlnEns_susVib_G2_v1.wav"
+        },
+        "samples/violin/A2-soft.mp3": {
+          "upstreamPath": "Strings/Violin Section/susVib/VlnEns_susVib_A2_v1.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Violin%20Section/susVib/VlnEns_susVib_A2_v1.wav"
+        },
+        "samples/violin/B2-soft.mp3": {
+          "upstreamPath": "Strings/Violin Section/susVib/VlnEns_susVib_B2_v1.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Violin%20Section/susVib/VlnEns_susVib_B2_v1.wav"
+        },
+        "samples/violin/D3-soft.mp3": {
+          "upstreamPath": "Strings/Violin Section/susVib/VlnEns_susVib_D3_v1.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Violin%20Section/susVib/VlnEns_susVib_D3_v1.wav"
+        },
+        "samples/violin/F%233-soft.mp3": {
+          "upstreamPath": "Strings/Violin Section/susVib/VlnEns_susVib_F#3_v1.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Violin%20Section/susVib/VlnEns_susVib_F%233_v1.wav"
+        },
+        "samples/violin/A3-soft.mp3": {
+          "upstreamPath": "Strings/Violin Section/susVib/VlnEns_susVib_A3_v1.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Violin%20Section/susVib/VlnEns_susVib_A3_v1.wav"
+        },
+        "samples/violin/C4-soft.mp3": {
+          "upstreamPath": "Strings/Violin Section/susVib/VlnEns_susVib_C4_v1.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Violin%20Section/susVib/VlnEns_susVib_C4_v1.wav"
+        },
+        "samples/violin/E4-soft.mp3": {
+          "upstreamPath": "Strings/Violin Section/susVib/VlnEns_susVib_E4_v1.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Violin%20Section/susVib/VlnEns_susVib_E4_v1.wav"
+        },
+        "samples/violin/G4-soft.mp3": {
+          "upstreamPath": "Strings/Violin Section/susVib/VlnEns_susVib_G4_v1.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Violin%20Section/susVib/VlnEns_susVib_G4_v1.wav"
+        },
+        "samples/violin/B4-soft.mp3": {
+          "upstreamPath": "Strings/Violin Section/susVib/VlnEns_susVib_B4_v1.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Violin%20Section/susVib/VlnEns_susVib_B4_v1.wav"
+        },
+        "samples/violin/D5-soft.mp3": {
+          "upstreamPath": "Strings/Violin Section/susVib/VlnEns_susVib_D5_v1.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Violin%20Section/susVib/VlnEns_susVib_D5_v1.wav"
+        },
+        "samples/violin/G2-loud.mp3": {
+          "upstreamPath": "Strings/Violin Section/susVib/VlnEns_susVib_G2_v2.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Violin%20Section/susVib/VlnEns_susVib_G2_v2.wav"
+        },
+        "samples/violin/A2-loud.mp3": {
+          "upstreamPath": "Strings/Violin Section/susVib/VlnEns_susVib_A2_v2.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Violin%20Section/susVib/VlnEns_susVib_A2_v2.wav"
+        },
+        "samples/violin/B2-loud.mp3": {
+          "upstreamPath": "Strings/Violin Section/susVib/VlnEns_susVib_B2_v2.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Violin%20Section/susVib/VlnEns_susVib_B2_v2.wav"
+        },
+        "samples/violin/D3-loud.mp3": {
+          "upstreamPath": "Strings/Violin Section/susVib/VlnEns_susVib_D3_v2.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Violin%20Section/susVib/VlnEns_susVib_D3_v2.wav"
+        },
+        "samples/violin/F%233-loud.mp3": {
+          "upstreamPath": "Strings/Violin Section/susVib/VlnEns_susVib_F#3_v2.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Violin%20Section/susVib/VlnEns_susVib_F%233_v2.wav"
+        },
+        "samples/violin/A3-loud.mp3": {
+          "upstreamPath": "Strings/Violin Section/susVib/VlnEns_susVib_A3_v2.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Violin%20Section/susVib/VlnEns_susVib_A3_v2.wav"
+        },
+        "samples/violin/C4-loud.mp3": {
+          "upstreamPath": "Strings/Violin Section/susVib/VlnEns_susVib_C4_v2.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Violin%20Section/susVib/VlnEns_susVib_C4_v2.wav"
+        },
+        "samples/violin/E4-loud.mp3": {
+          "upstreamPath": "Strings/Violin Section/susVib/VlnEns_susVib_E4_v2.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Violin%20Section/susVib/VlnEns_susVib_E4_v2.wav"
+        },
+        "samples/violin/G4-loud.mp3": {
+          "upstreamPath": "Strings/Violin Section/susVib/VlnEns_susVib_G4_v2.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Violin%20Section/susVib/VlnEns_susVib_G4_v2.wav"
+        },
+        "samples/violin/B4-loud.mp3": {
+          "upstreamPath": "Strings/Violin Section/susVib/VlnEns_susVib_B4_v2.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Violin%20Section/susVib/VlnEns_susVib_B4_v2.wav"
+        },
+        "samples/violin/D5-loud.mp3": {
+          "upstreamPath": "Strings/Violin Section/susVib/VlnEns_susVib_D5_v2.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Violin%20Section/susVib/VlnEns_susVib_D5_v2.wav"
+        }
+      }
+    }
   },
   "viola": {
     "layers": [
@@ -89,7 +201,135 @@
       }
     ],
     "attack": 0.1,
-    "release": 0.9
+    "release": 0.9,
+    "provenance": {
+      "source": "VSCO 2 Community Edition",
+      "repository": "https://github.com/sgossner/VSCO-2-CE",
+      "branch": "master",
+      "commit": "440300901dfe9275fd84e0b7763af1f8443ae62e",
+      "upstreamVersion": "1.1.0 (master @ 440300901dfe)",
+      "license": "CC0-1.0",
+      "licenseStatus": "verified",
+      "attribution": "Versilian Studios (Sam Gossner & Simon Dalzell; sample cutting by Elan Hickler/Soundemote)",
+      "verifiedAt": "2026-12-16",
+      "evidence": [
+        {
+          "label": "Repository LICENSE (CC0 1.0 Universal)",
+          "url": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/LICENSE"
+        },
+        {
+          "label": "Repository Readme.txt",
+          "url": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Readme.txt"
+        }
+      ],
+      "unresolved": null,
+      "files": {
+        "samples/viola/C2-soft.mp3": {
+          "upstreamPath": "Strings/Viola Section/susvib/ViolaEns_susvib_C2_v1_1.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Viola%20Section/susvib/ViolaEns_susvib_C2_v1_1.wav"
+        },
+        "samples/viola/D2-soft.mp3": {
+          "upstreamPath": "Strings/Viola Section/susvib/ViolaEns_susvib_D2_v1_1.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Viola%20Section/susvib/ViolaEns_susvib_D2_v1_1.wav"
+        },
+        "samples/viola/E2-soft.mp3": {
+          "upstreamPath": "Strings/Viola Section/susvib/ViolaEns_susvib_E2_v1_1.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Viola%20Section/susvib/ViolaEns_susvib_E2_v1_1.wav"
+        },
+        "samples/viola/G2-soft.mp3": {
+          "upstreamPath": "Strings/Viola Section/susvib/ViolaEns_susvib_G2_v1_1.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Viola%20Section/susvib/ViolaEns_susvib_G2_v1_1.wav"
+        },
+        "samples/viola/B2-soft.mp3": {
+          "upstreamPath": "Strings/Viola Section/susvib/ViolaEns_susvib_B2_v1_1.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Viola%20Section/susvib/ViolaEns_susvib_B2_v1_1.wav"
+        },
+        "samples/viola/D3-soft.mp3": {
+          "upstreamPath": "Strings/Viola Section/susvib/ViolaEns_susvib_D3_v1_1.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Viola%20Section/susvib/ViolaEns_susvib_D3_v1_1.wav"
+        },
+        "samples/viola/F3-soft.mp3": {
+          "upstreamPath": "Strings/Viola Section/susvib/ViolaEns_susvib_F3_v1_1.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Viola%20Section/susvib/ViolaEns_susvib_F3_v1_1.wav"
+        },
+        "samples/viola/A3-soft.mp3": {
+          "upstreamPath": "Strings/Viola Section/susvib/ViolaEns_susvib_A3_v1_1.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Viola%20Section/susvib/ViolaEns_susvib_A3_v1_1.wav"
+        },
+        "samples/viola/C4-soft.mp3": {
+          "upstreamPath": "Strings/Viola Section/susvib/ViolaEns_susvib_C4_v1_1.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Viola%20Section/susvib/ViolaEns_susvib_C4_v1_1.wav"
+        },
+        "samples/viola/E4-soft.mp3": {
+          "upstreamPath": "Strings/Viola Section/susvib/ViolaEns_susvib_E4_v1_1.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Viola%20Section/susvib/ViolaEns_susvib_E4_v1_1.wav"
+        },
+        "samples/viola/G4-soft.mp3": {
+          "upstreamPath": "Strings/Viola Section/susvib/ViolaEns_susvib_G4_v1_1.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Viola%20Section/susvib/ViolaEns_susvib_G4_v1_1.wav"
+        },
+        "samples/viola/B4-soft.mp3": {
+          "upstreamPath": "Strings/Viola Section/susvib/ViolaEns_susvib_B4_v1_1.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Viola%20Section/susvib/ViolaEns_susvib_B4_v1_1.wav"
+        },
+        "samples/viola/D5-soft.mp3": {
+          "upstreamPath": "Strings/Viola Section/susvib/ViolaEns_susvib_D5_v1_1.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Viola%20Section/susvib/ViolaEns_susvib_D5_v1_1.wav"
+        },
+        "samples/viola/C2-loud.mp3": {
+          "upstreamPath": "Strings/Viola Section/susvib/ViolaEns_susvib_C2_v2_1.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Viola%20Section/susvib/ViolaEns_susvib_C2_v2_1.wav"
+        },
+        "samples/viola/D2-loud.mp3": {
+          "upstreamPath": "Strings/Viola Section/susvib/ViolaEns_susvib_D2_v2_1.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Viola%20Section/susvib/ViolaEns_susvib_D2_v2_1.wav"
+        },
+        "samples/viola/E2-loud.mp3": {
+          "upstreamPath": "Strings/Viola Section/susvib/ViolaEns_susvib_E2_v2_1.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Viola%20Section/susvib/ViolaEns_susvib_E2_v2_1.wav"
+        },
+        "samples/viola/G2-loud.mp3": {
+          "upstreamPath": "Strings/Viola Section/susvib/ViolaEns_susvib_G2_v2_1.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Viola%20Section/susvib/ViolaEns_susvib_G2_v2_1.wav"
+        },
+        "samples/viola/B2-loud.mp3": {
+          "upstreamPath": "Strings/Viola Section/susvib/ViolaEns_susvib_B2_v2_1.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Viola%20Section/susvib/ViolaEns_susvib_B2_v2_1.wav"
+        },
+        "samples/viola/D3-loud.mp3": {
+          "upstreamPath": "Strings/Viola Section/susvib/ViolaEns_susvib_D3_v2_1.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Viola%20Section/susvib/ViolaEns_susvib_D3_v2_1.wav"
+        },
+        "samples/viola/F3-loud.mp3": {
+          "upstreamPath": "Strings/Viola Section/susvib/ViolaEns_susvib_F3_v2_1.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Viola%20Section/susvib/ViolaEns_susvib_F3_v2_1.wav"
+        },
+        "samples/viola/A3-loud.mp3": {
+          "upstreamPath": "Strings/Viola Section/susvib/ViolaEns_susvib_A3_v2_1.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Viola%20Section/susvib/ViolaEns_susvib_A3_v2_1.wav"
+        },
+        "samples/viola/C4-loud.mp3": {
+          "upstreamPath": "Strings/Viola Section/susvib/ViolaEns_susvib_C4_v2_1.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Viola%20Section/susvib/ViolaEns_susvib_C4_v2_1.wav"
+        },
+        "samples/viola/E4-loud.mp3": {
+          "upstreamPath": "Strings/Viola Section/susvib/ViolaEns_susvib_E4_v2_1.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Viola%20Section/susvib/ViolaEns_susvib_E4_v2_1.wav"
+        },
+        "samples/viola/G4-loud.mp3": {
+          "upstreamPath": "Strings/Viola Section/susvib/ViolaEns_susvib_G4_v2_1.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Viola%20Section/susvib/ViolaEns_susvib_G4_v2_1.wav"
+        },
+        "samples/viola/B4-loud.mp3": {
+          "upstreamPath": "Strings/Viola Section/susvib/ViolaEns_susvib_B4_v2_1.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Viola%20Section/susvib/ViolaEns_susvib_B4_v2_1.wav"
+        },
+        "samples/viola/D5-loud.mp3": {
+          "upstreamPath": "Strings/Viola Section/susvib/ViolaEns_susvib_D5_v2_1.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Viola%20Section/susvib/ViolaEns_susvib_D5_v2_1.wav"
+        }
+      }
+    }
   },
   "cello": {
     "layers": [
@@ -137,7 +377,135 @@
       }
     ],
     "attack": 0.1,
-    "release": 1.0
+    "release": 1.0,
+    "provenance": {
+      "source": "VSCO 2 Community Edition",
+      "repository": "https://github.com/sgossner/VSCO-2-CE",
+      "branch": "master",
+      "commit": "440300901dfe9275fd84e0b7763af1f8443ae62e",
+      "upstreamVersion": "1.1.0 (master @ 440300901dfe)",
+      "license": "CC0-1.0",
+      "licenseStatus": "verified",
+      "attribution": "Versilian Studios (Sam Gossner & Simon Dalzell; sample cutting by Elan Hickler/Soundemote)",
+      "verifiedAt": "2026-12-16",
+      "evidence": [
+        {
+          "label": "Repository LICENSE (CC0 1.0 Universal)",
+          "url": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/LICENSE"
+        },
+        {
+          "label": "Repository Readme.txt",
+          "url": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Readme.txt"
+        }
+      ],
+      "unresolved": null,
+      "files": {
+        "samples/cello/C1-soft.mp3": {
+          "upstreamPath": "Strings/Cello Section/susvib/susvib_C1_v1_1.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Cello%20Section/susvib/susvib_C1_v1_1.wav"
+        },
+        "samples/cello/E1-soft.mp3": {
+          "upstreamPath": "Strings/Cello Section/susvib/susvib_E1_v1_1.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Cello%20Section/susvib/susvib_E1_v1_1.wav"
+        },
+        "samples/cello/G1-soft.mp3": {
+          "upstreamPath": "Strings/Cello Section/susvib/susvib_G1_v1_1.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Cello%20Section/susvib/susvib_G1_v1_1.wav"
+        },
+        "samples/cello/B1-soft.mp3": {
+          "upstreamPath": "Strings/Cello Section/susvib/susvib_B1_v1_1.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Cello%20Section/susvib/susvib_B1_v1_1.wav"
+        },
+        "samples/cello/D2-soft.mp3": {
+          "upstreamPath": "Strings/Cello Section/susvib/susvib_D2_v1_1.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Cello%20Section/susvib/susvib_D2_v1_1.wav"
+        },
+        "samples/cello/F2-soft.mp3": {
+          "upstreamPath": "Strings/Cello Section/susvib/susvib_F2_v1_1.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Cello%20Section/susvib/susvib_F2_v1_1.wav"
+        },
+        "samples/cello/A2-soft.mp3": {
+          "upstreamPath": "Strings/Cello Section/susvib/susvib_A2_v1_1.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Cello%20Section/susvib/susvib_A2_v1_1.wav"
+        },
+        "samples/cello/C3-soft.mp3": {
+          "upstreamPath": "Strings/Cello Section/susvib/susvib_C3_v1_1.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Cello%20Section/susvib/susvib_C3_v1_1.wav"
+        },
+        "samples/cello/E3-soft.mp3": {
+          "upstreamPath": "Strings/Cello Section/susvib/susvib_E3_v1_1.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Cello%20Section/susvib/susvib_E3_v1_1.wav"
+        },
+        "samples/cello/G3-soft.mp3": {
+          "upstreamPath": "Strings/Cello Section/susvib/susvib_G3_v1_1.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Cello%20Section/susvib/susvib_G3_v1_1.wav"
+        },
+        "samples/cello/B3-soft.mp3": {
+          "upstreamPath": "Strings/Cello Section/susvib/susvib_B3_v1_1.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Cello%20Section/susvib/susvib_B3_v1_1.wav"
+        },
+        "samples/cello/D4-soft.mp3": {
+          "upstreamPath": "Strings/Cello Section/susvib/susvib_D4_v1_1.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Cello%20Section/susvib/susvib_D4_v1_1.wav"
+        },
+        "samples/cello/F4-soft.mp3": {
+          "upstreamPath": "Strings/Cello Section/susvib/susvib_F4_v1_1.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Cello%20Section/susvib/susvib_F4_v1_1.wav"
+        },
+        "samples/cello/C1-loud.mp3": {
+          "upstreamPath": "Strings/Cello Section/susvib/susvib_C1_v3_1.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Cello%20Section/susvib/susvib_C1_v3_1.wav"
+        },
+        "samples/cello/E1-loud.mp3": {
+          "upstreamPath": "Strings/Cello Section/susvib/susvib_E1_v3_1.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Cello%20Section/susvib/susvib_E1_v3_1.wav"
+        },
+        "samples/cello/G1-loud.mp3": {
+          "upstreamPath": "Strings/Cello Section/susvib/susvib_G1_v3_1.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Cello%20Section/susvib/susvib_G1_v3_1.wav"
+        },
+        "samples/cello/B1-loud.mp3": {
+          "upstreamPath": "Strings/Cello Section/susvib/susvib_B1_v3_1.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Cello%20Section/susvib/susvib_B1_v3_1.wav"
+        },
+        "samples/cello/D2-loud.mp3": {
+          "upstreamPath": "Strings/Cello Section/susvib/susvib_D2_v3_1.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Cello%20Section/susvib/susvib_D2_v3_1.wav"
+        },
+        "samples/cello/F2-loud.mp3": {
+          "upstreamPath": "Strings/Cello Section/susvib/susvib_F2_v3_1.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Cello%20Section/susvib/susvib_F2_v3_1.wav"
+        },
+        "samples/cello/A2-loud.mp3": {
+          "upstreamPath": "Strings/Cello Section/susvib/susvib_A2_v3_1.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Cello%20Section/susvib/susvib_A2_v3_1.wav"
+        },
+        "samples/cello/C3-loud.mp3": {
+          "upstreamPath": "Strings/Cello Section/susvib/susvib_C3_v3_1.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Cello%20Section/susvib/susvib_C3_v3_1.wav"
+        },
+        "samples/cello/E3-loud.mp3": {
+          "upstreamPath": "Strings/Cello Section/susvib/susvib_E3_v3_1.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Cello%20Section/susvib/susvib_E3_v3_1.wav"
+        },
+        "samples/cello/G3-loud.mp3": {
+          "upstreamPath": "Strings/Cello Section/susvib/susvib_G3_v3_1.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Cello%20Section/susvib/susvib_G3_v3_1.wav"
+        },
+        "samples/cello/B3-loud.mp3": {
+          "upstreamPath": "Strings/Cello Section/susvib/susvib_B3_v3_1.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Cello%20Section/susvib/susvib_B3_v3_1.wav"
+        },
+        "samples/cello/D4-loud.mp3": {
+          "upstreamPath": "Strings/Cello Section/susvib/susvib_D4_v3_1.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Cello%20Section/susvib/susvib_D4_v3_1.wav"
+        },
+        "samples/cello/F4-loud.mp3": {
+          "upstreamPath": "Strings/Cello Section/susvib/susvib_F4_v3_1.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Cello%20Section/susvib/susvib_F4_v3_1.wav"
+        }
+      }
+    }
   },
   "bass": {
     "layers": [
@@ -185,7 +553,135 @@
       }
     ],
     "attack": 0.12,
-    "release": 1.0
+    "release": 1.0,
+    "provenance": {
+      "source": "VSCO 2 Community Edition",
+      "repository": "https://github.com/sgossner/VSCO-2-CE",
+      "branch": "master",
+      "commit": "440300901dfe9275fd84e0b7763af1f8443ae62e",
+      "upstreamVersion": "1.1.0 (master @ 440300901dfe)",
+      "license": "CC0-1.0",
+      "licenseStatus": "verified",
+      "attribution": "Versilian Studios (Sam Gossner & Simon Dalzell; sample cutting by Elan Hickler/Soundemote)",
+      "verifiedAt": "2026-12-16",
+      "evidence": [
+        {
+          "label": "Repository LICENSE (CC0 1.0 Universal)",
+          "url": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/LICENSE"
+        },
+        {
+          "label": "Repository Readme.txt",
+          "url": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Readme.txt"
+        }
+      ],
+      "unresolved": null,
+      "files": {
+        "samples/bass/F%230-soft.mp3": {
+          "upstreamPath": "Strings/Solo Contrabass/SusVib/BKCtbss_SusVib_F#0_v1_rr1.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Solo%20Contrabass/SusVib/BKCtbss_SusVib_F%230_v1_rr1.wav"
+        },
+        "samples/bass/G0-soft.mp3": {
+          "upstreamPath": "Strings/Solo Contrabass/SusVib/BKCtbss_SusVib_G0_v1_rr1.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Solo%20Contrabass/SusVib/BKCtbss_SusVib_G0_v1_rr1.wav"
+        },
+        "samples/bass/A%230-soft.mp3": {
+          "upstreamPath": "Strings/Solo Contrabass/SusVib/BKCtbss_SusVib_A#0_v1_rr1.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Solo%20Contrabass/SusVib/BKCtbss_SusVib_A%230_v1_rr1.wav"
+        },
+        "samples/bass/C1-soft.mp3": {
+          "upstreamPath": "Strings/Solo Contrabass/SusVib/BKCtbss_SusVib_C1_v1_rr1.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Solo%20Contrabass/SusVib/BKCtbss_SusVib_C1_v1_rr1.wav"
+        },
+        "samples/bass/D1-soft.mp3": {
+          "upstreamPath": "Strings/Solo Contrabass/SusVib/BKCtbss_SusVib_D1_v1_rr1.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Solo%20Contrabass/SusVib/BKCtbss_SusVib_D1_v1_rr1.wav"
+        },
+        "samples/bass/E1-soft.mp3": {
+          "upstreamPath": "Strings/Solo Contrabass/SusVib/BKCtbss_SusVib_E1_v1_rr1.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Solo%20Contrabass/SusVib/BKCtbss_SusVib_E1_v1_rr1.wav"
+        },
+        "samples/bass/F%231-soft.mp3": {
+          "upstreamPath": "Strings/Solo Contrabass/SusVib/BKCtbss_SusVib_F#1_v1_rr1.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Solo%20Contrabass/SusVib/BKCtbss_SusVib_F%231_v1_rr1.wav"
+        },
+        "samples/bass/G%231-soft.mp3": {
+          "upstreamPath": "Strings/Solo Contrabass/SusVib/BKCtbss_SusVib_G#1_v1_rr1.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Solo%20Contrabass/SusVib/BKCtbss_SusVib_G%231_v1_rr1.wav"
+        },
+        "samples/bass/A1-soft.mp3": {
+          "upstreamPath": "Strings/Solo Contrabass/SusVib/BKCtbss_SusVib_A1_v1_rr1.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Solo%20Contrabass/SusVib/BKCtbss_SusVib_A1_v1_rr1.wav"
+        },
+        "samples/bass/C%232-soft.mp3": {
+          "upstreamPath": "Strings/Solo Contrabass/SusVib/BKCtbss_SusVib_C#2_v1_rr1.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Solo%20Contrabass/SusVib/BKCtbss_SusVib_C%232_v1_rr1.wav"
+        },
+        "samples/bass/E2-soft.mp3": {
+          "upstreamPath": "Strings/Solo Contrabass/SusVib/BKCtbss_SusVib_E2_v1_rr1.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Solo%20Contrabass/SusVib/BKCtbss_SusVib_E2_v1_rr1.wav"
+        },
+        "samples/bass/G%232-soft.mp3": {
+          "upstreamPath": "Strings/Solo Contrabass/SusVib/BKCtbss_SusVib_G#2_v1_rr1.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Solo%20Contrabass/SusVib/BKCtbss_SusVib_G%232_v1_rr1.wav"
+        },
+        "samples/bass/B2-soft.mp3": {
+          "upstreamPath": "Strings/Solo Contrabass/SusVib/BKCtbss_SusVib_B2_v1_rr1.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Solo%20Contrabass/SusVib/BKCtbss_SusVib_B2_v1_rr1.wav"
+        },
+        "samples/bass/F%230-loud.mp3": {
+          "upstreamPath": "Strings/Solo Contrabass/SusVib/BKCtbss_SusVib_F#0_v3_rr1.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Solo%20Contrabass/SusVib/BKCtbss_SusVib_F%230_v3_rr1.wav"
+        },
+        "samples/bass/G0-loud.mp3": {
+          "upstreamPath": "Strings/Solo Contrabass/SusVib/BKCtbss_SusVib_G0_v3_rr1.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Solo%20Contrabass/SusVib/BKCtbss_SusVib_G0_v3_rr1.wav"
+        },
+        "samples/bass/A%230-loud.mp3": {
+          "upstreamPath": "Strings/Solo Contrabass/SusVib/BKCtbss_SusVib_A#0_v3_rr1.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Solo%20Contrabass/SusVib/BKCtbss_SusVib_A%230_v3_rr1.wav"
+        },
+        "samples/bass/C1-loud.mp3": {
+          "upstreamPath": "Strings/Solo Contrabass/SusVib/BKCtbss_SusVib_C1_v3_rr1.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Solo%20Contrabass/SusVib/BKCtbss_SusVib_C1_v3_rr1.wav"
+        },
+        "samples/bass/D1-loud.mp3": {
+          "upstreamPath": "Strings/Solo Contrabass/SusVib/BKCtbss_SusVib_D1_v3_rr1.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Solo%20Contrabass/SusVib/BKCtbss_SusVib_D1_v3_rr1.wav"
+        },
+        "samples/bass/E1-loud.mp3": {
+          "upstreamPath": "Strings/Solo Contrabass/SusVib/BKCtbss_SusVib_E1_v3_rr1.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Solo%20Contrabass/SusVib/BKCtbss_SusVib_E1_v3_rr1.wav"
+        },
+        "samples/bass/F%231-loud.mp3": {
+          "upstreamPath": "Strings/Solo Contrabass/SusVib/BKCtbss_SusVib_F#1_v3_rr1.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Solo%20Contrabass/SusVib/BKCtbss_SusVib_F%231_v3_rr1.wav"
+        },
+        "samples/bass/G%231-loud.mp3": {
+          "upstreamPath": "Strings/Solo Contrabass/SusVib/BKCtbss_SusVib_G#1_v3_rr1.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Solo%20Contrabass/SusVib/BKCtbss_SusVib_G%231_v3_rr1.wav"
+        },
+        "samples/bass/A1-loud.mp3": {
+          "upstreamPath": "Strings/Solo Contrabass/SusVib/BKCtbss_SusVib_A1_v3_rr1.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Solo%20Contrabass/SusVib/BKCtbss_SusVib_A1_v3_rr1.wav"
+        },
+        "samples/bass/C%232-loud.mp3": {
+          "upstreamPath": "Strings/Solo Contrabass/SusVib/BKCtbss_SusVib_C#2_v3_rr1.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Solo%20Contrabass/SusVib/BKCtbss_SusVib_C%232_v3_rr1.wav"
+        },
+        "samples/bass/E2-loud.mp3": {
+          "upstreamPath": "Strings/Solo Contrabass/SusVib/BKCtbss_SusVib_E2_v3_rr1.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Solo%20Contrabass/SusVib/BKCtbss_SusVib_E2_v3_rr1.wav"
+        },
+        "samples/bass/G%232-loud.mp3": {
+          "upstreamPath": "Strings/Solo Contrabass/SusVib/BKCtbss_SusVib_G#2_v3_rr1.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Solo%20Contrabass/SusVib/BKCtbss_SusVib_G%232_v3_rr1.wav"
+        },
+        "samples/bass/B2-loud.mp3": {
+          "upstreamPath": "Strings/Solo Contrabass/SusVib/BKCtbss_SusVib_B2_v3_rr1.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Solo%20Contrabass/SusVib/BKCtbss_SusVib_B2_v3_rr1.wav"
+        }
+      }
+    }
   },
   "flute": {
     "layers": [
@@ -209,7 +705,71 @@
       }
     ],
     "attack": 0.06,
-    "release": 0.6
+    "release": 0.6,
+    "provenance": {
+      "source": "VSCO 2 Community Edition",
+      "repository": "https://github.com/sgossner/VSCO-2-CE",
+      "branch": "master",
+      "commit": "440300901dfe9275fd84e0b7763af1f8443ae62e",
+      "upstreamVersion": "1.1.0 (master @ 440300901dfe)",
+      "license": "CC0-1.0",
+      "licenseStatus": "verified",
+      "attribution": "Versilian Studios (Sam Gossner & Simon Dalzell; sample cutting by Elan Hickler/Soundemote)",
+      "verifiedAt": "2026-12-16",
+      "evidence": [
+        {
+          "label": "Repository LICENSE (CC0 1.0 Universal)",
+          "url": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/LICENSE"
+        },
+        {
+          "label": "Repository Readme.txt",
+          "url": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Readme.txt"
+        }
+      ],
+      "unresolved": null,
+      "files": {
+        "samples/flute/C3.mp3": {
+          "upstreamPath": "Woodwinds/Flute/susNV/LDFlute_susNV_C3_v3_1.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Woodwinds/Flute/susNV/LDFlute_susNV_C3_v3_1.wav"
+        },
+        "samples/flute/E3.mp3": {
+          "upstreamPath": "Woodwinds/Flute/susNV/LDFlute_susNV_E3_v3_1.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Woodwinds/Flute/susNV/LDFlute_susNV_E3_v3_1.wav"
+        },
+        "samples/flute/A3.mp3": {
+          "upstreamPath": "Woodwinds/Flute/susNV/LDFlute_susNV_A3_v3_1.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Woodwinds/Flute/susNV/LDFlute_susNV_A3_v3_1.wav"
+        },
+        "samples/flute/C4.mp3": {
+          "upstreamPath": "Woodwinds/Flute/susNV/LDFlute_susNV_C4_v3_1.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Woodwinds/Flute/susNV/LDFlute_susNV_C4_v3_1.wav"
+        },
+        "samples/flute/E4.mp3": {
+          "upstreamPath": "Woodwinds/Flute/susNV/LDFlute_susNV_E4_v3_1.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Woodwinds/Flute/susNV/LDFlute_susNV_E4_v3_1.wav"
+        },
+        "samples/flute/A4.mp3": {
+          "upstreamPath": "Woodwinds/Flute/susNV/LDFlute_susNV_A4_v3_1.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Woodwinds/Flute/susNV/LDFlute_susNV_A4_v3_1.wav"
+        },
+        "samples/flute/C5.mp3": {
+          "upstreamPath": "Woodwinds/Flute/susNV/LDFlute_susNV_C5_v2_1.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Woodwinds/Flute/susNV/LDFlute_susNV_C5_v2_1.wav"
+        },
+        "samples/flute/E5.mp3": {
+          "upstreamPath": "Woodwinds/Flute/susNV/LDFlute_susNV_E5_v2_1.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Woodwinds/Flute/susNV/LDFlute_susNV_E5_v2_1.wav"
+        },
+        "samples/flute/A5.mp3": {
+          "upstreamPath": "Woodwinds/Flute/susNV/LDFlute_susNV_A5_v3_1.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Woodwinds/Flute/susNV/LDFlute_susNV_A5_v3_1.wav"
+        },
+        "samples/flute/C6.mp3": {
+          "upstreamPath": "Woodwinds/Flute/susNV/LDFlute_susNV_C6_v1_1.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Woodwinds/Flute/susNV/LDFlute_susNV_C6_v1_1.wav"
+        }
+      }
+    }
   },
   "piccolo": {
     "layers": [
@@ -228,7 +788,51 @@
       }
     ],
     "attack": 0.05,
-    "release": 0.5
+    "release": 0.5,
+    "provenance": {
+      "source": "VSCO 2 Community Edition",
+      "repository": "https://github.com/sgossner/VSCO-2-CE",
+      "branch": "master",
+      "commit": "440300901dfe9275fd84e0b7763af1f8443ae62e",
+      "upstreamVersion": "1.1.0 (master @ 440300901dfe)",
+      "license": "CC0-1.0",
+      "licenseStatus": "verified",
+      "attribution": "Versilian Studios (Sam Gossner & Simon Dalzell; sample cutting by Elan Hickler/Soundemote)",
+      "verifiedAt": "2026-12-16",
+      "evidence": [
+        {
+          "label": "Repository LICENSE (CC0 1.0 Universal)",
+          "url": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/LICENSE"
+        },
+        {
+          "label": "Repository Readme.txt",
+          "url": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Readme.txt"
+        }
+      ],
+      "unresolved": null,
+      "files": {
+        "samples/piccolo/G4.mp3": {
+          "upstreamPath": "Woodwinds/Piccolo/Sus/piccolo_G4_sustain1.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Woodwinds/Piccolo/Sus/piccolo_G4_sustain1.wav"
+        },
+        "samples/piccolo/C5.mp3": {
+          "upstreamPath": "Woodwinds/Piccolo/Sus/piccolo_C5_sustain1.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Woodwinds/Piccolo/Sus/piccolo_C5_sustain1.wav"
+        },
+        "samples/piccolo/G5.mp3": {
+          "upstreamPath": "Woodwinds/Piccolo/Sus/piccolo_G5_sustain1.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Woodwinds/Piccolo/Sus/piccolo_G5_sustain1.wav"
+        },
+        "samples/piccolo/C6.mp3": {
+          "upstreamPath": "Woodwinds/Piccolo/Sus/piccolo_C6_sustain1.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Woodwinds/Piccolo/Sus/piccolo_C6_sustain1.wav"
+        },
+        "samples/piccolo/G6.mp3": {
+          "upstreamPath": "Woodwinds/Piccolo/Sus/piccolo_G6_sustain1.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Woodwinds/Piccolo/Sus/piccolo_G6_sustain1.wav"
+        }
+      }
+    }
   },
   "oboe": {
     "layers": [
@@ -251,7 +855,67 @@
       }
     ],
     "attack": 0.05,
-    "release": 0.5
+    "release": 0.5,
+    "provenance": {
+      "source": "VSCO 2 Community Edition",
+      "repository": "https://github.com/sgossner/VSCO-2-CE",
+      "branch": "master",
+      "commit": "440300901dfe9275fd84e0b7763af1f8443ae62e",
+      "upstreamVersion": "1.1.0 (master @ 440300901dfe)",
+      "license": "CC0-1.0",
+      "licenseStatus": "verified",
+      "attribution": "Versilian Studios (Sam Gossner & Simon Dalzell; sample cutting by Elan Hickler/Soundemote)",
+      "verifiedAt": "2026-12-16",
+      "evidence": [
+        {
+          "label": "Repository LICENSE (CC0 1.0 Universal)",
+          "url": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/LICENSE"
+        },
+        {
+          "label": "Repository Readme.txt",
+          "url": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Readme.txt"
+        }
+      ],
+      "unresolved": null,
+      "files": {
+        "samples/oboe/A%232.mp3": {
+          "upstreamPath": "Woodwinds/Oboe/Sus/Oboe_Sus_A#2_v3_Main.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Woodwinds/Oboe/Sus/Oboe_Sus_A%232_v3_Main.wav"
+        },
+        "samples/oboe/D3.mp3": {
+          "upstreamPath": "Woodwinds/Oboe/Sus/Oboe_Sus_D3_v3_Main.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Woodwinds/Oboe/Sus/Oboe_Sus_D3_v3_Main.wav"
+        },
+        "samples/oboe/F3.mp3": {
+          "upstreamPath": "Woodwinds/Oboe/Sus/Oboe_Sus_F3_v3_Main.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Woodwinds/Oboe/Sus/Oboe_Sus_F3_v3_Main.wav"
+        },
+        "samples/oboe/A%233.mp3": {
+          "upstreamPath": "Woodwinds/Oboe/Sus/Oboe_Sus_A#3_v3_Main.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Woodwinds/Oboe/Sus/Oboe_Sus_A%233_v3_Main.wav"
+        },
+        "samples/oboe/D4.mp3": {
+          "upstreamPath": "Woodwinds/Oboe/Sus/Oboe_Sus_D4_v3_Main.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Woodwinds/Oboe/Sus/Oboe_Sus_D4_v3_Main.wav"
+        },
+        "samples/oboe/F4.mp3": {
+          "upstreamPath": "Woodwinds/Oboe/Sus/Oboe_Sus_F4_v3_Main.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Woodwinds/Oboe/Sus/Oboe_Sus_F4_v3_Main.wav"
+        },
+        "samples/oboe/A%234.mp3": {
+          "upstreamPath": "Woodwinds/Oboe/Sus/Oboe_Sus_A#4_v3_Main.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Woodwinds/Oboe/Sus/Oboe_Sus_A%234_v3_Main.wav"
+        },
+        "samples/oboe/D5.mp3": {
+          "upstreamPath": "Woodwinds/Oboe/Sus/Oboe_Sus_D5_v3_Main.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Woodwinds/Oboe/Sus/Oboe_Sus_D5_v3_Main.wav"
+        },
+        "samples/oboe/F5.mp3": {
+          "upstreamPath": "Woodwinds/Oboe/Sus/Oboe_Sus_F5_v3_Main.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Woodwinds/Oboe/Sus/Oboe_Sus_F5_v3_Main.wav"
+        }
+      }
+    }
   },
   "clarinet": {
     "layers": [
@@ -276,7 +940,75 @@
       }
     ],
     "attack": 0.05,
-    "release": 0.6
+    "release": 0.6,
+    "provenance": {
+      "source": "VSCO 2 Community Edition",
+      "repository": "https://github.com/sgossner/VSCO-2-CE",
+      "branch": "master",
+      "commit": "440300901dfe9275fd84e0b7763af1f8443ae62e",
+      "upstreamVersion": "1.1.0 (master @ 440300901dfe)",
+      "license": "CC0-1.0",
+      "licenseStatus": "verified",
+      "attribution": "Versilian Studios (Sam Gossner & Simon Dalzell; sample cutting by Elan Hickler/Soundemote)",
+      "verifiedAt": "2026-12-16",
+      "evidence": [
+        {
+          "label": "Repository LICENSE (CC0 1.0 Universal)",
+          "url": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/LICENSE"
+        },
+        {
+          "label": "Repository Readme.txt",
+          "url": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Readme.txt"
+        }
+      ],
+      "unresolved": null,
+      "files": {
+        "samples/clarinet/D2.mp3": {
+          "upstreamPath": "Woodwinds/Clarinet/susLong/DCClar_susLong_D2_v2_rr1_sum.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Woodwinds/Clarinet/susLong/DCClar_susLong_D2_v2_rr1_sum.wav"
+        },
+        "samples/clarinet/F2.mp3": {
+          "upstreamPath": "Woodwinds/Clarinet/susLong/DCClar_susLong_F2_v2_rr1_sum.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Woodwinds/Clarinet/susLong/DCClar_susLong_F2_v2_rr1_sum.wav"
+        },
+        "samples/clarinet/A%232.mp3": {
+          "upstreamPath": "Woodwinds/Clarinet/susLong/DCClar_susLong_A#2_v2_rr1_sum.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Woodwinds/Clarinet/susLong/DCClar_susLong_A%232_v2_rr1_sum.wav"
+        },
+        "samples/clarinet/D3.mp3": {
+          "upstreamPath": "Woodwinds/Clarinet/susLong/DCClar_susLong_D3_v2_rr1_sum.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Woodwinds/Clarinet/susLong/DCClar_susLong_D3_v2_rr1_sum.wav"
+        },
+        "samples/clarinet/F3.mp3": {
+          "upstreamPath": "Woodwinds/Clarinet/susLong/DCClar_susLong_F3_v2_rr1_sum.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Woodwinds/Clarinet/susLong/DCClar_susLong_F3_v2_rr1_sum.wav"
+        },
+        "samples/clarinet/A%233.mp3": {
+          "upstreamPath": "Woodwinds/Clarinet/susLong/DCClar_susLong_A#3_v2_rr1_sum.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Woodwinds/Clarinet/susLong/DCClar_susLong_A%233_v2_rr1_sum.wav"
+        },
+        "samples/clarinet/D4.mp3": {
+          "upstreamPath": "Woodwinds/Clarinet/susLong/DCClar_susLong_D4_v2_rr1_sum.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Woodwinds/Clarinet/susLong/DCClar_susLong_D4_v2_rr1_sum.wav"
+        },
+        "samples/clarinet/F4.mp3": {
+          "upstreamPath": "Woodwinds/Clarinet/susLong/DCClar_susLong_F4_v2_rr1_sum.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Woodwinds/Clarinet/susLong/DCClar_susLong_F4_v2_rr1_sum.wav"
+        },
+        "samples/clarinet/A%234.mp3": {
+          "upstreamPath": "Woodwinds/Clarinet/susLong/DCClar_susLong_A#4_v2_rr1_sum.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Woodwinds/Clarinet/susLong/DCClar_susLong_A%234_v2_rr1_sum.wav"
+        },
+        "samples/clarinet/D5.mp3": {
+          "upstreamPath": "Woodwinds/Clarinet/susLong/DCClar_susLong_D5_v2_rr1_sum.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Woodwinds/Clarinet/susLong/DCClar_susLong_D5_v2_rr1_sum.wav"
+        },
+        "samples/clarinet/F%235.mp3": {
+          "upstreamPath": "Woodwinds/Clarinet/susLong/DCClar_susLong_F#5_v2_rr1_sum.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Woodwinds/Clarinet/susLong/DCClar_susLong_F%235_v2_rr1_sum.wav"
+        }
+      }
+    }
   },
   "bassoon": {
     "layers": [
@@ -303,7 +1035,83 @@
       }
     ],
     "attack": 0.05,
-    "release": 0.6
+    "release": 0.6,
+    "provenance": {
+      "source": "VSCO 2 Community Edition",
+      "repository": "https://github.com/sgossner/VSCO-2-CE",
+      "branch": "master",
+      "commit": "440300901dfe9275fd84e0b7763af1f8443ae62e",
+      "upstreamVersion": "1.1.0 (master @ 440300901dfe)",
+      "license": "CC0-1.0",
+      "licenseStatus": "verified",
+      "attribution": "Versilian Studios (Sam Gossner & Simon Dalzell; sample cutting by Elan Hickler/Soundemote)",
+      "verifiedAt": "2026-12-16",
+      "evidence": [
+        {
+          "label": "Repository LICENSE (CC0 1.0 Universal)",
+          "url": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/LICENSE"
+        },
+        {
+          "label": "Repository Readme.txt",
+          "url": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Readme.txt"
+        }
+      ],
+      "unresolved": null,
+      "files": {
+        "samples/bassoon/A%230.mp3": {
+          "upstreamPath": "Woodwinds/Bassoon/sus/PSBassoon_A#0_v2_1.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Woodwinds/Bassoon/sus/PSBassoon_A%230_v2_1.wav"
+        },
+        "samples/bassoon/C%231.mp3": {
+          "upstreamPath": "Woodwinds/Bassoon/sus/PSBassoon_C#1_v2_1.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Woodwinds/Bassoon/sus/PSBassoon_C%231_v2_1.wav"
+        },
+        "samples/bassoon/F1.mp3": {
+          "upstreamPath": "Woodwinds/Bassoon/sus/PSBassoon_F1_v2_1.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Woodwinds/Bassoon/sus/PSBassoon_F1_v2_1.wav"
+        },
+        "samples/bassoon/A1.mp3": {
+          "upstreamPath": "Woodwinds/Bassoon/sus/PSBassoon_A1_v2_1.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Woodwinds/Bassoon/sus/PSBassoon_A1_v2_1.wav"
+        },
+        "samples/bassoon/A%231.mp3": {
+          "upstreamPath": "Woodwinds/Bassoon/sus/PSBassoon_A#1_v2_1.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Woodwinds/Bassoon/sus/PSBassoon_A%231_v2_1.wav"
+        },
+        "samples/bassoon/C2.mp3": {
+          "upstreamPath": "Woodwinds/Bassoon/sus/PSBassoon_C2_v2_1.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Woodwinds/Bassoon/sus/PSBassoon_C2_v2_1.wav"
+        },
+        "samples/bassoon/G2.mp3": {
+          "upstreamPath": "Woodwinds/Bassoon/sus/PSBassoon_G2_v2_1.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Woodwinds/Bassoon/sus/PSBassoon_G2_v2_1.wav"
+        },
+        "samples/bassoon/C3.mp3": {
+          "upstreamPath": "Woodwinds/Bassoon/sus/PSBassoon_C3_v2_1.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Woodwinds/Bassoon/sus/PSBassoon_C3_v2_1.wav"
+        },
+        "samples/bassoon/D%233.mp3": {
+          "upstreamPath": "Woodwinds/Bassoon/sus/PSBassoon_D#3_v2_1.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Woodwinds/Bassoon/sus/PSBassoon_D%233_v2_1.wav"
+        },
+        "samples/bassoon/G%233.mp3": {
+          "upstreamPath": "Woodwinds/Bassoon/sus/PSBassoon_G#3_v2_1.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Woodwinds/Bassoon/sus/PSBassoon_G%233_v2_1.wav"
+        },
+        "samples/bassoon/A3.mp3": {
+          "upstreamPath": "Woodwinds/Bassoon/sus/PSBassoon_A3_v2_1.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Woodwinds/Bassoon/sus/PSBassoon_A3_v2_1.wav"
+        },
+        "samples/bassoon/C4.mp3": {
+          "upstreamPath": "Woodwinds/Bassoon/sus/PSBassoon_C4_v2_1.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Woodwinds/Bassoon/sus/PSBassoon_C4_v2_1.wav"
+        },
+        "samples/bassoon/D%234.mp3": {
+          "upstreamPath": "Woodwinds/Bassoon/sus/PSBassoon_D#4_v2_1.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Woodwinds/Bassoon/sus/PSBassoon_D%234_v2_1.wav"
+        }
+      }
+    }
   },
   "horn": {
     "layers": [
@@ -344,7 +1152,107 @@
       }
     ],
     "attack": 0.12,
-    "release": 1.0
+    "release": 1.0,
+    "provenance": {
+      "source": "VSCO 2 Community Edition",
+      "repository": "https://github.com/sgossner/VSCO-2-CE",
+      "branch": "master",
+      "commit": "440300901dfe9275fd84e0b7763af1f8443ae62e",
+      "upstreamVersion": "1.1.0 (master @ 440300901dfe)",
+      "license": "CC0-1.0",
+      "licenseStatus": "verified",
+      "attribution": "Versilian Studios (Sam Gossner & Simon Dalzell; sample cutting by Elan Hickler/Soundemote)",
+      "verifiedAt": "2026-12-16",
+      "evidence": [
+        {
+          "label": "Repository LICENSE (CC0 1.0 Universal)",
+          "url": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/LICENSE"
+        },
+        {
+          "label": "Repository Readme.txt",
+          "url": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Readme.txt"
+        }
+      ],
+      "unresolved": null,
+      "files": {
+        "samples/horn/A0-soft.mp3": {
+          "upstreamPath": "Brass/F Horn/sus/MOHorn_sus_A0_v1_1.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Brass/F%20Horn/sus/MOHorn_sus_A0_v1_1.wav"
+        },
+        "samples/horn/C1-soft.mp3": {
+          "upstreamPath": "Brass/F Horn/sus/MOHorn_sus_C1_v1_1.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Brass/F%20Horn/sus/MOHorn_sus_C1_v1_1.wav"
+        },
+        "samples/horn/D%231-soft.mp3": {
+          "upstreamPath": "Brass/F Horn/sus/MOHorn_sus_D#1_v1_1.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Brass/F%20Horn/sus/MOHorn_sus_D%231_v1_1.wav"
+        },
+        "samples/horn/G1-soft.mp3": {
+          "upstreamPath": "Brass/F Horn/sus/MOHorn_sus_G1_v1_1.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Brass/F%20Horn/sus/MOHorn_sus_G1_v1_1.wav"
+        },
+        "samples/horn/A%231-soft.mp3": {
+          "upstreamPath": "Brass/F Horn/sus/MOHorn_sus_A#1_v1_1.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Brass/F%20Horn/sus/MOHorn_sus_A%231_v1_1.wav"
+        },
+        "samples/horn/D2-soft.mp3": {
+          "upstreamPath": "Brass/F Horn/sus/MOHorn_sus_D2_v1_1.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Brass/F%20Horn/sus/MOHorn_sus_D2_v1_1.wav"
+        },
+        "samples/horn/F2-soft.mp3": {
+          "upstreamPath": "Brass/F Horn/sus/MOHorn_sus_F2_v1_1.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Brass/F%20Horn/sus/MOHorn_sus_F2_v1_1.wav"
+        },
+        "samples/horn/A2-soft.mp3": {
+          "upstreamPath": "Brass/F Horn/sus/MOHorn_sus_A2_v1_1.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Brass/F%20Horn/sus/MOHorn_sus_A2_v1_1.wav"
+        },
+        "samples/horn/C3-soft.mp3": {
+          "upstreamPath": "Brass/F Horn/sus/MOHorn_sus_C3_v1_1.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Brass/F%20Horn/sus/MOHorn_sus_C3_v1_1.wav"
+        },
+        "samples/horn/D4-soft.mp3": {
+          "upstreamPath": "Brass/F Horn/sus/MOHorn_sus_D4_v1_1.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Brass/F%20Horn/sus/MOHorn_sus_D4_v1_1.wav"
+        },
+        "samples/horn/F4-soft.mp3": {
+          "upstreamPath": "Brass/F Horn/sus/MOHorn_sus_F4_v1_1.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Brass/F%20Horn/sus/MOHorn_sus_F4_v1_1.wav"
+        },
+        "samples/horn/C1-loud.mp3": {
+          "upstreamPath": "Brass/F Horn/sus/MOHorn_sus_C1_v3_1.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Brass/F%20Horn/sus/MOHorn_sus_C1_v3_1.wav"
+        },
+        "samples/horn/D%231-loud.mp3": {
+          "upstreamPath": "Brass/F Horn/sus/MOHorn_sus_D#1_v3_1.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Brass/F%20Horn/sus/MOHorn_sus_D%231_v3_1.wav"
+        },
+        "samples/horn/G1-loud.mp3": {
+          "upstreamPath": "Brass/F Horn/sus/MOHorn_sus_G1_v3_1.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Brass/F%20Horn/sus/MOHorn_sus_G1_v3_1.wav"
+        },
+        "samples/horn/A%231-loud.mp3": {
+          "upstreamPath": "Brass/F Horn/sus/MOHorn_sus_A#1_v3_1.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Brass/F%20Horn/sus/MOHorn_sus_A%231_v3_1.wav"
+        },
+        "samples/horn/D2-loud.mp3": {
+          "upstreamPath": "Brass/F Horn/sus/MOHorn_sus_D2_v4_1.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Brass/F%20Horn/sus/MOHorn_sus_D2_v4_1.wav"
+        },
+        "samples/horn/F2-loud.mp3": {
+          "upstreamPath": "Brass/F Horn/sus/MOHorn_sus_F2_v3_1.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Brass/F%20Horn/sus/MOHorn_sus_F2_v3_1.wav"
+        },
+        "samples/horn/A2-loud.mp3": {
+          "upstreamPath": "Brass/F Horn/sus/MOHorn_sus_A2_v3_1.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Brass/F%20Horn/sus/MOHorn_sus_A2_v3_1.wav"
+        },
+        "samples/horn/C3-loud.mp3": {
+          "upstreamPath": "Brass/F Horn/sus/MOHorn_sus_C3_v4_1.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Brass/F%20Horn/sus/MOHorn_sus_C3_v4_1.wav"
+        }
+      }
+    }
   },
   "trumpet": {
     "layers": [
@@ -368,7 +1276,71 @@
       }
     ],
     "attack": 0.03,
-    "release": 0.6
+    "release": 0.6,
+    "provenance": {
+      "source": "VSCO 2 Community Edition",
+      "repository": "https://github.com/sgossner/VSCO-2-CE",
+      "branch": "master",
+      "commit": "440300901dfe9275fd84e0b7763af1f8443ae62e",
+      "upstreamVersion": "1.1.0 (master @ 440300901dfe)",
+      "license": "CC0-1.0",
+      "licenseStatus": "verified",
+      "attribution": "Versilian Studios (Sam Gossner & Simon Dalzell; sample cutting by Elan Hickler/Soundemote)",
+      "verifiedAt": "2026-12-16",
+      "evidence": [
+        {
+          "label": "Repository LICENSE (CC0 1.0 Universal)",
+          "url": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/LICENSE"
+        },
+        {
+          "label": "Repository Readme.txt",
+          "url": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Readme.txt"
+        }
+      ],
+      "unresolved": null,
+      "files": {
+        "samples/trumpet/F2.mp3": {
+          "upstreamPath": "Brass/Trumpet/sus/Sum_SHTrumpet_sus_F2_v3_rr1.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Brass/Trumpet/sus/Sum_SHTrumpet_sus_F2_v3_rr1.wav"
+        },
+        "samples/trumpet/A2.mp3": {
+          "upstreamPath": "Brass/Trumpet/sus/Sum_SHTrumpet_sus_A2_v3_rr1.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Brass/Trumpet/sus/Sum_SHTrumpet_sus_A2_v3_rr1.wav"
+        },
+        "samples/trumpet/C3.mp3": {
+          "upstreamPath": "Brass/Trumpet/sus/Sum_SHTrumpet_sus_C3_v3_rr1.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Brass/Trumpet/sus/Sum_SHTrumpet_sus_C3_v3_rr1.wav"
+        },
+        "samples/trumpet/D%233.mp3": {
+          "upstreamPath": "Brass/Trumpet/sus/Sum_SHTrumpet_sus_D#3_v3_rr1.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Brass/Trumpet/sus/Sum_SHTrumpet_sus_D%233_v3_rr1.wav"
+        },
+        "samples/trumpet/G3.mp3": {
+          "upstreamPath": "Brass/Trumpet/sus/Sum_SHTrumpet_sus_G3_v3_rr1.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Brass/Trumpet/sus/Sum_SHTrumpet_sus_G3_v3_rr1.wav"
+        },
+        "samples/trumpet/A%233.mp3": {
+          "upstreamPath": "Brass/Trumpet/sus/Sum_SHTrumpet_sus_A#3_v3_rr1.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Brass/Trumpet/sus/Sum_SHTrumpet_sus_A%233_v3_rr1.wav"
+        },
+        "samples/trumpet/D4.mp3": {
+          "upstreamPath": "Brass/Trumpet/sus/Sum_SHTrumpet_sus_D4_v3_rr1.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Brass/Trumpet/sus/Sum_SHTrumpet_sus_D4_v3_rr1.wav"
+        },
+        "samples/trumpet/F4.mp3": {
+          "upstreamPath": "Brass/Trumpet/sus/Sum_SHTrumpet_sus_F4_v3_rr1.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Brass/Trumpet/sus/Sum_SHTrumpet_sus_F4_v3_rr1.wav"
+        },
+        "samples/trumpet/A4.mp3": {
+          "upstreamPath": "Brass/Trumpet/sus/Sum_SHTrumpet_sus_A4_v3_rr1.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Brass/Trumpet/sus/Sum_SHTrumpet_sus_A4_v3_rr1.wav"
+        },
+        "samples/trumpet/C5.mp3": {
+          "upstreamPath": "Brass/Trumpet/sus/Sum_SHTrumpet_sus_C5_v3_rr1.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Brass/Trumpet/sus/Sum_SHTrumpet_sus_C5_v3_rr1.wav"
+        }
+      }
+    }
   },
   "trombone": {
     "layers": [
@@ -393,7 +1365,75 @@
       }
     ],
     "attack": 0.06,
-    "release": 0.8
+    "release": 0.8,
+    "provenance": {
+      "source": "VSCO 2 Community Edition",
+      "repository": "https://github.com/sgossner/VSCO-2-CE",
+      "branch": "master",
+      "commit": "440300901dfe9275fd84e0b7763af1f8443ae62e",
+      "upstreamVersion": "1.1.0 (master @ 440300901dfe)",
+      "license": "CC0-1.0",
+      "licenseStatus": "verified",
+      "attribution": "Versilian Studios (Sam Gossner & Simon Dalzell; sample cutting by Elan Hickler/Soundemote)",
+      "verifiedAt": "2026-12-16",
+      "evidence": [
+        {
+          "label": "Repository LICENSE (CC0 1.0 Universal)",
+          "url": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/LICENSE"
+        },
+        {
+          "label": "Repository Readme.txt",
+          "url": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Readme.txt"
+        }
+      ],
+      "unresolved": null,
+      "files": {
+        "samples/trombone/A%230.mp3": {
+          "upstreamPath": "Brass/Tenor Trombone/sus/tenortbn_sus_A#0_v2_1.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Brass/Tenor%20Trombone/sus/tenortbn_sus_A%230_v2_1.wav"
+        },
+        "samples/trombone/C%231.mp3": {
+          "upstreamPath": "Brass/Tenor Trombone/sus/tenortbn_sus_C#1_v2_1.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Brass/Tenor%20Trombone/sus/tenortbn_sus_C%231_v2_1.wav"
+        },
+        "samples/trombone/D%231.mp3": {
+          "upstreamPath": "Brass/Tenor Trombone/sus/tenortbn_sus_D#1_v2_1.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Brass/Tenor%20Trombone/sus/tenortbn_sus_D%231_v2_1.wav"
+        },
+        "samples/trombone/F1.mp3": {
+          "upstreamPath": "Brass/Tenor Trombone/sus/tenortbn_sus_F1_v2_1.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Brass/Tenor%20Trombone/sus/tenortbn_sus_F1_v2_1.wav"
+        },
+        "samples/trombone/A%231.mp3": {
+          "upstreamPath": "Brass/Tenor Trombone/sus/tenortbn_sus_A#1_v2_1.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Brass/Tenor%20Trombone/sus/tenortbn_sus_A%231_v2_1.wav"
+        },
+        "samples/trombone/D2.mp3": {
+          "upstreamPath": "Brass/Tenor Trombone/sus/tenortbn_sus_D2_v2_1.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Brass/Tenor%20Trombone/sus/tenortbn_sus_D2_v2_1.wav"
+        },
+        "samples/trombone/F2.mp3": {
+          "upstreamPath": "Brass/Tenor Trombone/sus/tenortbn_sus_F2_v2_1.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Brass/Tenor%20Trombone/sus/tenortbn_sus_F2_v2_1.wav"
+        },
+        "samples/trombone/C3.mp3": {
+          "upstreamPath": "Brass/Tenor Trombone/sus/tenortbn_sus_C3_v2_1.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Brass/Tenor%20Trombone/sus/tenortbn_sus_C3_v2_1.wav"
+        },
+        "samples/trombone/C%233.mp3": {
+          "upstreamPath": "Brass/Tenor Trombone/sus/tenortbn_sus_C#3_v2_1.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Brass/Tenor%20Trombone/sus/tenortbn_sus_C%233_v2_1.wav"
+        },
+        "samples/trombone/D%233.mp3": {
+          "upstreamPath": "Brass/Tenor Trombone/sus/tenortbn_sus_D#3_v2_1.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Brass/Tenor%20Trombone/sus/tenortbn_sus_D%233_v2_1.wav"
+        },
+        "samples/trombone/F3.mp3": {
+          "upstreamPath": "Brass/Tenor Trombone/sus/tenortbn_sus_F3_v2_1.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Brass/Tenor%20Trombone/sus/tenortbn_sus_F3_v2_1.wav"
+        }
+      }
+    }
   },
   "tuba": {
     "layers": [
@@ -416,7 +1456,67 @@
       }
     ],
     "attack": 0.08,
-    "release": 0.9
+    "release": 0.9,
+    "provenance": {
+      "source": "VSCO 2 Community Edition",
+      "repository": "https://github.com/sgossner/VSCO-2-CE",
+      "branch": "master",
+      "commit": "440300901dfe9275fd84e0b7763af1f8443ae62e",
+      "upstreamVersion": "1.1.0 (master @ 440300901dfe)",
+      "license": "CC0-1.0",
+      "licenseStatus": "verified",
+      "attribution": "Versilian Studios (Sam Gossner & Simon Dalzell; sample cutting by Elan Hickler/Soundemote)",
+      "verifiedAt": "2026-12-16",
+      "evidence": [
+        {
+          "label": "Repository LICENSE (CC0 1.0 Universal)",
+          "url": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/LICENSE"
+        },
+        {
+          "label": "Repository Readme.txt",
+          "url": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Readme.txt"
+        }
+      ],
+      "unresolved": null,
+      "files": {
+        "samples/tuba/F0.mp3": {
+          "upstreamPath": "Brass/Tuba/sus/Tuba3_sus_F0_v1_rr1_Mid.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Brass/Tuba/sus/Tuba3_sus_F0_v1_rr1_Mid.wav"
+        },
+        "samples/tuba/A%230.mp3": {
+          "upstreamPath": "Brass/Tuba/sus/Tuba3_sus_A#0_v2_rr1_Mid.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Brass/Tuba/sus/Tuba3_sus_A%230_v2_rr1_Mid.wav"
+        },
+        "samples/tuba/D%231.mp3": {
+          "upstreamPath": "Brass/Tuba/sus/Tuba3_sus_D#1_v2_rr1_Mid.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Brass/Tuba/sus/Tuba3_sus_D%231_v2_rr1_Mid.wav"
+        },
+        "samples/tuba/F1.mp3": {
+          "upstreamPath": "Brass/Tuba/sus/Tuba3_sus_F1_v2_rr1_Mid.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Brass/Tuba/sus/Tuba3_sus_F1_v2_rr1_Mid.wav"
+        },
+        "samples/tuba/A%231.mp3": {
+          "upstreamPath": "Brass/Tuba/sus/Tuba3_sus_A#1_v2_rr1_Mid.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Brass/Tuba/sus/Tuba3_sus_A%231_v2_rr1_Mid.wav"
+        },
+        "samples/tuba/D2.mp3": {
+          "upstreamPath": "Brass/Tuba/sus/Tuba3_sus_D2_v2_rr1_Mid.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Brass/Tuba/sus/Tuba3_sus_D2_v2_rr1_Mid.wav"
+        },
+        "samples/tuba/F2.mp3": {
+          "upstreamPath": "Brass/Tuba/sus/Tuba3_sus_F2_v2_rr1_Mid.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Brass/Tuba/sus/Tuba3_sus_F2_v2_rr1_Mid.wav"
+        },
+        "samples/tuba/A%232.mp3": {
+          "upstreamPath": "Brass/Tuba/sus/Tuba3_sus_A#2_v2_rr1_Mid.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Brass/Tuba/sus/Tuba3_sus_A%232_v2_rr1_Mid.wav"
+        },
+        "samples/tuba/D3.mp3": {
+          "upstreamPath": "Brass/Tuba/sus/Tuba3_sus_D3_v1_rr1_Mid.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Brass/Tuba/sus/Tuba3_sus_D3_v1_rr1_Mid.wav"
+        }
+      }
+    }
   },
   "harp": {
     "layers": [
@@ -452,7 +1552,119 @@
       }
     ],
     "attack": 0.005,
-    "release": 2.2
+    "release": 2.2,
+    "provenance": {
+      "source": "VSCO 2 Community Edition",
+      "repository": "https://github.com/sgossner/VSCO-2-CE",
+      "branch": "master",
+      "commit": "440300901dfe9275fd84e0b7763af1f8443ae62e",
+      "upstreamVersion": "1.1.0 (master @ 440300901dfe)",
+      "license": "CC0-1.0",
+      "licenseStatus": "verified",
+      "attribution": "Versilian Studios (Sam Gossner & Simon Dalzell; sample cutting by Elan Hickler/Soundemote)",
+      "verifiedAt": "2026-12-16",
+      "evidence": [
+        {
+          "label": "Repository LICENSE (CC0 1.0 Universal)",
+          "url": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/LICENSE"
+        },
+        {
+          "label": "Repository Readme.txt",
+          "url": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Readme.txt"
+        }
+      ],
+      "unresolved": null,
+      "files": {
+        "samples/harp/E1.mp3": {
+          "upstreamPath": "Strings/Harp/KSHarp_E1_f.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Harp/KSHarp_E1_f.wav"
+        },
+        "samples/harp/B1.mp3": {
+          "upstreamPath": "Strings/Harp/KSHarp_B1_mf.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Harp/KSHarp_B1_mf.wav"
+        },
+        "samples/harp/D2.mp3": {
+          "upstreamPath": "Strings/Harp/KSHarp_D2_mf.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Harp/KSHarp_D2_mf.wav"
+        },
+        "samples/harp/F2.mp3": {
+          "upstreamPath": "Strings/Harp/KSHarp_F2_mf.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Harp/KSHarp_F2_mf.wav"
+        },
+        "samples/harp/A2.mp3": {
+          "upstreamPath": "Strings/Harp/KSHarp_A2_mf.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Harp/KSHarp_A2_mf.wav"
+        },
+        "samples/harp/C3.mp3": {
+          "upstreamPath": "Strings/Harp/KSHarp_C3_mf.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Harp/KSHarp_C3_mf.wav"
+        },
+        "samples/harp/E3.mp3": {
+          "upstreamPath": "Strings/Harp/KSHarp_E3_mf.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Harp/KSHarp_E3_mf.wav"
+        },
+        "samples/harp/G3.mp3": {
+          "upstreamPath": "Strings/Harp/KSHarp_G3_mf.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Harp/KSHarp_G3_mf.wav"
+        },
+        "samples/harp/B3.mp3": {
+          "upstreamPath": "Strings/Harp/KSHarp_B3_mf.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Harp/KSHarp_B3_mf.wav"
+        },
+        "samples/harp/D4.mp3": {
+          "upstreamPath": "Strings/Harp/KSHarp_D4_mf.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Harp/KSHarp_D4_mf.wav"
+        },
+        "samples/harp/F4.mp3": {
+          "upstreamPath": "Strings/Harp/KSHarp_F4_mf.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Harp/KSHarp_F4_mf.wav"
+        },
+        "samples/harp/A4.mp3": {
+          "upstreamPath": "Strings/Harp/KSHarp_A4_mf.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Harp/KSHarp_A4_mf.wav"
+        },
+        "samples/harp/C5.mp3": {
+          "upstreamPath": "Strings/Harp/KSHarp_C5_mf.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Harp/KSHarp_C5_mf.wav"
+        },
+        "samples/harp/E5.mp3": {
+          "upstreamPath": "Strings/Harp/KSHarp_E5_mf.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Harp/KSHarp_E5_mf.wav"
+        },
+        "samples/harp/G5.mp3": {
+          "upstreamPath": "Strings/Harp/KSHarp_G5_mf.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Harp/KSHarp_G5_mf.wav"
+        },
+        "samples/harp/B5.mp3": {
+          "upstreamPath": "Strings/Harp/KSHarp_B5_mf.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Harp/KSHarp_B5_mf.wav"
+        },
+        "samples/harp/D6.mp3": {
+          "upstreamPath": "Strings/Harp/KSHarp_D6_mf.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Harp/KSHarp_D6_mf.wav"
+        },
+        "samples/harp/F6.mp3": {
+          "upstreamPath": "Strings/Harp/KSHarp_F6_mf.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Harp/KSHarp_F6_mf.wav"
+        },
+        "samples/harp/A6.mp3": {
+          "upstreamPath": "Strings/Harp/KSHarp_A6_mf.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Harp/KSHarp_A6_mf.wav"
+        },
+        "samples/harp/B6.mp3": {
+          "upstreamPath": "Strings/Harp/KSHarp_B6_mf.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Harp/KSHarp_B6_mf.wav"
+        },
+        "samples/harp/D7.mp3": {
+          "upstreamPath": "Strings/Harp/KSHarp_D7_f.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Harp/KSHarp_D7_f.wav"
+        },
+        "samples/harp/F7.mp3": {
+          "upstreamPath": "Strings/Harp/KSHarp_F7_f.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Harp/KSHarp_F7_f.wav"
+        }
+      }
+    }
   },
   "glock": {
     "layers": [
@@ -472,7 +1684,55 @@
       }
     ],
     "attack": 0.002,
-    "release": 2.0
+    "release": 2.0,
+    "provenance": {
+      "source": "VSCO 2 Community Edition",
+      "repository": "https://github.com/sgossner/VSCO-2-CE",
+      "branch": "master",
+      "commit": "440300901dfe9275fd84e0b7763af1f8443ae62e",
+      "upstreamVersion": "1.1.0 (master @ 440300901dfe)",
+      "license": "CC0-1.0",
+      "licenseStatus": "verified",
+      "attribution": "Versilian Studios (Sam Gossner & Simon Dalzell; sample cutting by Elan Hickler/Soundemote)",
+      "verifiedAt": "2026-12-16",
+      "evidence": [
+        {
+          "label": "Repository LICENSE (CC0 1.0 Universal)",
+          "url": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/LICENSE"
+        },
+        {
+          "label": "Repository Readme.txt",
+          "url": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Readme.txt"
+        }
+      ],
+      "unresolved": null,
+      "files": {
+        "samples/glock/G4.mp3": {
+          "upstreamPath": "Percussion/Glock/glock_medium_G4.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Percussion/Glock/glock_medium_G4.wav"
+        },
+        "samples/glock/C5.mp3": {
+          "upstreamPath": "Percussion/Glock/glock_medium_C5.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Percussion/Glock/glock_medium_C5.wav"
+        },
+        "samples/glock/G5.mp3": {
+          "upstreamPath": "Percussion/Glock/glock_medium_G5.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Percussion/Glock/glock_medium_G5.wav"
+        },
+        "samples/glock/C6.mp3": {
+          "upstreamPath": "Percussion/Glock/glock_medium_C6.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Percussion/Glock/glock_medium_C6.wav"
+        },
+        "samples/glock/G6.mp3": {
+          "upstreamPath": "Percussion/Glock/glock_medium_G6.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Percussion/Glock/glock_medium_G6.wav"
+        },
+        "samples/glock/C7.mp3": {
+          "upstreamPath": "Percussion/Glock/glock_medium_C7.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Percussion/Glock/glock_medium_C7.wav"
+        }
+      }
+    }
   },
   "pizz": {
     "layers": [
@@ -497,7 +1757,75 @@
       }
     ],
     "attack": 0.005,
-    "release": 0.6
+    "release": 0.6,
+    "provenance": {
+      "source": "VSCO 2 Community Edition",
+      "repository": "https://github.com/sgossner/VSCO-2-CE",
+      "branch": "master",
+      "commit": "440300901dfe9275fd84e0b7763af1f8443ae62e",
+      "upstreamVersion": "1.1.0 (master @ 440300901dfe)",
+      "license": "CC0-1.0",
+      "licenseStatus": "verified",
+      "attribution": "Versilian Studios (Sam Gossner & Simon Dalzell; sample cutting by Elan Hickler/Soundemote)",
+      "verifiedAt": "2026-12-16",
+      "evidence": [
+        {
+          "label": "Repository LICENSE (CC0 1.0 Universal)",
+          "url": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/LICENSE"
+        },
+        {
+          "label": "Repository Readme.txt",
+          "url": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Readme.txt"
+        }
+      ],
+      "unresolved": null,
+      "files": {
+        "samples/pizz/G2.mp3": {
+          "upstreamPath": "Strings/Violin Section/Pizz/VlnEns_Pizz_G2_v2_rr1.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Violin%20Section/Pizz/VlnEns_Pizz_G2_v2_rr1.wav"
+        },
+        "samples/pizz/A2.mp3": {
+          "upstreamPath": "Strings/Violin Section/Pizz/VlnEns_Pizz_A2_v2_rr1.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Violin%20Section/Pizz/VlnEns_Pizz_A2_v2_rr1.wav"
+        },
+        "samples/pizz/B2.mp3": {
+          "upstreamPath": "Strings/Violin Section/Pizz/VlnEns_Pizz_B2_v2_rr1.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Violin%20Section/Pizz/VlnEns_Pizz_B2_v2_rr1.wav"
+        },
+        "samples/pizz/D3.mp3": {
+          "upstreamPath": "Strings/Violin Section/Pizz/VlnEns_Pizz_D3_v2_rr1.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Violin%20Section/Pizz/VlnEns_Pizz_D3_v2_rr1.wav"
+        },
+        "samples/pizz/F%233.mp3": {
+          "upstreamPath": "Strings/Violin Section/Pizz/VlnEns_Pizz_F#3_v2_rr1.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Violin%20Section/Pizz/VlnEns_Pizz_F%233_v2_rr1.wav"
+        },
+        "samples/pizz/A3.mp3": {
+          "upstreamPath": "Strings/Violin Section/Pizz/VlnEns_Pizz_A3_v2_rr1.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Violin%20Section/Pizz/VlnEns_Pizz_A3_v2_rr1.wav"
+        },
+        "samples/pizz/C4.mp3": {
+          "upstreamPath": "Strings/Violin Section/Pizz/VlnEns_Pizz_C4_v2_rr1.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Violin%20Section/Pizz/VlnEns_Pizz_C4_v2_rr1.wav"
+        },
+        "samples/pizz/E4.mp3": {
+          "upstreamPath": "Strings/Violin Section/Pizz/VlnEns_Pizz_E4_v2_rr1.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Violin%20Section/Pizz/VlnEns_Pizz_E4_v2_rr1.wav"
+        },
+        "samples/pizz/G4.mp3": {
+          "upstreamPath": "Strings/Violin Section/Pizz/VlnEns_Pizz_G4_v2_rr1.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Violin%20Section/Pizz/VlnEns_Pizz_G4_v2_rr1.wav"
+        },
+        "samples/pizz/B4.mp3": {
+          "upstreamPath": "Strings/Violin Section/Pizz/VlnEns_Pizz_B4_v2_rr1.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Violin%20Section/Pizz/VlnEns_Pizz_B4_v2_rr1.wav"
+        },
+        "samples/pizz/D5.mp3": {
+          "upstreamPath": "Strings/Violin Section/Pizz/VlnEns_Pizz_D5_v2_rr1.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Violin%20Section/Pizz/VlnEns_Pizz_D5_v2_rr1.wav"
+        }
+      }
+    }
   },
   "timpani": {
     "layers": [
@@ -516,7 +1844,51 @@
       }
     ],
     "attack": 0.002,
-    "release": 2.5
+    "release": 2.5,
+    "provenance": {
+      "source": "VSCO 2 Community Edition",
+      "repository": "https://github.com/sgossner/VSCO-2-CE",
+      "branch": "master",
+      "commit": "440300901dfe9275fd84e0b7763af1f8443ae62e",
+      "upstreamVersion": "1.1.0 (master @ 440300901dfe)",
+      "license": "CC0-1.0",
+      "licenseStatus": "verified",
+      "attribution": "Versilian Studios (Sam Gossner & Simon Dalzell; sample cutting by Elan Hickler/Soundemote)",
+      "verifiedAt": "2026-12-16",
+      "evidence": [
+        {
+          "label": "Repository LICENSE (CC0 1.0 Universal)",
+          "url": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/LICENSE"
+        },
+        {
+          "label": "Repository Readme.txt",
+          "url": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Readme.txt"
+        }
+      ],
+      "unresolved": null,
+      "files": {
+        "samples/timpani/F%232.mp3": {
+          "upstreamPath": "Percussion/Timpani/Timpani1_Hit_v3_rr1_Sum.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Percussion/Timpani/Timpani1_Hit_v3_rr1_Sum.wav"
+        },
+        "samples/timpani/F%233.mp3": {
+          "upstreamPath": "Percussion/Timpani/Timpani2_Hit_v3_rr1_Sum.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Percussion/Timpani/Timpani2_Hit_v3_rr1_Sum.wav"
+        },
+        "samples/timpani/G%233.mp3": {
+          "upstreamPath": "Percussion/Timpani/Timpani3_Hit_v3_rr1_Sum.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Percussion/Timpani/Timpani3_Hit_v3_rr1_Sum.wav"
+        },
+        "samples/timpani/F3.mp3": {
+          "upstreamPath": "Percussion/Timpani/Timpani4_Hit_v3_rr1_Sum.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Percussion/Timpani/Timpani4_Hit_v3_rr1_Sum.wav"
+        },
+        "samples/timpani/C%234.mp3": {
+          "upstreamPath": "Percussion/Timpani/Timpani5_Hit_v3_rr1_Sum.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Percussion/Timpani/Timpani5_Hit_v3_rr1_Sum.wav"
+        }
+      }
+    }
   },
   "organ": {
     "layers": [
@@ -551,7 +1923,119 @@
       }
     ],
     "attack": 0.15,
-    "release": 1.8
+    "release": 1.8,
+    "provenance": {
+      "source": "VSCO 2 Community Edition",
+      "repository": "https://github.com/sgossner/VSCO-2-CE",
+      "branch": "master",
+      "commit": "440300901dfe9275fd84e0b7763af1f8443ae62e",
+      "upstreamVersion": "1.1.0 (master @ 440300901dfe)",
+      "license": "CC0-1.0",
+      "licenseStatus": "verified",
+      "attribution": "Simon Dalzell (Ivy Audio), redistributed by Versilian Studios LLC",
+      "verifiedAt": "2026-12-16",
+      "evidence": [
+        {
+          "label": "Repository LICENSE (CC0 1.0 Universal)",
+          "url": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/LICENSE"
+        },
+        {
+          "label": "Repository Readme.txt",
+          "url": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Readme.txt"
+        },
+        {
+          "label": "Organ Info.txt",
+          "url": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Keys/Organ/Info.txt"
+        }
+      ],
+      "unresolved": null,
+      "files": {
+        "samples/organ/C3.mp3": {
+          "upstreamPath": "Keys/Organ/Loud/Rode_Man3Open_01.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Keys/Organ/Loud/Rode_Man3Open_01.wav"
+        },
+        "samples/organ/D%233.mp3": {
+          "upstreamPath": "Keys/Organ/Loud/Rode_Man3Open_04.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Keys/Organ/Loud/Rode_Man3Open_04.wav"
+        },
+        "samples/organ/F%233.mp3": {
+          "upstreamPath": "Keys/Organ/Loud/Rode_Man3Open_07.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Keys/Organ/Loud/Rode_Man3Open_07.wav"
+        },
+        "samples/organ/A3.mp3": {
+          "upstreamPath": "Keys/Organ/Loud/Rode_Man3Open_10.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Keys/Organ/Loud/Rode_Man3Open_10.wav"
+        },
+        "samples/organ/C4.mp3": {
+          "upstreamPath": "Keys/Organ/Loud/Rode_Man3Open_13.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Keys/Organ/Loud/Rode_Man3Open_13.wav"
+        },
+        "samples/organ/D%234.mp3": {
+          "upstreamPath": "Keys/Organ/Loud/Rode_Man3Open_16.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Keys/Organ/Loud/Rode_Man3Open_16.wav"
+        },
+        "samples/organ/F%234.mp3": {
+          "upstreamPath": "Keys/Organ/Loud/Rode_Man3Open_19.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Keys/Organ/Loud/Rode_Man3Open_19.wav"
+        },
+        "samples/organ/A4.mp3": {
+          "upstreamPath": "Keys/Organ/Loud/Rode_Man3Open_22.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Keys/Organ/Loud/Rode_Man3Open_22.wav"
+        },
+        "samples/organ/C5.mp3": {
+          "upstreamPath": "Keys/Organ/Loud/Rode_Man3Open_25.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Keys/Organ/Loud/Rode_Man3Open_25.wav"
+        },
+        "samples/organ/D%235.mp3": {
+          "upstreamPath": "Keys/Organ/Loud/Rode_Man3Open_28.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Keys/Organ/Loud/Rode_Man3Open_28.wav"
+        },
+        "samples/organ/F%235.mp3": {
+          "upstreamPath": "Keys/Organ/Loud/Rode_Man3Open_31.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Keys/Organ/Loud/Rode_Man3Open_31.wav"
+        },
+        "samples/organ/A5.mp3": {
+          "upstreamPath": "Keys/Organ/Loud/Rode_Man3Open_34.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Keys/Organ/Loud/Rode_Man3Open_34.wav"
+        },
+        "samples/organ/C6.mp3": {
+          "upstreamPath": "Keys/Organ/Loud/Rode_Man3Open_37.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Keys/Organ/Loud/Rode_Man3Open_37.wav"
+        },
+        "samples/organ/D%236.mp3": {
+          "upstreamPath": "Keys/Organ/Loud/Rode_Man3Open_40.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Keys/Organ/Loud/Rode_Man3Open_40.wav"
+        },
+        "samples/organ/F%236.mp3": {
+          "upstreamPath": "Keys/Organ/Loud/Rode_Man3Open_43.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Keys/Organ/Loud/Rode_Man3Open_43.wav"
+        },
+        "samples/organ/A6.mp3": {
+          "upstreamPath": "Keys/Organ/Loud/Rode_Man3Open_46.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Keys/Organ/Loud/Rode_Man3Open_46.wav"
+        },
+        "samples/organ/C7.mp3": {
+          "upstreamPath": "Keys/Organ/Loud/Rode_Man3Open_49.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Keys/Organ/Loud/Rode_Man3Open_49.wav"
+        },
+        "samples/organ/D%237.mp3": {
+          "upstreamPath": "Keys/Organ/Loud/Rode_Man3Open_52.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Keys/Organ/Loud/Rode_Man3Open_52.wav"
+        },
+        "samples/organ/F%237.mp3": {
+          "upstreamPath": "Keys/Organ/Loud/Rode_Man3Open_55.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Keys/Organ/Loud/Rode_Man3Open_55.wav"
+        },
+        "samples/organ/A7.mp3": {
+          "upstreamPath": "Keys/Organ/Loud/Rode_Man3Open_58.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Keys/Organ/Loud/Rode_Man3Open_58.wav"
+        },
+        "samples/organ/C8.mp3": {
+          "upstreamPath": "Keys/Organ/Loud/Rode_Man3Open_61.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Keys/Organ/Loud/Rode_Man3Open_61.wav"
+        }
+      }
+    }
   },
   "piano": {
     "layers": [
@@ -588,7 +2072,127 @@
       }
     ],
     "attack": 0.002,
-    "release": 1.6
+    "release": 1.6,
+    "provenance": {
+      "source": "VSCO 2 Community Edition",
+      "repository": "https://github.com/sgossner/VSCO-2-CE",
+      "branch": "master",
+      "commit": "440300901dfe9275fd84e0b7763af1f8443ae62e",
+      "upstreamVersion": "1.1.0 (master @ 440300901dfe)",
+      "license": "CC0-1.0",
+      "licenseStatus": "verified",
+      "attribution": "Simon Dalzell (Ivy Audio), redistributed by Versilian Studios LLC",
+      "verifiedAt": "2026-12-16",
+      "evidence": [
+        {
+          "label": "Repository LICENSE (CC0 1.0 Universal)",
+          "url": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/LICENSE"
+        },
+        {
+          "label": "Repository Readme.txt",
+          "url": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Readme.txt"
+        },
+        {
+          "label": "Upright Piano Info.txt",
+          "url": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Keys/Upright%20Piano/Info.txt"
+        }
+      ],
+      "unresolved": null,
+      "files": {
+        "samples/piano/A0.mp3": {
+          "upstreamPath": "Keys/Upright Piano/Player_dyn2_rr1_000.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Keys/Upright%20Piano/Player_dyn2_rr1_000.wav"
+        },
+        "samples/piano/C%231.mp3": {
+          "upstreamPath": "Keys/Upright Piano/Player_dyn2_rr1_002.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Keys/Upright%20Piano/Player_dyn2_rr1_002.wav"
+        },
+        "samples/piano/F1.mp3": {
+          "upstreamPath": "Keys/Upright Piano/Player_dyn2_rr1_004.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Keys/Upright%20Piano/Player_dyn2_rr1_004.wav"
+        },
+        "samples/piano/A1.mp3": {
+          "upstreamPath": "Keys/Upright Piano/Player_dyn2_rr1_006.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Keys/Upright%20Piano/Player_dyn2_rr1_006.wav"
+        },
+        "samples/piano/C%232.mp3": {
+          "upstreamPath": "Keys/Upright Piano/Player_dyn2_rr1_008.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Keys/Upright%20Piano/Player_dyn2_rr1_008.wav"
+        },
+        "samples/piano/F2.mp3": {
+          "upstreamPath": "Keys/Upright Piano/Player_dyn2_rr1_010.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Keys/Upright%20Piano/Player_dyn2_rr1_010.wav"
+        },
+        "samples/piano/A2.mp3": {
+          "upstreamPath": "Keys/Upright Piano/Player_dyn2_rr1_012.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Keys/Upright%20Piano/Player_dyn2_rr1_012.wav"
+        },
+        "samples/piano/C%233.mp3": {
+          "upstreamPath": "Keys/Upright Piano/Player_dyn2_rr1_014.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Keys/Upright%20Piano/Player_dyn2_rr1_014.wav"
+        },
+        "samples/piano/F3.mp3": {
+          "upstreamPath": "Keys/Upright Piano/Player_dyn2_rr1_016.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Keys/Upright%20Piano/Player_dyn2_rr1_016.wav"
+        },
+        "samples/piano/A3.mp3": {
+          "upstreamPath": "Keys/Upright Piano/Player_dyn2_rr1_018.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Keys/Upright%20Piano/Player_dyn2_rr1_018.wav"
+        },
+        "samples/piano/C%234.mp3": {
+          "upstreamPath": "Keys/Upright Piano/Player_dyn2_rr1_020.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Keys/Upright%20Piano/Player_dyn2_rr1_020.wav"
+        },
+        "samples/piano/F4.mp3": {
+          "upstreamPath": "Keys/Upright Piano/Player_dyn2_rr1_022.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Keys/Upright%20Piano/Player_dyn2_rr1_022.wav"
+        },
+        "samples/piano/A4.mp3": {
+          "upstreamPath": "Keys/Upright Piano/Player_dyn2_rr1_024.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Keys/Upright%20Piano/Player_dyn2_rr1_024.wav"
+        },
+        "samples/piano/C%235.mp3": {
+          "upstreamPath": "Keys/Upright Piano/Player_dyn2_rr1_026.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Keys/Upright%20Piano/Player_dyn2_rr1_026.wav"
+        },
+        "samples/piano/F5.mp3": {
+          "upstreamPath": "Keys/Upright Piano/Player_dyn2_rr1_028.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Keys/Upright%20Piano/Player_dyn2_rr1_028.wav"
+        },
+        "samples/piano/A5.mp3": {
+          "upstreamPath": "Keys/Upright Piano/Player_dyn2_rr1_030.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Keys/Upright%20Piano/Player_dyn2_rr1_030.wav"
+        },
+        "samples/piano/C%236.mp3": {
+          "upstreamPath": "Keys/Upright Piano/Player_dyn2_rr1_032.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Keys/Upright%20Piano/Player_dyn2_rr1_032.wav"
+        },
+        "samples/piano/F6.mp3": {
+          "upstreamPath": "Keys/Upright Piano/Player_dyn2_rr1_034.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Keys/Upright%20Piano/Player_dyn2_rr1_034.wav"
+        },
+        "samples/piano/A6.mp3": {
+          "upstreamPath": "Keys/Upright Piano/Player_dyn2_rr1_036.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Keys/Upright%20Piano/Player_dyn2_rr1_036.wav"
+        },
+        "samples/piano/C%237.mp3": {
+          "upstreamPath": "Keys/Upright Piano/Player_dyn2_rr1_038.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Keys/Upright%20Piano/Player_dyn2_rr1_038.wav"
+        },
+        "samples/piano/F7.mp3": {
+          "upstreamPath": "Keys/Upright Piano/Player_dyn2_rr1_040.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Keys/Upright%20Piano/Player_dyn2_rr1_040.wav"
+        },
+        "samples/piano/A7.mp3": {
+          "upstreamPath": "Keys/Upright Piano/Player_dyn2_rr1_042.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Keys/Upright%20Piano/Player_dyn2_rr1_042.wav"
+        },
+        "samples/piano/C%238.mp3": {
+          "upstreamPath": "Keys/Upright Piano/Player_dyn2_rr1_044.wav",
+          "upstreamUrl": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/Keys/Upright%20Piano/Player_dyn2_rr1_044.wav"
+        }
+      }
+    }
   },
   "harpsichord": {
     "layers": [
@@ -640,7 +2244,187 @@
       }
     ],
     "attack": 0.002,
-    "release": 0.9
+    "release": 0.9,
+    "provenance": {
+      "source": "Sonatina Symphonic Orchestra",
+      "repository": "https://github.com/peastman/sso",
+      "branch": "master",
+      "commit": "32bbdb169aef636b8216029a2e056424ba7c2abb",
+      "upstreamVersion": "post-v4.0 (master @ 32bbdb169aef)",
+      "license": "Public Domain (per-instrument README); CC-Sampling-Plus-1.0 (repo LICENSE)",
+      "licenseStatus": "partial",
+      "attribution": "Versilian Community Sample Library (Flemish Harpsichord), packaged in Sonatina Symphonic Orchestra (peastman/sso)",
+      "verifiedAt": "2026-12-16",
+      "evidence": [
+        {
+          "label": "Harpsichord README.md (Public Domain / VCSL)",
+          "url": "https://github.com/peastman/sso/blob/32bbdb169aef636b8216029a2e056424ba7c2abb/Sonatina%20Symphonic%20Orchestra/Harpsichord/README.md"
+        },
+        {
+          "label": "Repository LICENSE (CC Sampling Plus 1.0)",
+          "url": "https://github.com/peastman/sso/blob/32bbdb169aef636b8216029a2e056424ba7c2abb/LICENSE"
+        },
+        {
+          "label": "Repository README.md",
+          "url": "https://github.com/peastman/sso/blob/32bbdb169aef636b8216029a2e056424ba7c2abb/README.md"
+        }
+      ],
+      "unresolved": "Per-instrument README in peastman/sso declares the Flemish Harpsichord from Versilian Community Sample Library (https://versilian-studios.com/vcsl) to be in the public domain, but the repository-level LICENSE is CC Sampling Plus 1.0 and no separate VCSL licence text is archived in peastman/sso.",
+      "files": {
+        "samples/harpsichord/A%231.mp3": {
+          "upstreamPath": "Sonatina Symphonic Orchestra/Samples/Harpsichord/Sustains/Low/HarpsiRH_Low_Far_A#1_rr1.flac",
+          "upstreamUrl": "https://github.com/peastman/sso/blob/32bbdb169aef636b8216029a2e056424ba7c2abb/Sonatina%20Symphonic%20Orchestra/Samples/Harpsichord/Sustains/Low/HarpsiRH_Low_Far_A%231_rr1.flac"
+        },
+        "samples/harpsichord/A%232.mp3": {
+          "upstreamPath": "Sonatina Symphonic Orchestra/Samples/Harpsichord/Sustains/Low/HarpsiRH_Low_Far_A#2_rr1.flac",
+          "upstreamUrl": "https://github.com/peastman/sso/blob/32bbdb169aef636b8216029a2e056424ba7c2abb/Sonatina%20Symphonic%20Orchestra/Samples/Harpsichord/Sustains/Low/HarpsiRH_Low_Far_A%232_rr1.flac"
+        },
+        "samples/harpsichord/A%234.mp3": {
+          "upstreamPath": "Sonatina Symphonic Orchestra/Samples/Harpsichord/Sustains/High/HarpsiRH_High_Far_A#4_rr1.flac",
+          "upstreamUrl": "https://github.com/peastman/sso/blob/32bbdb169aef636b8216029a2e056424ba7c2abb/Sonatina%20Symphonic%20Orchestra/Samples/Harpsichord/Sustains/High/HarpsiRH_High_Far_A%234_rr1.flac"
+        },
+        "samples/harpsichord/A%235.mp3": {
+          "upstreamPath": "Sonatina Symphonic Orchestra/Samples/Harpsichord/Sustains/High/HarpsiRH_High_Far_A#5_rr1.flac",
+          "upstreamUrl": "https://github.com/peastman/sso/blob/32bbdb169aef636b8216029a2e056424ba7c2abb/Sonatina%20Symphonic%20Orchestra/Samples/Harpsichord/Sustains/High/HarpsiRH_High_Far_A%235_rr1.flac"
+        },
+        "samples/harpsichord/A3.mp3": {
+          "upstreamPath": "Sonatina Symphonic Orchestra/Samples/Harpsichord/Sustains/High/HarpsiRH_High_Far_A3_rr2.flac",
+          "upstreamUrl": "https://github.com/peastman/sso/blob/32bbdb169aef636b8216029a2e056424ba7c2abb/Sonatina%20Symphonic%20Orchestra/Samples/Harpsichord/Sustains/High/HarpsiRH_High_Far_A3_rr2.flac"
+        },
+        "samples/harpsichord/C%232.mp3": {
+          "upstreamPath": "Sonatina Symphonic Orchestra/Samples/Harpsichord/Sustains/High/HarpsiRH_High_Far_C#2_rr1.flac",
+          "upstreamUrl": "https://github.com/peastman/sso/blob/32bbdb169aef636b8216029a2e056424ba7c2abb/Sonatina%20Symphonic%20Orchestra/Samples/Harpsichord/Sustains/High/HarpsiRH_High_Far_C%232_rr1.flac"
+        },
+        "samples/harpsichord/C%233.mp3": {
+          "upstreamPath": "Sonatina Symphonic Orchestra/Samples/Harpsichord/Sustains/High/HarpsiRH_High_Far_C#3_rr1.flac",
+          "upstreamUrl": "https://github.com/peastman/sso/blob/32bbdb169aef636b8216029a2e056424ba7c2abb/Sonatina%20Symphonic%20Orchestra/Samples/Harpsichord/Sustains/High/HarpsiRH_High_Far_C%233_rr1.flac"
+        },
+        "samples/harpsichord/C%234.mp3": {
+          "upstreamPath": "Sonatina Symphonic Orchestra/Samples/Harpsichord/Sustains/High/HarpsiRH_High_Far_C#4_rr1.flac",
+          "upstreamUrl": "https://github.com/peastman/sso/blob/32bbdb169aef636b8216029a2e056424ba7c2abb/Sonatina%20Symphonic%20Orchestra/Samples/Harpsichord/Sustains/High/HarpsiRH_High_Far_C%234_rr1.flac"
+        },
+        "samples/harpsichord/C5.mp3": {
+          "upstreamPath": "Sonatina Symphonic Orchestra/Samples/Harpsichord/Sustains/High/HarpsiRH_High_Far_C5_rr1.flac",
+          "upstreamUrl": "https://github.com/peastman/sso/blob/32bbdb169aef636b8216029a2e056424ba7c2abb/Sonatina%20Symphonic%20Orchestra/Samples/Harpsichord/Sustains/High/HarpsiRH_High_Far_C5_rr1.flac"
+        },
+        "samples/harpsichord/C6.mp3": {
+          "upstreamPath": "Sonatina Symphonic Orchestra/Samples/Harpsichord/Sustains/High/HarpsiRH_High_Far_C6_rr1.flac",
+          "upstreamUrl": "https://github.com/peastman/sso/blob/32bbdb169aef636b8216029a2e056424ba7c2abb/Sonatina%20Symphonic%20Orchestra/Samples/Harpsichord/Sustains/High/HarpsiRH_High_Far_C6_rr1.flac"
+        },
+        "samples/harpsichord/D4.mp3": {
+          "upstreamPath": "Sonatina Symphonic Orchestra/Samples/Harpsichord/Sustains/High/HarpsiRH_High_Far_D4_rr1.flac",
+          "upstreamUrl": "https://github.com/peastman/sso/blob/32bbdb169aef636b8216029a2e056424ba7c2abb/Sonatina%20Symphonic%20Orchestra/Samples/Harpsichord/Sustains/High/HarpsiRH_High_Far_D4_rr1.flac"
+        },
+        "samples/harpsichord/D5.mp3": {
+          "upstreamPath": "Sonatina Symphonic Orchestra/Samples/Harpsichord/Sustains/High/HarpsiRH_High_Far_D5_rr1.flac",
+          "upstreamUrl": "https://github.com/peastman/sso/blob/32bbdb169aef636b8216029a2e056424ba7c2abb/Sonatina%20Symphonic%20Orchestra/Samples/Harpsichord/Sustains/High/HarpsiRH_High_Far_D5_rr1.flac"
+        },
+        "samples/harpsichord/E2.mp3": {
+          "upstreamPath": "Sonatina Symphonic Orchestra/Samples/Harpsichord/Sustains/Low/HarpsiRH_Low_Far_E2_rr1.flac",
+          "upstreamUrl": "https://github.com/peastman/sso/blob/32bbdb169aef636b8216029a2e056424ba7c2abb/Sonatina%20Symphonic%20Orchestra/Samples/Harpsichord/Sustains/Low/HarpsiRH_Low_Far_E2_rr1.flac"
+        },
+        "samples/harpsichord/E3.mp3": {
+          "upstreamPath": "Sonatina Symphonic Orchestra/Samples/Harpsichord/Sustains/Low/HarpsiRH_Low_Far_E3_rr1.flac",
+          "upstreamUrl": "https://github.com/peastman/sso/blob/32bbdb169aef636b8216029a2e056424ba7c2abb/Sonatina%20Symphonic%20Orchestra/Samples/Harpsichord/Sustains/Low/HarpsiRH_Low_Far_E3_rr1.flac"
+        },
+        "samples/harpsichord/E4.mp3": {
+          "upstreamPath": "Sonatina Symphonic Orchestra/Samples/Harpsichord/Sustains/High/HarpsiRH_High_Far_E4_rr1.flac",
+          "upstreamUrl": "https://github.com/peastman/sso/blob/32bbdb169aef636b8216029a2e056424ba7c2abb/Sonatina%20Symphonic%20Orchestra/Samples/Harpsichord/Sustains/High/HarpsiRH_High_Far_E4_rr1.flac"
+        },
+        "samples/harpsichord/E5.mp3": {
+          "upstreamPath": "Sonatina Symphonic Orchestra/Samples/Harpsichord/Sustains/High/HarpsiRH_High_Far_E5_rr1.flac",
+          "upstreamUrl": "https://github.com/peastman/sso/blob/32bbdb169aef636b8216029a2e056424ba7c2abb/Sonatina%20Symphonic%20Orchestra/Samples/Harpsichord/Sustains/High/HarpsiRH_High_Far_E5_rr1.flac"
+        },
+        "samples/harpsichord/F%231.mp3": {
+          "upstreamPath": "Sonatina Symphonic Orchestra/Samples/Harpsichord/Sustains/Low/HarpsiRH_Low_Far_F#1_rr1.flac",
+          "upstreamUrl": "https://github.com/peastman/sso/blob/32bbdb169aef636b8216029a2e056424ba7c2abb/Sonatina%20Symphonic%20Orchestra/Samples/Harpsichord/Sustains/Low/HarpsiRH_Low_Far_F%231_rr1.flac"
+        },
+        "samples/harpsichord/F%232.mp3": {
+          "upstreamPath": "Sonatina Symphonic Orchestra/Samples/Harpsichord/Sustains/Low/HarpsiRH_Low_Far_F#2_rr1.flac",
+          "upstreamUrl": "https://github.com/peastman/sso/blob/32bbdb169aef636b8216029a2e056424ba7c2abb/Sonatina%20Symphonic%20Orchestra/Samples/Harpsichord/Sustains/Low/HarpsiRH_Low_Far_F%232_rr1.flac"
+        },
+        "samples/harpsichord/F%233.mp3": {
+          "upstreamPath": "Sonatina Symphonic Orchestra/Samples/Harpsichord/Sustains/Low/HarpsiRH_Low_Far_F#3_rr1.flac",
+          "upstreamUrl": "https://github.com/peastman/sso/blob/32bbdb169aef636b8216029a2e056424ba7c2abb/Sonatina%20Symphonic%20Orchestra/Samples/Harpsichord/Sustains/Low/HarpsiRH_Low_Far_F%233_rr1.flac"
+        },
+        "samples/harpsichord/F%234.mp3": {
+          "upstreamPath": "Sonatina Symphonic Orchestra/Samples/Harpsichord/Sustains/High/HarpsiRH_High_Far_F#4_rr1.flac",
+          "upstreamUrl": "https://github.com/peastman/sso/blob/32bbdb169aef636b8216029a2e056424ba7c2abb/Sonatina%20Symphonic%20Orchestra/Samples/Harpsichord/Sustains/High/HarpsiRH_High_Far_F%234_rr1.flac"
+        },
+        "samples/harpsichord/F%235.mp3": {
+          "upstreamPath": "Sonatina Symphonic Orchestra/Samples/Harpsichord/Sustains/High/HarpsiRH_High_Far_F#5_rr1.flac",
+          "upstreamUrl": "https://github.com/peastman/sso/blob/32bbdb169aef636b8216029a2e056424ba7c2abb/Sonatina%20Symphonic%20Orchestra/Samples/Harpsichord/Sustains/High/HarpsiRH_High_Far_F%235_rr1.flac"
+        },
+        "samples/harpsichord/G%231.mp3": {
+          "upstreamPath": "Sonatina Symphonic Orchestra/Samples/Harpsichord/Sustains/Low/HarpsiRH_Low_Far_G#1_rr1.flac",
+          "upstreamUrl": "https://github.com/peastman/sso/blob/32bbdb169aef636b8216029a2e056424ba7c2abb/Sonatina%20Symphonic%20Orchestra/Samples/Harpsichord/Sustains/Low/HarpsiRH_Low_Far_G%231_rr1.flac"
+        },
+        "samples/harpsichord/G%232.mp3": {
+          "upstreamPath": "Sonatina Symphonic Orchestra/Samples/Harpsichord/Sustains/Low/HarpsiRH_Low_Far_G#2_rr1.flac",
+          "upstreamUrl": "https://github.com/peastman/sso/blob/32bbdb169aef636b8216029a2e056424ba7c2abb/Sonatina%20Symphonic%20Orchestra/Samples/Harpsichord/Sustains/Low/HarpsiRH_Low_Far_G%232_rr1.flac"
+        },
+        "samples/harpsichord/G%233.mp3": {
+          "upstreamPath": "Sonatina Symphonic Orchestra/Samples/Harpsichord/Sustains/Low/HarpsiRH_Low_Far_G#3_rr1.flac",
+          "upstreamUrl": "https://github.com/peastman/sso/blob/32bbdb169aef636b8216029a2e056424ba7c2abb/Sonatina%20Symphonic%20Orchestra/Samples/Harpsichord/Sustains/Low/HarpsiRH_Low_Far_G%233_rr1.flac"
+        },
+        "samples/harpsichord/G%234.mp3": {
+          "upstreamPath": "Sonatina Symphonic Orchestra/Samples/Harpsichord/Sustains/High/HarpsiRH_High_Far_G#4_rr1.flac",
+          "upstreamUrl": "https://github.com/peastman/sso/blob/32bbdb169aef636b8216029a2e056424ba7c2abb/Sonatina%20Symphonic%20Orchestra/Samples/Harpsichord/Sustains/High/HarpsiRH_High_Far_G%234_rr1.flac"
+        },
+        "samples/harpsichord/G%235.mp3": {
+          "upstreamPath": "Sonatina Symphonic Orchestra/Samples/Harpsichord/Sustains/High/HarpsiRH_High_Far_G#5_rr1.flac",
+          "upstreamUrl": "https://github.com/peastman/sso/blob/32bbdb169aef636b8216029a2e056424ba7c2abb/Sonatina%20Symphonic%20Orchestra/Samples/Harpsichord/Sustains/High/HarpsiRH_High_Far_G%235_rr1.flac"
+        },
+        "samples/harpsichord/A%230.mp3": {
+          "upstreamPath": "Sonatina Symphonic Orchestra/Samples/Harpsichord/Sustains/Low/HarpsiRH_Low_Far_A#0_rr1.flac",
+          "upstreamUrl": "https://github.com/peastman/sso/blob/32bbdb169aef636b8216029a2e056424ba7c2abb/Sonatina%20Symphonic%20Orchestra/Samples/Harpsichord/Sustains/Low/HarpsiRH_Low_Far_A%230_rr1.flac"
+        },
+        "samples/harpsichord/A%233.mp3": {
+          "upstreamPath": "Sonatina Symphonic Orchestra/Samples/Harpsichord/Sustains/Low/HarpsiRH_Low_Far_A#3_rr1.flac",
+          "upstreamUrl": "https://github.com/peastman/sso/blob/32bbdb169aef636b8216029a2e056424ba7c2abb/Sonatina%20Symphonic%20Orchestra/Samples/Harpsichord/Sustains/Low/HarpsiRH_Low_Far_A%233_rr1.flac"
+        },
+        "samples/harpsichord/C1.mp3": {
+          "upstreamPath": "Sonatina Symphonic Orchestra/Samples/Harpsichord/Sustains/Low/HarpsiRH_Low_Far_C1_rr1.flac",
+          "upstreamUrl": "https://github.com/peastman/sso/blob/32bbdb169aef636b8216029a2e056424ba7c2abb/Sonatina%20Symphonic%20Orchestra/Samples/Harpsichord/Sustains/Low/HarpsiRH_Low_Far_C1_rr1.flac"
+        },
+        "samples/harpsichord/C2.mp3": {
+          "upstreamPath": "Sonatina Symphonic Orchestra/Samples/Harpsichord/Sustains/Low/HarpsiRH_Low_Far_C2_rr1.flac",
+          "upstreamUrl": "https://github.com/peastman/sso/blob/32bbdb169aef636b8216029a2e056424ba7c2abb/Sonatina%20Symphonic%20Orchestra/Samples/Harpsichord/Sustains/Low/HarpsiRH_Low_Far_C2_rr1.flac"
+        },
+        "samples/harpsichord/C3.mp3": {
+          "upstreamPath": "Sonatina Symphonic Orchestra/Samples/Harpsichord/Sustains/Low/HarpsiRH_Low_Far_C3_rr1.flac",
+          "upstreamUrl": "https://github.com/peastman/sso/blob/32bbdb169aef636b8216029a2e056424ba7c2abb/Sonatina%20Symphonic%20Orchestra/Samples/Harpsichord/Sustains/Low/HarpsiRH_Low_Far_C3_rr1.flac"
+        },
+        "samples/harpsichord/C4.mp3": {
+          "upstreamPath": "Sonatina Symphonic Orchestra/Samples/Harpsichord/Sustains/Low/HarpsiRH_Low_Far_C4_rr1.flac",
+          "upstreamUrl": "https://github.com/peastman/sso/blob/32bbdb169aef636b8216029a2e056424ba7c2abb/Sonatina%20Symphonic%20Orchestra/Samples/Harpsichord/Sustains/Low/HarpsiRH_Low_Far_C4_rr1.flac"
+        },
+        "samples/harpsichord/D1.mp3": {
+          "upstreamPath": "Sonatina Symphonic Orchestra/Samples/Harpsichord/Sustains/Low/HarpsiRH_Low_Far_D1_rr1.flac",
+          "upstreamUrl": "https://github.com/peastman/sso/blob/32bbdb169aef636b8216029a2e056424ba7c2abb/Sonatina%20Symphonic%20Orchestra/Samples/Harpsichord/Sustains/Low/HarpsiRH_Low_Far_D1_rr1.flac"
+        },
+        "samples/harpsichord/D2.mp3": {
+          "upstreamPath": "Sonatina Symphonic Orchestra/Samples/Harpsichord/Sustains/Low/HarpsiRH_Low_Far_D2_rr1.flac",
+          "upstreamUrl": "https://github.com/peastman/sso/blob/32bbdb169aef636b8216029a2e056424ba7c2abb/Sonatina%20Symphonic%20Orchestra/Samples/Harpsichord/Sustains/Low/HarpsiRH_Low_Far_D2_rr1.flac"
+        },
+        "samples/harpsichord/D3.mp3": {
+          "upstreamPath": "Sonatina Symphonic Orchestra/Samples/Harpsichord/Sustains/Low/HarpsiRH_Low_Far_D3_rr1.flac",
+          "upstreamUrl": "https://github.com/peastman/sso/blob/32bbdb169aef636b8216029a2e056424ba7c2abb/Sonatina%20Symphonic%20Orchestra/Samples/Harpsichord/Sustains/Low/HarpsiRH_Low_Far_D3_rr1.flac"
+        },
+        "samples/harpsichord/E1.mp3": {
+          "upstreamPath": "Sonatina Symphonic Orchestra/Samples/Harpsichord/Sustains/Low/HarpsiRH_Low_Far_E1_rr1.flac",
+          "upstreamUrl": "https://github.com/peastman/sso/blob/32bbdb169aef636b8216029a2e056424ba7c2abb/Sonatina%20Symphonic%20Orchestra/Samples/Harpsichord/Sustains/Low/HarpsiRH_Low_Far_E1_rr1.flac"
+        },
+        "samples/harpsichord/F%230.mp3": {
+          "upstreamPath": "Sonatina Symphonic Orchestra/Samples/Harpsichord/Sustains/Low/HarpsiRH_Low_Far_F#0_rr1.flac",
+          "upstreamUrl": "https://github.com/peastman/sso/blob/32bbdb169aef636b8216029a2e056424ba7c2abb/Sonatina%20Symphonic%20Orchestra/Samples/Harpsichord/Sustains/Low/HarpsiRH_Low_Far_F%230_rr1.flac"
+        },
+        "samples/harpsichord/G%230.mp3": {
+          "upstreamPath": "Sonatina Symphonic Orchestra/Samples/Harpsichord/Sustains/Low/HarpsiRH_Low_Far_G#0_rr1.flac",
+          "upstreamUrl": "https://github.com/peastman/sso/blob/32bbdb169aef636b8216029a2e056424ba7c2abb/Sonatina%20Symphonic%20Orchestra/Samples/Harpsichord/Sustains/Low/HarpsiRH_Low_Far_G%230_rr1.flac"
+        }
+      }
+    }
   },
   "celesta": {
     "layers": [
@@ -666,7 +2450,83 @@
       }
     ],
     "attack": 0.002,
-    "release": 2.0
+    "release": 2.0,
+    "provenance": {
+      "source": "Sonatina Symphonic Orchestra",
+      "repository": "https://github.com/peastman/sso",
+      "branch": "master",
+      "commit": "32bbdb169aef636b8216029a2e056424ba7c2abb",
+      "upstreamVersion": "post-v4.0 (master @ 32bbdb169aef)",
+      "license": "CC0-1.0 / Public Domain (per-instrument README); CC-Sampling-Plus-1.0 (repo LICENSE)",
+      "licenseStatus": "partial",
+      "attribution": "stamperadam (Freesound pack 6166), packaged in Sonatina Symphonic Orchestra (peastman/sso)",
+      "verifiedAt": "2026-12-16",
+      "evidence": [
+        {
+          "label": "Celeste README.md (CC0 / Freesound pack 6166)",
+          "url": "https://github.com/peastman/sso/blob/32bbdb169aef636b8216029a2e056424ba7c2abb/Sonatina%20Symphonic%20Orchestra/Samples/Celeste/README.md"
+        },
+        {
+          "label": "Repository LICENSE (CC Sampling Plus 1.0)",
+          "url": "https://github.com/peastman/sso/blob/32bbdb169aef636b8216029a2e056424ba7c2abb/LICENSE"
+        },
+        {
+          "label": "Repository README.md",
+          "url": "https://github.com/peastman/sso/blob/32bbdb169aef636b8216029a2e056424ba7c2abb/README.md"
+        }
+      ],
+      "unresolved": "Per-instrument README in peastman/sso states these samples from https://freesound.org/people/stamperadam/packs/6166 are in the public domain (CC0), but the repository-level LICENSE is CC Sampling Plus 1.0 and the original Freesound pack licence record is not independently archived in peastman/sso.",
+      "files": {
+        "samples/celesta/C4.mp3": {
+          "upstreamPath": "Sonatina Symphonic Orchestra/Samples/Celeste/celeste-c4-soft.flac",
+          "upstreamUrl": "https://github.com/peastman/sso/blob/32bbdb169aef636b8216029a2e056424ba7c2abb/Sonatina%20Symphonic%20Orchestra/Samples/Celeste/celeste-c4-soft.flac"
+        },
+        "samples/celesta/E4.mp3": {
+          "upstreamPath": "Sonatina Symphonic Orchestra/Samples/Celeste/celeste-e4-soft.flac",
+          "upstreamUrl": "https://github.com/peastman/sso/blob/32bbdb169aef636b8216029a2e056424ba7c2abb/Sonatina%20Symphonic%20Orchestra/Samples/Celeste/celeste-e4-soft.flac"
+        },
+        "samples/celesta/G%234.mp3": {
+          "upstreamPath": "Sonatina Symphonic Orchestra/Samples/Celeste/celeste-g#4-soft.flac",
+          "upstreamUrl": "https://github.com/peastman/sso/blob/32bbdb169aef636b8216029a2e056424ba7c2abb/Sonatina%20Symphonic%20Orchestra/Samples/Celeste/celeste-g%234-soft.flac"
+        },
+        "samples/celesta/C5.mp3": {
+          "upstreamPath": "Sonatina Symphonic Orchestra/Samples/Celeste/celeste-c5-soft.flac",
+          "upstreamUrl": "https://github.com/peastman/sso/blob/32bbdb169aef636b8216029a2e056424ba7c2abb/Sonatina%20Symphonic%20Orchestra/Samples/Celeste/celeste-c5-soft.flac"
+        },
+        "samples/celesta/E5.mp3": {
+          "upstreamPath": "Sonatina Symphonic Orchestra/Samples/Celeste/celeste-e5-soft.flac",
+          "upstreamUrl": "https://github.com/peastman/sso/blob/32bbdb169aef636b8216029a2e056424ba7c2abb/Sonatina%20Symphonic%20Orchestra/Samples/Celeste/celeste-e5-soft.flac"
+        },
+        "samples/celesta/G%235.mp3": {
+          "upstreamPath": "Sonatina Symphonic Orchestra/Samples/Celeste/celeste-g#5-soft.flac",
+          "upstreamUrl": "https://github.com/peastman/sso/blob/32bbdb169aef636b8216029a2e056424ba7c2abb/Sonatina%20Symphonic%20Orchestra/Samples/Celeste/celeste-g%235-soft.flac"
+        },
+        "samples/celesta/C6.mp3": {
+          "upstreamPath": "Sonatina Symphonic Orchestra/Samples/Celeste/celeste-c6-soft.flac",
+          "upstreamUrl": "https://github.com/peastman/sso/blob/32bbdb169aef636b8216029a2e056424ba7c2abb/Sonatina%20Symphonic%20Orchestra/Samples/Celeste/celeste-c6-soft.flac"
+        },
+        "samples/celesta/E6.mp3": {
+          "upstreamPath": "Sonatina Symphonic Orchestra/Samples/Celeste/celeste-e6-soft.flac",
+          "upstreamUrl": "https://github.com/peastman/sso/blob/32bbdb169aef636b8216029a2e056424ba7c2abb/Sonatina%20Symphonic%20Orchestra/Samples/Celeste/celeste-e6-soft.flac"
+        },
+        "samples/celesta/G%236.mp3": {
+          "upstreamPath": "Sonatina Symphonic Orchestra/Samples/Celeste/celeste-g#6-soft.flac",
+          "upstreamUrl": "https://github.com/peastman/sso/blob/32bbdb169aef636b8216029a2e056424ba7c2abb/Sonatina%20Symphonic%20Orchestra/Samples/Celeste/celeste-g%236-soft.flac"
+        },
+        "samples/celesta/C7.mp3": {
+          "upstreamPath": "Sonatina Symphonic Orchestra/Samples/Celeste/celeste-c7-soft.flac",
+          "upstreamUrl": "https://github.com/peastman/sso/blob/32bbdb169aef636b8216029a2e056424ba7c2abb/Sonatina%20Symphonic%20Orchestra/Samples/Celeste/celeste-c7-soft.flac"
+        },
+        "samples/celesta/E7.mp3": {
+          "upstreamPath": "Sonatina Symphonic Orchestra/Samples/Celeste/celeste-e7-soft.flac",
+          "upstreamUrl": "https://github.com/peastman/sso/blob/32bbdb169aef636b8216029a2e056424ba7c2abb/Sonatina%20Symphonic%20Orchestra/Samples/Celeste/celeste-e7-soft.flac"
+        },
+        "samples/celesta/G%237.mp3": {
+          "upstreamPath": "Sonatina Symphonic Orchestra/Samples/Celeste/celeste-g#7-soft.flac",
+          "upstreamUrl": "https://github.com/peastman/sso/blob/32bbdb169aef636b8216029a2e056424ba7c2abb/Sonatina%20Symphonic%20Orchestra/Samples/Celeste/celeste-g%237-soft.flac"
+        }
+      }
+    }
   },
   "choir": {
     "layers": [
@@ -722,7 +2582,199 @@
       }
     ],
     "attack": 0.4,
-    "release": 1.8
+    "release": 1.8,
+    "provenance": {
+      "source": "Sonatina Symphonic Orchestra",
+      "repository": "https://github.com/peastman/sso",
+      "branch": "master",
+      "commit": "32bbdb169aef636b8216029a2e056424ba7c2abb",
+      "upstreamVersion": "post-v4.0 (master @ 32bbdb169aef)",
+      "license": "CC-Sampling-Plus-1.0 (repo LICENSE; per-file origin unresolved)",
+      "licenseStatus": "unresolved",
+      "attribution": "Sonatina Symphonic Orchestra 1.0 (Mattias Westlund; looped by Signal Experiments)",
+      "verifiedAt": "2026-12-16",
+      "evidence": [
+        {
+          "label": "Repository LICENSE (CC Sampling Plus 1.0)",
+          "url": "https://github.com/peastman/sso/blob/32bbdb169aef636b8216029a2e056424ba7c2abb/LICENSE"
+        },
+        {
+          "label": "Repository README.md",
+          "url": "https://github.com/peastman/sso/blob/32bbdb169aef636b8216029a2e056424ba7c2abb/README.md"
+        }
+      ],
+      "unresolved": "No per-instrument licence or origin file exists in Sonatina Symphonic Orchestra/Samples/Chorus/. The repository README notes that SSO 1.0 combined multiple third-party sources and that original authors and licences are unknown for some legacy soundfonts; the repository-level LICENSE is retired Creative Commons Sampling Plus 1.0, which does not grant unrestricted verbatim redistribution of standalone sample files under CC0.",
+      "files": {
+        "samples/choir/G2.mp3": {
+          "upstreamPath": "Sonatina Symphonic Orchestra/Samples/Chorus/chorus-male-g2.wav",
+          "upstreamUrl": "https://github.com/peastman/sso/blob/32bbdb169aef636b8216029a2e056424ba7c2abb/Sonatina%20Symphonic%20Orchestra/Samples/Chorus/chorus-male-g2.wav"
+        },
+        "samples/choir/G%232.mp3": {
+          "upstreamPath": "Sonatina Symphonic Orchestra/Samples/Chorus/chorus-male-g#2.wav",
+          "upstreamUrl": "https://github.com/peastman/sso/blob/32bbdb169aef636b8216029a2e056424ba7c2abb/Sonatina%20Symphonic%20Orchestra/Samples/Chorus/chorus-male-g%232.wav"
+        },
+        "samples/choir/A2.mp3": {
+          "upstreamPath": "Sonatina Symphonic Orchestra/Samples/Chorus/chorus-male-a2.wav",
+          "upstreamUrl": "https://github.com/peastman/sso/blob/32bbdb169aef636b8216029a2e056424ba7c2abb/Sonatina%20Symphonic%20Orchestra/Samples/Chorus/chorus-male-a2.wav"
+        },
+        "samples/choir/A%232.mp3": {
+          "upstreamPath": "Sonatina Symphonic Orchestra/Samples/Chorus/chorus-male-a#2.wav",
+          "upstreamUrl": "https://github.com/peastman/sso/blob/32bbdb169aef636b8216029a2e056424ba7c2abb/Sonatina%20Symphonic%20Orchestra/Samples/Chorus/chorus-male-a%232.wav"
+        },
+        "samples/choir/B2.mp3": {
+          "upstreamPath": "Sonatina Symphonic Orchestra/Samples/Chorus/chorus-male-b2.wav",
+          "upstreamUrl": "https://github.com/peastman/sso/blob/32bbdb169aef636b8216029a2e056424ba7c2abb/Sonatina%20Symphonic%20Orchestra/Samples/Chorus/chorus-male-b2.wav"
+        },
+        "samples/choir/C3.mp3": {
+          "upstreamPath": "Sonatina Symphonic Orchestra/Samples/Chorus/chorus-male-c3.wav",
+          "upstreamUrl": "https://github.com/peastman/sso/blob/32bbdb169aef636b8216029a2e056424ba7c2abb/Sonatina%20Symphonic%20Orchestra/Samples/Chorus/chorus-male-c3.wav"
+        },
+        "samples/choir/C%233.mp3": {
+          "upstreamPath": "Sonatina Symphonic Orchestra/Samples/Chorus/chorus-male-c#3.wav",
+          "upstreamUrl": "https://github.com/peastman/sso/blob/32bbdb169aef636b8216029a2e056424ba7c2abb/Sonatina%20Symphonic%20Orchestra/Samples/Chorus/chorus-male-c%233.wav"
+        },
+        "samples/choir/D3.mp3": {
+          "upstreamPath": "Sonatina Symphonic Orchestra/Samples/Chorus/chorus-male-d3.wav",
+          "upstreamUrl": "https://github.com/peastman/sso/blob/32bbdb169aef636b8216029a2e056424ba7c2abb/Sonatina%20Symphonic%20Orchestra/Samples/Chorus/chorus-male-d3.wav"
+        },
+        "samples/choir/D%233.mp3": {
+          "upstreamPath": "Sonatina Symphonic Orchestra/Samples/Chorus/chorus-male-d#3.wav",
+          "upstreamUrl": "https://github.com/peastman/sso/blob/32bbdb169aef636b8216029a2e056424ba7c2abb/Sonatina%20Symphonic%20Orchestra/Samples/Chorus/chorus-male-d%233.wav"
+        },
+        "samples/choir/E3.mp3": {
+          "upstreamPath": "Sonatina Symphonic Orchestra/Samples/Chorus/chorus-male-e3.wav",
+          "upstreamUrl": "https://github.com/peastman/sso/blob/32bbdb169aef636b8216029a2e056424ba7c2abb/Sonatina%20Symphonic%20Orchestra/Samples/Chorus/chorus-male-e3.wav"
+        },
+        "samples/choir/F3.mp3": {
+          "upstreamPath": "Sonatina Symphonic Orchestra/Samples/Chorus/chorus-male-f3.wav",
+          "upstreamUrl": "https://github.com/peastman/sso/blob/32bbdb169aef636b8216029a2e056424ba7c2abb/Sonatina%20Symphonic%20Orchestra/Samples/Chorus/chorus-male-f3.wav"
+        },
+        "samples/choir/F%233.mp3": {
+          "upstreamPath": "Sonatina Symphonic Orchestra/Samples/Chorus/chorus-male-f#3.wav",
+          "upstreamUrl": "https://github.com/peastman/sso/blob/32bbdb169aef636b8216029a2e056424ba7c2abb/Sonatina%20Symphonic%20Orchestra/Samples/Chorus/chorus-male-f%233.wav"
+        },
+        "samples/choir/G3.mp3": {
+          "upstreamPath": "Sonatina Symphonic Orchestra/Samples/Chorus/chorus-male-g3.wav",
+          "upstreamUrl": "https://github.com/peastman/sso/blob/32bbdb169aef636b8216029a2e056424ba7c2abb/Sonatina%20Symphonic%20Orchestra/Samples/Chorus/chorus-male-g3.wav"
+        },
+        "samples/choir/G%233.mp3": {
+          "upstreamPath": "Sonatina Symphonic Orchestra/Samples/Chorus/chorus-male-g#3.wav",
+          "upstreamUrl": "https://github.com/peastman/sso/blob/32bbdb169aef636b8216029a2e056424ba7c2abb/Sonatina%20Symphonic%20Orchestra/Samples/Chorus/chorus-male-g%233.wav"
+        },
+        "samples/choir/A3.mp3": {
+          "upstreamPath": "Sonatina Symphonic Orchestra/Samples/Chorus/chorus-male-a3.wav",
+          "upstreamUrl": "https://github.com/peastman/sso/blob/32bbdb169aef636b8216029a2e056424ba7c2abb/Sonatina%20Symphonic%20Orchestra/Samples/Chorus/chorus-male-a3.wav"
+        },
+        "samples/choir/A%233.mp3": {
+          "upstreamPath": "Sonatina Symphonic Orchestra/Samples/Chorus/chorus-male-a#3.wav",
+          "upstreamUrl": "https://github.com/peastman/sso/blob/32bbdb169aef636b8216029a2e056424ba7c2abb/Sonatina%20Symphonic%20Orchestra/Samples/Chorus/chorus-male-a%233.wav"
+        },
+        "samples/choir/B3.mp3": {
+          "upstreamPath": "Sonatina Symphonic Orchestra/Samples/Chorus/chorus-male-b3.wav",
+          "upstreamUrl": "https://github.com/peastman/sso/blob/32bbdb169aef636b8216029a2e056424ba7c2abb/Sonatina%20Symphonic%20Orchestra/Samples/Chorus/chorus-male-b3.wav"
+        },
+        "samples/choir/C4.mp3": {
+          "upstreamPath": "Sonatina Symphonic Orchestra/Samples/Chorus/chorus-male-c4.wav",
+          "upstreamUrl": "https://github.com/peastman/sso/blob/32bbdb169aef636b8216029a2e056424ba7c2abb/Sonatina%20Symphonic%20Orchestra/Samples/Chorus/chorus-male-c4.wav"
+        },
+        "samples/choir/C%234.mp3": {
+          "upstreamPath": "Sonatina Symphonic Orchestra/Samples/Chorus/chorus-male-c#4.wav",
+          "upstreamUrl": "https://github.com/peastman/sso/blob/32bbdb169aef636b8216029a2e056424ba7c2abb/Sonatina%20Symphonic%20Orchestra/Samples/Chorus/chorus-male-c%234.wav"
+        },
+        "samples/choir/D4.mp3": {
+          "upstreamPath": "Sonatina Symphonic Orchestra/Samples/Chorus/chorus-male-d4.wav",
+          "upstreamUrl": "https://github.com/peastman/sso/blob/32bbdb169aef636b8216029a2e056424ba7c2abb/Sonatina%20Symphonic%20Orchestra/Samples/Chorus/chorus-male-d4.wav"
+        },
+        "samples/choir/D%234.mp3": {
+          "upstreamPath": "Sonatina Symphonic Orchestra/Samples/Chorus/chorus-male-d#4.wav",
+          "upstreamUrl": "https://github.com/peastman/sso/blob/32bbdb169aef636b8216029a2e056424ba7c2abb/Sonatina%20Symphonic%20Orchestra/Samples/Chorus/chorus-male-d%234.wav"
+        },
+        "samples/choir/E4.mp3": {
+          "upstreamPath": "Sonatina Symphonic Orchestra/Samples/Chorus/chorus-male-e4.wav",
+          "upstreamUrl": "https://github.com/peastman/sso/blob/32bbdb169aef636b8216029a2e056424ba7c2abb/Sonatina%20Symphonic%20Orchestra/Samples/Chorus/chorus-male-e4.wav"
+        },
+        "samples/choir/F4.mp3": {
+          "upstreamPath": "Sonatina Symphonic Orchestra/Samples/Chorus/chorus-male-f4.wav",
+          "upstreamUrl": "https://github.com/peastman/sso/blob/32bbdb169aef636b8216029a2e056424ba7c2abb/Sonatina%20Symphonic%20Orchestra/Samples/Chorus/chorus-male-f4.wav"
+        },
+        "samples/choir/F%234.mp3": {
+          "upstreamPath": "Sonatina Symphonic Orchestra/Samples/Chorus/chorus-male-f#4.wav",
+          "upstreamUrl": "https://github.com/peastman/sso/blob/32bbdb169aef636b8216029a2e056424ba7c2abb/Sonatina%20Symphonic%20Orchestra/Samples/Chorus/chorus-male-f%234.wav"
+        },
+        "samples/choir/G4.mp3": {
+          "upstreamPath": "Sonatina Symphonic Orchestra/Samples/Chorus/chorus-female-g4.wav",
+          "upstreamUrl": "https://github.com/peastman/sso/blob/32bbdb169aef636b8216029a2e056424ba7c2abb/Sonatina%20Symphonic%20Orchestra/Samples/Chorus/chorus-female-g4.wav"
+        },
+        "samples/choir/G%234.mp3": {
+          "upstreamPath": "Sonatina Symphonic Orchestra/Samples/Chorus/chorus-female-g#4.wav",
+          "upstreamUrl": "https://github.com/peastman/sso/blob/32bbdb169aef636b8216029a2e056424ba7c2abb/Sonatina%20Symphonic%20Orchestra/Samples/Chorus/chorus-female-g%234.wav"
+        },
+        "samples/choir/A4.mp3": {
+          "upstreamPath": "Sonatina Symphonic Orchestra/Samples/Chorus/chorus-female-a4.wav",
+          "upstreamUrl": "https://github.com/peastman/sso/blob/32bbdb169aef636b8216029a2e056424ba7c2abb/Sonatina%20Symphonic%20Orchestra/Samples/Chorus/chorus-female-a4.wav"
+        },
+        "samples/choir/A%234.mp3": {
+          "upstreamPath": "Sonatina Symphonic Orchestra/Samples/Chorus/chorus-female-a#4.wav",
+          "upstreamUrl": "https://github.com/peastman/sso/blob/32bbdb169aef636b8216029a2e056424ba7c2abb/Sonatina%20Symphonic%20Orchestra/Samples/Chorus/chorus-female-a%234.wav"
+        },
+        "samples/choir/B4.mp3": {
+          "upstreamPath": "Sonatina Symphonic Orchestra/Samples/Chorus/chorus-female-b4.wav",
+          "upstreamUrl": "https://github.com/peastman/sso/blob/32bbdb169aef636b8216029a2e056424ba7c2abb/Sonatina%20Symphonic%20Orchestra/Samples/Chorus/chorus-female-b4.wav"
+        },
+        "samples/choir/C5.mp3": {
+          "upstreamPath": "Sonatina Symphonic Orchestra/Samples/Chorus/chorus-female-c5.wav",
+          "upstreamUrl": "https://github.com/peastman/sso/blob/32bbdb169aef636b8216029a2e056424ba7c2abb/Sonatina%20Symphonic%20Orchestra/Samples/Chorus/chorus-female-c5.wav"
+        },
+        "samples/choir/C%235.mp3": {
+          "upstreamPath": "Sonatina Symphonic Orchestra/Samples/Chorus/chorus-female-c#5.wav",
+          "upstreamUrl": "https://github.com/peastman/sso/blob/32bbdb169aef636b8216029a2e056424ba7c2abb/Sonatina%20Symphonic%20Orchestra/Samples/Chorus/chorus-female-c%235.wav"
+        },
+        "samples/choir/D5.mp3": {
+          "upstreamPath": "Sonatina Symphonic Orchestra/Samples/Chorus/chorus-female-d5.wav",
+          "upstreamUrl": "https://github.com/peastman/sso/blob/32bbdb169aef636b8216029a2e056424ba7c2abb/Sonatina%20Symphonic%20Orchestra/Samples/Chorus/chorus-female-d5.wav"
+        },
+        "samples/choir/D%235.mp3": {
+          "upstreamPath": "Sonatina Symphonic Orchestra/Samples/Chorus/chorus-female-d#5.wav",
+          "upstreamUrl": "https://github.com/peastman/sso/blob/32bbdb169aef636b8216029a2e056424ba7c2abb/Sonatina%20Symphonic%20Orchestra/Samples/Chorus/chorus-female-d%235.wav"
+        },
+        "samples/choir/E5.mp3": {
+          "upstreamPath": "Sonatina Symphonic Orchestra/Samples/Chorus/chorus-female-e5.wav",
+          "upstreamUrl": "https://github.com/peastman/sso/blob/32bbdb169aef636b8216029a2e056424ba7c2abb/Sonatina%20Symphonic%20Orchestra/Samples/Chorus/chorus-female-e5.wav"
+        },
+        "samples/choir/F5.mp3": {
+          "upstreamPath": "Sonatina Symphonic Orchestra/Samples/Chorus/chorus-female-f5.wav",
+          "upstreamUrl": "https://github.com/peastman/sso/blob/32bbdb169aef636b8216029a2e056424ba7c2abb/Sonatina%20Symphonic%20Orchestra/Samples/Chorus/chorus-female-f5.wav"
+        },
+        "samples/choir/F%235.mp3": {
+          "upstreamPath": "Sonatina Symphonic Orchestra/Samples/Chorus/chorus-female-f#5.wav",
+          "upstreamUrl": "https://github.com/peastman/sso/blob/32bbdb169aef636b8216029a2e056424ba7c2abb/Sonatina%20Symphonic%20Orchestra/Samples/Chorus/chorus-female-f%235.wav"
+        },
+        "samples/choir/G5.mp3": {
+          "upstreamPath": "Sonatina Symphonic Orchestra/Samples/Chorus/chorus-female-g5.wav",
+          "upstreamUrl": "https://github.com/peastman/sso/blob/32bbdb169aef636b8216029a2e056424ba7c2abb/Sonatina%20Symphonic%20Orchestra/Samples/Chorus/chorus-female-g5.wav"
+        },
+        "samples/choir/G%235.mp3": {
+          "upstreamPath": "Sonatina Symphonic Orchestra/Samples/Chorus/chorus-female-g#5.wav",
+          "upstreamUrl": "https://github.com/peastman/sso/blob/32bbdb169aef636b8216029a2e056424ba7c2abb/Sonatina%20Symphonic%20Orchestra/Samples/Chorus/chorus-female-g%235.wav"
+        },
+        "samples/choir/A5.mp3": {
+          "upstreamPath": "Sonatina Symphonic Orchestra/Samples/Chorus/chorus-female-a5.wav",
+          "upstreamUrl": "https://github.com/peastman/sso/blob/32bbdb169aef636b8216029a2e056424ba7c2abb/Sonatina%20Symphonic%20Orchestra/Samples/Chorus/chorus-female-a5.wav"
+        },
+        "samples/choir/A%235.mp3": {
+          "upstreamPath": "Sonatina Symphonic Orchestra/Samples/Chorus/chorus-female-a#5.wav",
+          "upstreamUrl": "https://github.com/peastman/sso/blob/32bbdb169aef636b8216029a2e056424ba7c2abb/Sonatina%20Symphonic%20Orchestra/Samples/Chorus/chorus-female-a%235.wav"
+        },
+        "samples/choir/B5.mp3": {
+          "upstreamPath": "Sonatina Symphonic Orchestra/Samples/Chorus/chorus-female-b5.wav",
+          "upstreamUrl": "https://github.com/peastman/sso/blob/32bbdb169aef636b8216029a2e056424ba7c2abb/Sonatina%20Symphonic%20Orchestra/Samples/Chorus/chorus-female-b5.wav"
+        },
+        "samples/choir/C6.mp3": {
+          "upstreamPath": "Sonatina Symphonic Orchestra/Samples/Chorus/chorus-female-c6.wav",
+          "upstreamUrl": "https://github.com/peastman/sso/blob/32bbdb169aef636b8216029a2e056424ba7c2abb/Sonatina%20Symphonic%20Orchestra/Samples/Chorus/chorus-female-c6.wav"
+        }
+      }
+    }
   },
   "oohs": {
     "layers": [
@@ -778,6 +2830,199 @@
       }
     ],
     "attack": 0.35,
-    "release": 1.6
+    "release": 1.6,
+    "provenance": {
+      "source": "Sonatina Symphonic Orchestra",
+      "repository": "https://github.com/peastman/sso",
+      "branch": "master",
+      "commit": "32bbdb169aef636b8216029a2e056424ba7c2abb",
+      "upstreamVersion": "post-v4.0 (master @ 32bbdb169aef)",
+      "license": "CC-Sampling-Plus-1.0 (repo LICENSE; per-file origin unresolved)",
+      "licenseStatus": "unresolved",
+      "attribution": "Sonatina Symphonic Orchestra 1.0 (Mattias Westlund; looped by Signal Experiments)",
+      "verifiedAt": "2026-12-16",
+      "evidence": [
+        {
+          "label": "Repository LICENSE (CC Sampling Plus 1.0)",
+          "url": "https://github.com/peastman/sso/blob/32bbdb169aef636b8216029a2e056424ba7c2abb/LICENSE"
+        },
+        {
+          "label": "Repository README.md",
+          "url": "https://github.com/peastman/sso/blob/32bbdb169aef636b8216029a2e056424ba7c2abb/README.md"
+        }
+      ],
+      "unresolved": "No per-instrument licence or origin file exists in Sonatina Symphonic Orchestra/Samples/Chorus/. The repository README notes that SSO 1.0 combined multiple third-party sources and that original authors and licences are unknown for some legacy soundfonts; the repository-level LICENSE is retired Creative Commons Sampling Plus 1.0, which does not grant unrestricted verbatim redistribution of standalone sample files under CC0.",
+      "files": {
+        "samples/choir/G2.mp3": {
+          "upstreamPath": "Sonatina Symphonic Orchestra/Samples/Chorus/chorus-male-g2.wav",
+          "upstreamUrl": "https://github.com/peastman/sso/blob/32bbdb169aef636b8216029a2e056424ba7c2abb/Sonatina%20Symphonic%20Orchestra/Samples/Chorus/chorus-male-g2.wav"
+        },
+        "samples/choir/G%232.mp3": {
+          "upstreamPath": "Sonatina Symphonic Orchestra/Samples/Chorus/chorus-male-g#2.wav",
+          "upstreamUrl": "https://github.com/peastman/sso/blob/32bbdb169aef636b8216029a2e056424ba7c2abb/Sonatina%20Symphonic%20Orchestra/Samples/Chorus/chorus-male-g%232.wav"
+        },
+        "samples/choir/A2.mp3": {
+          "upstreamPath": "Sonatina Symphonic Orchestra/Samples/Chorus/chorus-male-a2.wav",
+          "upstreamUrl": "https://github.com/peastman/sso/blob/32bbdb169aef636b8216029a2e056424ba7c2abb/Sonatina%20Symphonic%20Orchestra/Samples/Chorus/chorus-male-a2.wav"
+        },
+        "samples/choir/A%232.mp3": {
+          "upstreamPath": "Sonatina Symphonic Orchestra/Samples/Chorus/chorus-male-a#2.wav",
+          "upstreamUrl": "https://github.com/peastman/sso/blob/32bbdb169aef636b8216029a2e056424ba7c2abb/Sonatina%20Symphonic%20Orchestra/Samples/Chorus/chorus-male-a%232.wav"
+        },
+        "samples/choir/B2.mp3": {
+          "upstreamPath": "Sonatina Symphonic Orchestra/Samples/Chorus/chorus-male-b2.wav",
+          "upstreamUrl": "https://github.com/peastman/sso/blob/32bbdb169aef636b8216029a2e056424ba7c2abb/Sonatina%20Symphonic%20Orchestra/Samples/Chorus/chorus-male-b2.wav"
+        },
+        "samples/choir/C3.mp3": {
+          "upstreamPath": "Sonatina Symphonic Orchestra/Samples/Chorus/chorus-male-c3.wav",
+          "upstreamUrl": "https://github.com/peastman/sso/blob/32bbdb169aef636b8216029a2e056424ba7c2abb/Sonatina%20Symphonic%20Orchestra/Samples/Chorus/chorus-male-c3.wav"
+        },
+        "samples/choir/C%233.mp3": {
+          "upstreamPath": "Sonatina Symphonic Orchestra/Samples/Chorus/chorus-male-c#3.wav",
+          "upstreamUrl": "https://github.com/peastman/sso/blob/32bbdb169aef636b8216029a2e056424ba7c2abb/Sonatina%20Symphonic%20Orchestra/Samples/Chorus/chorus-male-c%233.wav"
+        },
+        "samples/choir/D3.mp3": {
+          "upstreamPath": "Sonatina Symphonic Orchestra/Samples/Chorus/chorus-male-d3.wav",
+          "upstreamUrl": "https://github.com/peastman/sso/blob/32bbdb169aef636b8216029a2e056424ba7c2abb/Sonatina%20Symphonic%20Orchestra/Samples/Chorus/chorus-male-d3.wav"
+        },
+        "samples/choir/D%233.mp3": {
+          "upstreamPath": "Sonatina Symphonic Orchestra/Samples/Chorus/chorus-male-d#3.wav",
+          "upstreamUrl": "https://github.com/peastman/sso/blob/32bbdb169aef636b8216029a2e056424ba7c2abb/Sonatina%20Symphonic%20Orchestra/Samples/Chorus/chorus-male-d%233.wav"
+        },
+        "samples/choir/E3.mp3": {
+          "upstreamPath": "Sonatina Symphonic Orchestra/Samples/Chorus/chorus-male-e3.wav",
+          "upstreamUrl": "https://github.com/peastman/sso/blob/32bbdb169aef636b8216029a2e056424ba7c2abb/Sonatina%20Symphonic%20Orchestra/Samples/Chorus/chorus-male-e3.wav"
+        },
+        "samples/choir/F3.mp3": {
+          "upstreamPath": "Sonatina Symphonic Orchestra/Samples/Chorus/chorus-male-f3.wav",
+          "upstreamUrl": "https://github.com/peastman/sso/blob/32bbdb169aef636b8216029a2e056424ba7c2abb/Sonatina%20Symphonic%20Orchestra/Samples/Chorus/chorus-male-f3.wav"
+        },
+        "samples/choir/F%233.mp3": {
+          "upstreamPath": "Sonatina Symphonic Orchestra/Samples/Chorus/chorus-male-f#3.wav",
+          "upstreamUrl": "https://github.com/peastman/sso/blob/32bbdb169aef636b8216029a2e056424ba7c2abb/Sonatina%20Symphonic%20Orchestra/Samples/Chorus/chorus-male-f%233.wav"
+        },
+        "samples/choir/G3.mp3": {
+          "upstreamPath": "Sonatina Symphonic Orchestra/Samples/Chorus/chorus-male-g3.wav",
+          "upstreamUrl": "https://github.com/peastman/sso/blob/32bbdb169aef636b8216029a2e056424ba7c2abb/Sonatina%20Symphonic%20Orchestra/Samples/Chorus/chorus-male-g3.wav"
+        },
+        "samples/choir/G%233.mp3": {
+          "upstreamPath": "Sonatina Symphonic Orchestra/Samples/Chorus/chorus-male-g#3.wav",
+          "upstreamUrl": "https://github.com/peastman/sso/blob/32bbdb169aef636b8216029a2e056424ba7c2abb/Sonatina%20Symphonic%20Orchestra/Samples/Chorus/chorus-male-g%233.wav"
+        },
+        "samples/choir/A3.mp3": {
+          "upstreamPath": "Sonatina Symphonic Orchestra/Samples/Chorus/chorus-male-a3.wav",
+          "upstreamUrl": "https://github.com/peastman/sso/blob/32bbdb169aef636b8216029a2e056424ba7c2abb/Sonatina%20Symphonic%20Orchestra/Samples/Chorus/chorus-male-a3.wav"
+        },
+        "samples/choir/A%233.mp3": {
+          "upstreamPath": "Sonatina Symphonic Orchestra/Samples/Chorus/chorus-male-a#3.wav",
+          "upstreamUrl": "https://github.com/peastman/sso/blob/32bbdb169aef636b8216029a2e056424ba7c2abb/Sonatina%20Symphonic%20Orchestra/Samples/Chorus/chorus-male-a%233.wav"
+        },
+        "samples/choir/B3.mp3": {
+          "upstreamPath": "Sonatina Symphonic Orchestra/Samples/Chorus/chorus-male-b3.wav",
+          "upstreamUrl": "https://github.com/peastman/sso/blob/32bbdb169aef636b8216029a2e056424ba7c2abb/Sonatina%20Symphonic%20Orchestra/Samples/Chorus/chorus-male-b3.wav"
+        },
+        "samples/choir/C4.mp3": {
+          "upstreamPath": "Sonatina Symphonic Orchestra/Samples/Chorus/chorus-male-c4.wav",
+          "upstreamUrl": "https://github.com/peastman/sso/blob/32bbdb169aef636b8216029a2e056424ba7c2abb/Sonatina%20Symphonic%20Orchestra/Samples/Chorus/chorus-male-c4.wav"
+        },
+        "samples/choir/C%234.mp3": {
+          "upstreamPath": "Sonatina Symphonic Orchestra/Samples/Chorus/chorus-male-c#4.wav",
+          "upstreamUrl": "https://github.com/peastman/sso/blob/32bbdb169aef636b8216029a2e056424ba7c2abb/Sonatina%20Symphonic%20Orchestra/Samples/Chorus/chorus-male-c%234.wav"
+        },
+        "samples/choir/D4.mp3": {
+          "upstreamPath": "Sonatina Symphonic Orchestra/Samples/Chorus/chorus-male-d4.wav",
+          "upstreamUrl": "https://github.com/peastman/sso/blob/32bbdb169aef636b8216029a2e056424ba7c2abb/Sonatina%20Symphonic%20Orchestra/Samples/Chorus/chorus-male-d4.wav"
+        },
+        "samples/choir/D%234.mp3": {
+          "upstreamPath": "Sonatina Symphonic Orchestra/Samples/Chorus/chorus-male-d#4.wav",
+          "upstreamUrl": "https://github.com/peastman/sso/blob/32bbdb169aef636b8216029a2e056424ba7c2abb/Sonatina%20Symphonic%20Orchestra/Samples/Chorus/chorus-male-d%234.wav"
+        },
+        "samples/choir/E4.mp3": {
+          "upstreamPath": "Sonatina Symphonic Orchestra/Samples/Chorus/chorus-male-e4.wav",
+          "upstreamUrl": "https://github.com/peastman/sso/blob/32bbdb169aef636b8216029a2e056424ba7c2abb/Sonatina%20Symphonic%20Orchestra/Samples/Chorus/chorus-male-e4.wav"
+        },
+        "samples/choir/F4.mp3": {
+          "upstreamPath": "Sonatina Symphonic Orchestra/Samples/Chorus/chorus-male-f4.wav",
+          "upstreamUrl": "https://github.com/peastman/sso/blob/32bbdb169aef636b8216029a2e056424ba7c2abb/Sonatina%20Symphonic%20Orchestra/Samples/Chorus/chorus-male-f4.wav"
+        },
+        "samples/choir/F%234.mp3": {
+          "upstreamPath": "Sonatina Symphonic Orchestra/Samples/Chorus/chorus-male-f#4.wav",
+          "upstreamUrl": "https://github.com/peastman/sso/blob/32bbdb169aef636b8216029a2e056424ba7c2abb/Sonatina%20Symphonic%20Orchestra/Samples/Chorus/chorus-male-f%234.wav"
+        },
+        "samples/choir/G4.mp3": {
+          "upstreamPath": "Sonatina Symphonic Orchestra/Samples/Chorus/chorus-female-g4.wav",
+          "upstreamUrl": "https://github.com/peastman/sso/blob/32bbdb169aef636b8216029a2e056424ba7c2abb/Sonatina%20Symphonic%20Orchestra/Samples/Chorus/chorus-female-g4.wav"
+        },
+        "samples/choir/G%234.mp3": {
+          "upstreamPath": "Sonatina Symphonic Orchestra/Samples/Chorus/chorus-female-g#4.wav",
+          "upstreamUrl": "https://github.com/peastman/sso/blob/32bbdb169aef636b8216029a2e056424ba7c2abb/Sonatina%20Symphonic%20Orchestra/Samples/Chorus/chorus-female-g%234.wav"
+        },
+        "samples/choir/A4.mp3": {
+          "upstreamPath": "Sonatina Symphonic Orchestra/Samples/Chorus/chorus-female-a4.wav",
+          "upstreamUrl": "https://github.com/peastman/sso/blob/32bbdb169aef636b8216029a2e056424ba7c2abb/Sonatina%20Symphonic%20Orchestra/Samples/Chorus/chorus-female-a4.wav"
+        },
+        "samples/choir/A%234.mp3": {
+          "upstreamPath": "Sonatina Symphonic Orchestra/Samples/Chorus/chorus-female-a#4.wav",
+          "upstreamUrl": "https://github.com/peastman/sso/blob/32bbdb169aef636b8216029a2e056424ba7c2abb/Sonatina%20Symphonic%20Orchestra/Samples/Chorus/chorus-female-a%234.wav"
+        },
+        "samples/choir/B4.mp3": {
+          "upstreamPath": "Sonatina Symphonic Orchestra/Samples/Chorus/chorus-female-b4.wav",
+          "upstreamUrl": "https://github.com/peastman/sso/blob/32bbdb169aef636b8216029a2e056424ba7c2abb/Sonatina%20Symphonic%20Orchestra/Samples/Chorus/chorus-female-b4.wav"
+        },
+        "samples/choir/C5.mp3": {
+          "upstreamPath": "Sonatina Symphonic Orchestra/Samples/Chorus/chorus-female-c5.wav",
+          "upstreamUrl": "https://github.com/peastman/sso/blob/32bbdb169aef636b8216029a2e056424ba7c2abb/Sonatina%20Symphonic%20Orchestra/Samples/Chorus/chorus-female-c5.wav"
+        },
+        "samples/choir/C%235.mp3": {
+          "upstreamPath": "Sonatina Symphonic Orchestra/Samples/Chorus/chorus-female-c#5.wav",
+          "upstreamUrl": "https://github.com/peastman/sso/blob/32bbdb169aef636b8216029a2e056424ba7c2abb/Sonatina%20Symphonic%20Orchestra/Samples/Chorus/chorus-female-c%235.wav"
+        },
+        "samples/choir/D5.mp3": {
+          "upstreamPath": "Sonatina Symphonic Orchestra/Samples/Chorus/chorus-female-d5.wav",
+          "upstreamUrl": "https://github.com/peastman/sso/blob/32bbdb169aef636b8216029a2e056424ba7c2abb/Sonatina%20Symphonic%20Orchestra/Samples/Chorus/chorus-female-d5.wav"
+        },
+        "samples/choir/D%235.mp3": {
+          "upstreamPath": "Sonatina Symphonic Orchestra/Samples/Chorus/chorus-female-d#5.wav",
+          "upstreamUrl": "https://github.com/peastman/sso/blob/32bbdb169aef636b8216029a2e056424ba7c2abb/Sonatina%20Symphonic%20Orchestra/Samples/Chorus/chorus-female-d%235.wav"
+        },
+        "samples/choir/E5.mp3": {
+          "upstreamPath": "Sonatina Symphonic Orchestra/Samples/Chorus/chorus-female-e5.wav",
+          "upstreamUrl": "https://github.com/peastman/sso/blob/32bbdb169aef636b8216029a2e056424ba7c2abb/Sonatina%20Symphonic%20Orchestra/Samples/Chorus/chorus-female-e5.wav"
+        },
+        "samples/choir/F5.mp3": {
+          "upstreamPath": "Sonatina Symphonic Orchestra/Samples/Chorus/chorus-female-f5.wav",
+          "upstreamUrl": "https://github.com/peastman/sso/blob/32bbdb169aef636b8216029a2e056424ba7c2abb/Sonatina%20Symphonic%20Orchestra/Samples/Chorus/chorus-female-f5.wav"
+        },
+        "samples/choir/F%235.mp3": {
+          "upstreamPath": "Sonatina Symphonic Orchestra/Samples/Chorus/chorus-female-f#5.wav",
+          "upstreamUrl": "https://github.com/peastman/sso/blob/32bbdb169aef636b8216029a2e056424ba7c2abb/Sonatina%20Symphonic%20Orchestra/Samples/Chorus/chorus-female-f%235.wav"
+        },
+        "samples/choir/G5.mp3": {
+          "upstreamPath": "Sonatina Symphonic Orchestra/Samples/Chorus/chorus-female-g5.wav",
+          "upstreamUrl": "https://github.com/peastman/sso/blob/32bbdb169aef636b8216029a2e056424ba7c2abb/Sonatina%20Symphonic%20Orchestra/Samples/Chorus/chorus-female-g5.wav"
+        },
+        "samples/choir/G%235.mp3": {
+          "upstreamPath": "Sonatina Symphonic Orchestra/Samples/Chorus/chorus-female-g#5.wav",
+          "upstreamUrl": "https://github.com/peastman/sso/blob/32bbdb169aef636b8216029a2e056424ba7c2abb/Sonatina%20Symphonic%20Orchestra/Samples/Chorus/chorus-female-g%235.wav"
+        },
+        "samples/choir/A5.mp3": {
+          "upstreamPath": "Sonatina Symphonic Orchestra/Samples/Chorus/chorus-female-a5.wav",
+          "upstreamUrl": "https://github.com/peastman/sso/blob/32bbdb169aef636b8216029a2e056424ba7c2abb/Sonatina%20Symphonic%20Orchestra/Samples/Chorus/chorus-female-a5.wav"
+        },
+        "samples/choir/A%235.mp3": {
+          "upstreamPath": "Sonatina Symphonic Orchestra/Samples/Chorus/chorus-female-a#5.wav",
+          "upstreamUrl": "https://github.com/peastman/sso/blob/32bbdb169aef636b8216029a2e056424ba7c2abb/Sonatina%20Symphonic%20Orchestra/Samples/Chorus/chorus-female-a%235.wav"
+        },
+        "samples/choir/B5.mp3": {
+          "upstreamPath": "Sonatina Symphonic Orchestra/Samples/Chorus/chorus-female-b5.wav",
+          "upstreamUrl": "https://github.com/peastman/sso/blob/32bbdb169aef636b8216029a2e056424ba7c2abb/Sonatina%20Symphonic%20Orchestra/Samples/Chorus/chorus-female-b5.wav"
+        },
+        "samples/choir/C6.mp3": {
+          "upstreamPath": "Sonatina Symphonic Orchestra/Samples/Chorus/chorus-female-c6.wav",
+          "upstreamUrl": "https://github.com/peastman/sso/blob/32bbdb169aef636b8216029a2e056424ba7c2abb/Sonatina%20Symphonic%20Orchestra/Samples/Chorus/chorus-female-c6.wav"
+        }
+      },
+      "sharedWith": "choir"
+    }
   }
 }

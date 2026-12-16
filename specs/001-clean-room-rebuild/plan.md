@@ -1,6 +1,6 @@
 # Implementation Plan: Clean-room rebuild
 
-**Spec**: [spec.md](spec.md) · **Status**: Accepted rebuild approach; implementation framework and page structure remain open.
+**Spec**: [spec.md](spec.md) · **Evidence**: [evidence.md](evidence.md) · **Status**: Accepted rebuild approach; implementation framework and page structure remain open.
 
 ## Summary
 

@@ -7,6 +7,7 @@ const guardedDirectories = [
   ".github/scripts/architecture-guard",
   ".github/scripts/architecture-docs",
   ".github/scripts/versions-manifest",
+  ".github/scripts/spec-evidence",
   ".specify/",
   "docs/architecture/",
   "docs/principles/",

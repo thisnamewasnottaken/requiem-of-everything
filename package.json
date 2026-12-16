@@ -21,6 +21,8 @@
     "versions:check": "node .github/scripts/versions-manifest.mjs --check && node --test .github/scripts/versions-manifest.test.mjs",
     "versions:check:dist": "node .github/scripts/versions-manifest.mjs --check-dist",
     "pages:check": "node --test .github/scripts/pages-dist.test.mjs && node .github/scripts/pages-dist.mjs",
+    "spec:evidence": "node .github/scripts/spec-evidence.mjs",
+    "spec:check": "node --test .github/scripts/spec-evidence.test.mjs && npm run spec:evidence",
     "type-check": "tsc --noEmit",
     "i18n:check": "node ./.github/skills/i18n-completeness/scripts/check-and-fill.mjs --check",
     "i18n:strict": "node ./.github/skills/i18n-completeness/scripts/check-and-fill.mjs --check --strict",
