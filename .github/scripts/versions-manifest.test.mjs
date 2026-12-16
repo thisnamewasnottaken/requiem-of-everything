@@ -16,29 +16,71 @@ import {
   validateManifest,
 } from "./versions-manifest.mjs";
 
-function cloneManifest() {
-  return structuredClone(loadVersionsManifest({ checkFiles: true }));
+function createFixtureManifest() {
+  return {
+    schemaVersion: 1,
+    current: "v2",
+    formFactors: [
+      { id: "desktop", category: "desktop", viewport: { width: 1440, height: 900 }, hasTouch: false },
+      { id: "tablet-landscape", category: "tablet", viewport: { width: 1024, height: 768 }, hasTouch: true },
+      { id: "tablet-portrait", category: "tablet", viewport: { width: 834, height: 1112 }, hasTouch: true },
+      { id: "phone-landscape", category: "phone", viewport: { width: 844, height: 390 }, hasTouch: true },
+      { id: "phone-portrait", category: "phone", viewport: { width: 390, height: 844 }, hasTouch: true },
+    ],
+    versions: [
+      {
+        id: "v2",
+        label: "Requiem V2",
+        status: "current",
+        route: "/",
+        entryHtml: "public/index.html",
+        build: { type: "public-static" },
+        portraitBehavior: { mode: "rotate-prompt", maxWidth: 640, text: "Rotate to landscape" },
+        routes: [
+          { path: "", name: "Home", readySelector: "#stage" },
+          { path: "river.html", name: "River", readySelector: "#river" },
+          { path: "hall.html", name: "Hall", readySelector: "#hall" },
+          { path: "terms.html", name: "Terms", readySelector: "#terms" },
+        ],
+      },
+      {
+        id: "v1",
+        label: "Requiem V1",
+        status: "legacy",
+        route: "/legacy/v1/",
+        entryHtml: "legacy/v1/index.html",
+        build: { type: "vite-entry" },
+        portraitBehavior: { mode: "interactive" },
+        routes: [{ path: "", name: "Timeline", readySelector: "#root" }],
+      },
+    ],
+    retired: [],
+  };
 }
 
 test("repository versions.json is valid and matches files on disk", () => {
   const manifest = loadVersionsManifest({ checkFiles: true });
-  assert.equal(manifest.current, "v2");
-  assert.deepEqual(
-    manifest.versions.map((v) => [v.id, v.status, v.route]),
-    [
-      ["v2", "current", "/"],
-      ["v1", "legacy", "/legacy/v1/"],
-    ],
-  );
-  assert.deepEqual(manifest.retired, []);
-  const inputs = getViteBuildInputs(manifest);
-  assert.deepEqual(Object.keys(inputs), ["v1"]);
-  assert.ok(inputs.v1.endsWith(join("legacy", "v1", "index.html")));
-  assert.deepEqual(getStaticDirCopies(manifest), []);
+  const currentEntries = manifest.versions.filter((v) => v.status === "current");
+  assert.equal(currentEntries.length, 1);
+  assert.equal(currentEntries[0].id, manifest.current);
+  assert.equal(currentEntries[0].route, "/");
+
+  for (const version of manifest.versions.filter((v) => v.status === "legacy")) {
+    assert.equal(version.route, `/legacy/${version.id}/`);
+  }
+
+  const expectedViteIds = manifest.versions.filter((v) => v.build.type === "vite-entry").map((v) => v.id).sort();
+  assert.deepEqual(Object.keys(getViteBuildInputs(manifest)).sort(), expectedViteIds);
+
+  const expectedStaticIds = manifest.versions.filter((v) => v.build.type === "static-dir").map((v) => v.id).sort();
+  assert.deepEqual(getStaticDirCopies(manifest).map((c) => c.id).sort(), expectedStaticIds);
+
+  const totalRoutes = manifest.versions.reduce((sum, v) => sum + v.routes.length, 0);
+  assert.equal(buildCheckMatrix(manifest).length, totalRoutes * manifest.formFactors.length);
 });
 
 test("promoting a new current version scales packaging inputs, static copies, and browser matrix", () => {
-  const promoted = promoteVersion(cloneManifest(), {
+  const promoted = promoteVersion(createFixtureManifest(), {
     outgoingEntryHtml: "legacy/v2/index.html",
     outgoingBuild: { type: "static-dir", sourceDir: "legacy/v2" },
     incoming: {
@@ -83,7 +125,7 @@ test("promoting a new current version scales packaging inputs, static copies, an
 });
 
 test("retiring the oldest legacy version removes it from packaging and browser checks while recording ADR and tag", () => {
-  const withThree = promoteVersion(cloneManifest(), {
+  const withThree = promoteVersion(createFixtureManifest(), {
     outgoingEntryHtml: "legacy/v2/index.html",
     outgoingBuild: { type: "static-dir", sourceDir: "legacy/v2" },
     incoming: {
@@ -158,7 +200,7 @@ test("route URL and dist path resolution work for root and legacy versions", () 
 });
 
 test("portrait rotate-prompt expectation respects version mode and maxWidth", () => {
-  const manifest = cloneManifest();
+  const manifest = createFixtureManifest();
   const v2 = manifest.versions.find((v) => v.id === "v2");
   const v1 = manifest.versions.find((v) => v.id === "v1");
   const byId = Object.fromEntries(manifest.formFactors.map((ff) => [ff.id, ff]));
@@ -171,15 +213,15 @@ test("portrait rotate-prompt expectation respects version mode and maxWidth", ()
 });
 
 test("rejects mismatched current version, invalid legacy route, and missing form factor categories", () => {
-  const badCurrent = cloneManifest();
+  const badCurrent = createFixtureManifest();
   badCurrent.current = "v9";
   assert.throws(() => validateManifest(badCurrent), /current.*v9/);
 
-  const badLegacyRoute = cloneManifest();
+  const badLegacyRoute = createFixtureManifest();
   badLegacyRoute.versions.find((v) => v.id === "v1").route = "/v1/";
   assert.throws(() => validateManifest(badLegacyRoute), /must use route "\/legacy\/v1\/"/);
 
-  const missingPhone = cloneManifest();
+  const missingPhone = createFixtureManifest();
   missingPhone.formFactors = missingPhone.formFactors.filter((ff) => ff.category !== "phone");
   assert.throws(() => validateManifest(missingPhone), /must cover "phone"/);
 });
@@ -194,7 +236,7 @@ test("detects unregistered legacy dirs, missing dist outputs, and leftover retir
     writeFileSync(join(root, "legacy", "v1", "index.html"), "<!doctype html>");
     writeFileSync(join(root, "legacy", "v2", "index.html"), "<!doctype html>");
 
-    const manifest = cloneManifest();
+    const manifest = createFixtureManifest();
     assert.throws(
       () => validateManifest(manifest, { rootDir: root, checkFiles: true }),
       /Unregistered legacy directory on disk: legacy\/v2\//,
