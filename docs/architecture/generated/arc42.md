@@ -490,6 +490,7 @@ See the [decision index](../../adr/README.md) for the review process and histori
 - [ADR-0014: Separate rebuild requirements from historical references](../../adr/0014-separate-rebuild-requirements-from-historical-references.md) — Accepted (documentation disposition; no runtime or scope change).
 - [ADR-0015: Complete the owner interview and freeze the rebuild baseline](../../adr/0015-complete-the-owner-interview.md) — Accepted (audience, input pack, compatibility, platform, localization, performance, review evidence, editorial ambiguity, evidence display, corpus scaling and non-goals).
 - [ADR-0017: Limit GitHub Pages published files to runtime site assets](../../adr/0017-limit-pages-published-files.md) — Proposed (allowlist runtime `public/` assets copied into `dist/` and verify before Pages upload).
+- [ADR-0018: Map spec scenarios to verification evidence](../../adr/0018-map-spec-scenarios-to-evidence.md) — Proposed (Spec Kit `evidence.md` mapping and CI validator; no runtime or deployment boundary change).
 
 ## 10. Quality requirements
 

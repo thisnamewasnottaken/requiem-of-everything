@@ -18,6 +18,7 @@ Use [Markdown Architectural Decision Records (MADR)](https://adr.github.io/madr/
 - [ADR-0014: Separate rebuild requirements from historical references](0014-separate-rebuild-requirements-from-historical-references.md) — Accepted (documentation disposition; no runtime or scope change).
 - [ADR-0015: Complete the owner interview and freeze the rebuild baseline](0015-complete-the-owner-interview.md) — Accepted (audience, input pack, compatibility, platform, localization, performance, review evidence, editorial ambiguity, evidence display, corpus scaling and non-goals).
 - [ADR-0017: Limit GitHub Pages published files to runtime site assets](0017-limit-pages-published-files.md) — Proposed (allowlist runtime `public/` assets copied into `dist/` and verify before Pages upload).
+- [ADR-0018: Map spec scenarios to verification evidence](0018-map-spec-scenarios-to-evidence.md) — Proposed (Spec Kit `evidence.md` mapping and CI validator; no runtime or deployment boundary change).
 - [ADR-001 through ADR-007](../history/v1-architecture.md#2-key-architecture-decisions) — Historical V1 decisions; their original IDs are unchanged. None constitutes a mandate for future rebuilds.
 
 ## Make a decision

@@ -162,6 +162,7 @@ if [[ -d "$CONTRACTS_DIR" ]] && [[ -n "$(ls -A "$CONTRACTS_DIR" 2>/dev/null)" ]]
 fi
 
 [[ -f "$QUICKSTART" ]] && docs+=("quickstart.md")
+[[ -f "$FEATURE_DIR/evidence.md" ]] && docs+=("evidence.md")
 
 # Include tasks.md if requested and it exists
 if $INCLUDE_TASKS && [[ -f "$TASKS" ]]; then
@@ -223,6 +224,7 @@ else
     check_file "$DATA_MODEL" "data-model.md"
     check_dir "$CONTRACTS_DIR" "contracts/"
     check_file "$QUICKSTART" "quickstart.md"
+    check_file "$FEATURE_DIR/evidence.md" "evidence.md"
 
     if $INCLUDE_TASKS; then
         check_file "$TASKS" "tasks.md"

@@ -6,6 +6,7 @@ const outcomePlaceholder = "Record the choice and rationale, or explain the expl
 const guardedDirectories = [
   ".github/scripts/architecture-guard",
   ".github/scripts/architecture-docs",
+  ".github/scripts/spec-evidence",
   ".specify/",
   "docs/architecture/",
   "docs/principles/",
