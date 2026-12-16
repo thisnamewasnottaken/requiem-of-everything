@@ -69,7 +69,7 @@ When adding composers/compositions/events to `src/data/*.json`, match the existi
 
 When adding new data sets, or entries to existing sets remember to add translation entries for any user-facing fields (names, bios, descriptions) in the appropriate i18n JSON files (e.g. `public/locales/{lng}/{namespace}.json`).
 
-The V1 and V2 catalogs share composer and work IDs but remain separately bundled. See [ADR-0020](../adr/0020-expand-the-bundled-requiem-and-irish-corpus.md) for the corpus expansion and its disposition: a work can be listed without a Spotify mapping or media asset.
+The V1 and V2 catalogs share composer and work IDs but remain separately bundled. See [ADR-0021](../adr/0021-expand-the-bundled-requiem-and-irish-corpus.md) for the corpus expansion and its disposition: a work can be listed without a Spotify mapping or media asset.
 
 ## Localisation / i18n
 

@@ -32,6 +32,7 @@ V2 is a static HTML/CSS/JavaScript experience served at the application root (on
 - Home keeps the 16 most recent votives. With sound on, each one plays a choir and bell note from the current chord, higher when placed higher and panned by its horizontal position. The CSS fallback hall draws no votives, and no votive is lit while the portrait rotate overlay is showing.
 
 ## Lexicon connections
+- The WebGL haze drifts when motion is allowed. With reduced motion, it keeps a static frame and redraws only at initialization, after viewport or display density changes, and after WebGL context restoration.
 - The selected term's direct connections can be hovered, clicked, long-pressed, or keyboard-focused to reveal a translated **Follow** button. Following opens the connected term; a double-click on the line skips the button. **Back** returns to the term from which the link was followed.
 - Direct neighbors draw closer to the focused term without losing their perspective scale or depth order. Deselecting restores the layout. Reduced motion disables the camera and pull-in transitions.
 
@@ -48,6 +49,8 @@ V2 is a static HTML/CSS/JavaScript experience served at the application root (on
 - In Firefox (detected by `'mozInnerScreenX' in window`), `common/canvas.js` (`ROE_CANVAS`) makes Home, River, Hall and Lexicon request `powerPreference: 'low-power'` for WebGL and `willReadFrequently: true` for 2D canvases. On hybrid-GPU laptops, Firefox can otherwise draw a canvas on one GPU and composite it on the other, which shows black. 2D drawing in Firefox therefore runs on the CPU. Other browsers get empty options.
 
 ## Data and translations
+
+See [ADR-0021](../../adr/0021-expand-the-bundled-requiem-and-irish-corpus.md) for the Requiem and Irish corpus disposition.
 - `common/data.js` exposes `ROE_DATA`; `common/lives.js`, `instrument-extra.js`, `instrument-eras.js`, `hall-layout.js`, `terms-base.js` and `terms.js` add v2-specific content. River keeps the English `nationalityKey` for geography; localized `nationality` is display-only.
 - `common/i18n.js` resolves `?lang=`, then the shared `i18nextLng` localStorage key, then browser languages, falling back to en-GB. A recognized query language is saved so it carries over to pages linked without the query.
 - For af-ZA, es-ES, fr-FR and pl-PL, edit `locales-src/<lang>/*.json`, then run `node public/tools/build-locales.mjs` from the repo root to regenerate `common/locales/<lang>.js`. The build script does not generate an en-GB bundle; English runtime defaults come from the pages and shared scripts.
