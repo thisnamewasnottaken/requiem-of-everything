@@ -54,6 +54,9 @@ jobs:
       - name: Verify built version routes
         run: npm run versions:check:dist
 
+      - name: Verify Pages artifact
+        run: npm run pages:check
+
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:

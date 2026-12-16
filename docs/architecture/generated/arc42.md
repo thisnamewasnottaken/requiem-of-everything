@@ -296,7 +296,7 @@ flowchart TD
 
 ## 7. Deployment view
 
-- [Vite](../../../vite.config.ts) copies V2 from `public/` and bundles the [V1 entry](../../../legacy/v1/index.html) and `src/`. The [Pages workflow](../../../.github/workflows/deploy.yml) publishes one `dist/` artifact; no server routing, database or inference service is deployed.
+- [Vite](../../../vite.config.ts) copies only allowlisted runtime site assets from `public/` (leaving `public/tools/`, `public/locales-src/`, and `public/icons/` in the repository only) and bundles the [V1 entry](../../../legacy/v1/index.html) and `src/`. The [Pages workflow](../../../.github/workflows/deploy.yml) verifies (`npm run pages:check`) and publishes one `dist/` artifact; no server routing, database or inference service is deployed.
 - `VITE_BASE_PATH` supplies the deployment prefix (default `/`). V2 uses relative links/assets. Its historical `/v2/` pages redirect to current routes while retaining query and fragment. `/legacy/v1/` is an edition, not an alias. The next rebuild moves V2 to `/legacy/v2/` before promotion; retire the oldest edition only through an ADR and preserve its tagged source.
 - Bundled audio is served as static media from [`public/samples/`](../../../public/samples/); the [sample builder](../../../public/tools/build-hall-samples.py) records source selection, and the site credits distinguish separately licensed assets. Fonts and soundfont fallback assets are hosted by third parties; Spotify embeds use Spotify’s origin, not the Pages artifact. See [build and deployment notes](../README.md#build-deployment-and-runtime-boundaries) and [media policy](../../adr/0005-gate-modern-descendant-media-on-reuse-rights.md).
 
@@ -490,6 +490,7 @@ See the [decision index](../../adr/README.md) for the review process and histori
 - [ADR-0014: Separate rebuild requirements from historical references](../../adr/0014-separate-rebuild-requirements-from-historical-references.md) — Accepted (documentation disposition; no runtime or scope change).
 - [ADR-0015: Complete the owner interview and freeze the rebuild baseline](../../adr/0015-complete-the-owner-interview.md) — Accepted (audience, input pack, compatibility, platform, localization, performance, review evidence, editorial ambiguity, evidence display, corpus scaling and non-goals).
 - [ADR-0016: Drive packaging, retirement, and PR browser checks from a version manifest](../../adr/0016-drive-build-and-browser-checks-from-version-manifest.md) — Proposed (single edition manifest for Vite packaging, Pages checks, ADR-backed retirement, and cross-form-factor PR browser checks).
+- [ADR-0017: Limit GitHub Pages published files to runtime site assets](../../adr/0017-limit-pages-published-files.md) — Proposed (allowlist runtime `public/` assets copied into `dist/` and verify before Pages upload).
 
 ## 10. Quality requirements
 
