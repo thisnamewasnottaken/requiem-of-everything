@@ -44,7 +44,16 @@ For visual maintenance of the current edition, consult the [V2 design input pack
 
 For changes to system boundaries, runtime dependencies, deployment, data ownership, or other architectural decisions, add or update a [numbered ADR](docs/adr/README.md), update the [design and CALM model](docs/architecture/README.md) as applicable, and link the record in your PR. Do this even when the changed code is outside the paths checked automatically.
 
-After changing the CALM model, Docify templates, ADR summaries, or a dataset used by the schema inventory, run `npm run architecture:generate` and commit the resulting changes, including the generated block in `DATA_SCHEMA.md` when it changes. The PR check rejects stale output and requires a substantive numbered ADR addition or update for changes to the constitution, rebuild package, Spec Kit scaffolding, shared agent instructions, model or design, dependency manifests, application entry and build/deployment boundaries, shared V2 runtime code and generators (not generated locale bundles), V1 data access, state, i18n or services, or the architecture workflow and its guard, documentation generator, and spec evidence validator. It also covers adding/removing top-level V2 HTML routes and deleting decision records. A guarded change with no architecture impact still needs a recorded disposition in an ADR; there is no label or PR-text bypass. Reviewers confirm the disposition is justified and the model and specs remain accurate. The repository administrator can make the **Architecture check** required; the workflow alone does not configure GitHub rulesets.
+After changing the CALM model, Docify templates, ADR summaries, or a dataset used by the schema inventory, run `npm run architecture:generate` and commit the resulting changes, including the generated block in `DATA_SCHEMA.md` when it changes. The PR check rejects stale output independently of the ADR guard.
+
+The [path-based ADR guard](.github/scripts/architecture-guard.mjs) requires a substantive numbered ADR addition or update for:
+
+- Changes to the constitution or the CALM topology.
+- Changes to `package.json` (direct dependencies and build commands), Vite configuration, the edition manifest or its implementation, or the GitHub Pages deploy workflow or artifact packaging and verification script. The product must still deploy as static files on GitHub Pages, without an operated server ([ADR-0006](docs/adr/0006-require-static-delivery-on-github-pages.md)).
+- Changes to the `/v2/` redirect HTML or redirect script, or changes to the set or file type of HTML routes at the V2 root or under a numbered legacy edition.
+- Deletion of a numbered ADR.
+
+Routine changes to application code, content, translations, lockfile-only updates, specs, generated documentation, or review tooling do not trigger the guard by themselves. The guard checks paths, not the meaning of a diff: reviewers still check for architecture changes outside those paths and review the reasoning of any record. There is no label or PR-text bypass. The repository administrator can make the **Architecture check** required; the workflow alone does not configure GitHub rulesets.
 
 ## Verify before opening a PR
 
