@@ -73,15 +73,26 @@ const CL={tempo:[t('lexicon.group.tempo'),'#ffcf8a'],dyn:[t('lexicon.group.dyn')
 const CK=Object.keys(CL);
 const TERMS=[...window.ROE_TERMS_BASE.map(b=>{const m=Object.hasOwn(window.ROE_TERMS_MAP,b.id)?window.ROE_TERMS_MAP[b.id]:['genre',null]; return {id:b.id,term:b.term,c:m[0],lit:'',short:b.shortDefinition,long:b.longDefinition,demo:m[1],hall:m[2],examples:b.exampleCompositionIds||[],eras:b.eraOrigin||[]};}),...window.ROE_TERMS_NEW];
 const BY=Object.fromEntries(TERMS.map(t=>[t.id,t]));
-const cv=$('sky'), g=cv.getContext('2d',ROE_CANVAS.c2d), hz=$('haze'); let W,H,DPR; const HS=.5;
-const gl=hz.getContext('webgl',{...ROE_CANVAS.gl,antialias:false,alpha:false});
+const cv=$('sky'), g=cv.getContext('2d',ROE_CANVAS.c2d), hz=$('haze'); let W,H,DPR,pixelRatio; const HS=.5;
+// Keep the last haze frame available to the compositor without another draw.
+const gl=hz.getContext('webgl',{...ROE_CANVAS.gl,antialias:false,alpha:false,preserveDrawingBuffer:true});
 let G={}, focusG=null, hover=null, card=null, query='', T=0, pulse=0, idle=0, offX=0, offY=0, basis=null, drag=null;
 const termCard=$('card'), motion=matchMedia('(prefers-reduced-motion: reduce)');
 let cardHeight=0;
 new ResizeObserver(()=>{ cardHeight=termCard.offsetHeight; }).observe(termCard);
 const cam={yaw:.35,pitch:-.16,dist:1550,tx:0,ty:0,tz:0}, camT={...cam};
 const stars=Array.from({length:520},()=>{ const u=Math.random()*2-1, a=Math.random()*6.283, r=900+Math.random()*1800, q=Math.sqrt(1-u*u); return {x:Math.cos(a)*q*r,y:u*r*.75,z:Math.sin(a)*q*r,b:Math.random()}; });
-function resize(){DPR=Math.min(devicePixelRatio,2);W=innerWidth;H=innerHeight;cv.width=W*DPR;cv.height=H*DPR;hz.width=Math.round(W*HS);hz.height=Math.round(H*HS);gl&&gl.viewport(0,0,hz.width,hz.height);layout();}
+function resize(){
+  if(W===innerWidth&&H===innerHeight&&pixelRatio===devicePixelRatio)return;
+  pixelRatio=devicePixelRatio; DPR=Math.min(pixelRatio,2); W=innerWidth; H=innerHeight; cv.width=W*DPR; cv.height=H*DPR;
+  const w=Math.round(W*HS), h=Math.round(H*HS);
+  if(hz.width!==w)hz.width=w;
+  if(hz.height!==h)hz.height=h;
+  hazeTime=undefined; drawHaze(); layout();
+}
+function watchDpr(){
+  matchMedia(`(resolution: ${devicePixelRatio}dppx)`).addEventListener('change',()=>{ resize(); watchDpr(); },{once:true});
+}
 // ---------- the 3D graph ----------
 const EDGES=[['tempo','movement'],['allegro','sonata-form'],['adagio','movement'],['minuet','scherzo'],['scherzo','symphony'],['minuet','symphony'],['waltz','ballet'],['aria','opera'],['recitative','opera'],['libretto','opera'],['overture','opera'],
  ['cadenza','concerto'],['soloist','concerto'],['virtuoso','etude'],['virtuoso','cadenza'],['canon','fugue'],['fugue','counterpoint'],['prelude','fugue'],['motet','a-cappella'],['mass','requiem'],['satb','choral'],['continuo','cantata'],['oratorio','choral'],
@@ -122,10 +133,22 @@ void main(){vec2 p=gl_FragCoord.xy/uRes;vec2 q=gl_FragCoord.xy/uRes.y;
   float w=.035+.02*fract(fi*.37);float sh=exp(-pow((p.x-x)/w,2.))*smoothstep(0.,.9,p.y)*(.55+.45*smoke);col+=key*sh*.05;}
  vec2 c=(p-vec2(.5,.48))*vec2(1.,1.4);col+=key*exp(-dot(c,c)*3.)*(.03+.06*smoke);
  col+=vec3(.9,.7,.5)*smoke*smoke*.025;gl_FragColor=vec4(col,1.);}`;
-let uh=null; if(gl){ const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))console.error(gl.getShaderInfoLog(o));return o;};
-  const pr=gl.createProgram(); gl.attachShader(pr,sh(gl.VERTEX_SHADER,'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}')); gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,FS)); gl.linkProgram(pr); gl.useProgram(pr);
+function initHaze(){
+  const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))console.error(gl.getShaderInfoLog(o));return o;};
+  const pr=gl.createProgram(); gl.attachShader(pr,sh(gl.VERTEX_SHADER,'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}')); gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,FS)); gl.linkProgram(pr);
+  if(!gl.getProgramParameter(pr,gl.LINK_STATUS))return null;
+  gl.useProgram(pr);
   const b=gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER,b); gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW); const al=gl.getAttribLocation(pr,'a'); gl.enableVertexAttribArray(al); gl.vertexAttribPointer(al,2,gl.FLOAT,false,0,0);
-  uh={res:gl.getUniformLocation(pr,'uRes'),t:gl.getUniformLocation(pr,'uT')}; }
+  return {res:gl.getUniformLocation(pr,'uRes'),t:gl.getUniformLocation(pr,'uT')};
+}
+let uh=gl?initHaze():null, hazeTime;
+function drawHaze(){
+  if(!uh||hazeTime===T)return;
+  if(hazeTime===undefined){ gl.viewport(0,0,hz.width,hz.height); gl.uniform2f(uh.res,hz.width,hz.height); }
+  gl.uniform1f(uh.t,T); gl.drawArrays(gl.TRIANGLES,0,3); hazeTime=T;
+}
+hz.addEventListener('webglcontextlost',e=>{ e.preventDefault(); uh=null; });
+hz.addEventListener('webglcontextrestored',()=>{ uh=initHaze(); hazeTime=undefined; drawHaze(); });
 // ---------- demos: every example is built from notes, then drawn as it plays ----------
 const ODE=[[64,1],[64,1],[65,1],[67,1],[67,1],[65,1],[64,1],[62,1],[60,1],[60,1],[62,1],[64,1],[64,1.5],[62,.5],[62,2]], O8=ODE.slice(0,8);
 const FRERE=[[60,1],[62,1],[64,1],[60,1],[60,1],[62,1],[64,1],[60,1],[64,1],[65,1],[67,2]];
@@ -342,7 +365,7 @@ function render(dt){ if(!motion.matches){ T+=dt; idle+=dt; } pulse*=Math.pow(.15
     if(t.demo){ g.shadowBlur=6; g.fillStyle=col; g.beginPath(); g.arc(p.x-w/2-6,p.y,Math.max(1.2,fs*.09),0,7); g.fill(); } }
   g.shadowBlur=0; g.globalAlpha=1;
   if(card) drawRoll();
-  if(uh){ gl.uniform2f(uh.res,hz.width,hz.height); gl.uniform1f(uh.t,T); gl.drawArrays(gl.TRIANGLES,0,3); } }
+}
 // ---------- input ----------
 const tip=$('tip');
 function pick(mx,my){ let best=null,bz=1e9; for(const t of TERMS){ const h=t.hit; if(!t.p||!h)continue; if(Math.abs(mx-h.x)<h.w/2&&Math.abs(my-h.y)<h.h/2&&t.p.zc<bz){bz=t.p.zc;best=t;} }
@@ -405,12 +428,12 @@ addEventListener('keydown',e=>{ if(e.key==='Escape'){
   if(e.key==='/'&&document.activeElement!==$('q')){ e.preventDefault(); $('q').focus(); }
 });
 // ---------- boot ----------
-resize(); addEventListener('resize',resize);
+resize(); addEventListener('resize',resize); if(gl)watchDpr();
 document.fonts.ready.then(()=>{ layout();
   const hp=new URLSearchParams(location.hash.slice(1)), groupId=hp.get('group'), termId=hp.get('term'); if(groupId&&Object.hasOwn(CL,groupId)) setGroup(groupId); if(termId&&Object.hasOwn(BY,termId)) openTerm(BY[termId],{silentHash:true});
   if(hp.has('demo')&&card&&card.demo){ build(card.demo); rT0=-1e3; }
   Object.assign(cam,camT); });
-let last=performance.now(); function loop(now){ const dt=Math.min(.05,(now-last)/1000); last=now; render(dt); requestAnimationFrame(loop);} requestAnimationFrame(loop);
+let last=performance.now(); function loop(now){ const dt=Math.min(.05,(now-last)/1000); last=now; render(dt); drawHaze(); requestAnimationFrame(loop);} requestAnimationFrame(loop);
 </script>
 </body>
 </html>

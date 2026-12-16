@@ -8,6 +8,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ### Added
 
+- **Standalone audio audition** — compare the Concert Hall’s current piano and choir samples with a VCSL Steinway B and a VocalSet-derived SATB choir at `samples/audition/`. Production playback and navigation are unchanged. See the [audio comparison](docs/audio-sample-audition.md).
 - **Version manifest and PR browser checks** — `versions.json` drives packaging and route validation for the current and legacy editions. Pull requests run Chromium checks across the registered editions and device sizes, and maintainers can record ADR-backed retirement in the manifest.
 - **Security reporting** — added a [security policy](SECURITY.md) and a [Security report issue form](https://github.com/thisnamewasnottaken/requiem-of-everything/issues/new?template=security-report.yml) for reporting vulnerabilities and security concerns.
 - **Light votives from Home** — visitors can light a votive on Home before entering, by clicking or tapping the hall or with the new keyboard-accessible **Light a votive** button, localized in all five languages. Spec: `docs/specs/features/rebuild-v2.md`.
@@ -41,6 +42,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ### Fixed
 
+- **Lexicon haze** — the background keeps a static frame with reduced motion instead of redrawing every frame.
 - **Black canvases in Firefox on hybrid-GPU laptops** — Firefox could draw a canvas on the discrete GPU and composite it on the integrated one, so Home, River, Lexicon and Concert Hall showed black. In Firefox, WebGL now asks for the low-power GPU and 2D canvases draw in software.
 - **Home page light in Firefox** — Home tries WebGL 1 if WebGL 2 fails to initialize and shows a CSS hall of light if neither renderer starts or the active context is lost. It also switches to CSS if its startup check detects near-black output or if no draw has completed when the 8-second timer fires and the page is visible. A dismissible notice offers troubleshooting tips if neither renderer starts or either startup check triggers the fallback; context loss alone does not show it.
 - **v2 River of Time bottom band** — era captions stay legible without colliding, and the event key has its own row below the minimap instead of covering the event diamonds. On short landscape screens, country hover and pin targets remain separate and the life chart scrolls rather than collapsing.
