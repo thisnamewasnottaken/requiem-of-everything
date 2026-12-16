@@ -112,13 +112,5 @@ export default defineConfig({
   },
   server: {
     port: 5173,
-    // Proxy for development against a local AI service.
-    // API key authentication should be added here (server-side), never in client code.
-    proxy: {
-      "/api/ai": {
-        target: process.env.VITE_AI_SERVICE_URL || "http://localhost:3001",
-        changeOrigin: true,
-      },
-    },
   },
 });

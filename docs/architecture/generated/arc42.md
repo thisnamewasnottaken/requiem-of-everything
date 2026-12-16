@@ -493,6 +493,7 @@ See the [decision index](../../adr/README.md) for the review process and histori
 - [ADR-0017: Limit GitHub Pages published files to runtime site assets](../../adr/0017-limit-pages-published-files.md) — Proposed (allowlist runtime `public/` assets copied into `dist/` and verify before Pages upload).
 - [ADR-0018: Map spec scenarios to verification evidence](../../adr/0018-map-spec-scenarios-to-evidence.md) — Proposed (Spec Kit `evidence.md` mapping and CI validator; no runtime or deployment boundary change).
 - [ADR-0019: Record audio sample provenance and licence evidence in the sample manifest](../../adr/0019-record-audio-sample-provenance-and-licence-evidence.md) — Proposed (manifest provenance metadata, pinned sample builder commits, and offline validation; no runtime or deployment boundary change).
+- [ADR-0020: Remove unused V1 service clients](../../adr/0020-remove-unused-v1-service-clients.md) — Proposed (remove unused clients and dev proxy; no shipped runtime or deployment boundary change).
 
 ## 10. Quality requirements
 

@@ -112,6 +112,13 @@ test("the home page keeps its hall of light without WebGL", async ({ page }) => 
 });
 
 test("the direct legacy document URL still loads the React app and its locales", async ({ page }, testInfo) => {
+  const serviceRequests: string[] = [];
+  page.on("request", (request) => {
+    const { pathname } = new URL(request.url());
+    if (/(?:^|\/)api\/ai(?:\/|$)|\/api\/rest_v1\//.test(pathname)) {
+      serviceRequests.push(pathname);
+    }
+  });
   await page.addInitScript(() => {
     localStorage.setItem("i18nextLng", "fr-FR");
     localStorage.setItem("reqe_tour_dismissed", "true");
@@ -122,6 +129,12 @@ test("the direct legacy document URL still loads the React app and its locales",
   await page.getByRole("button", { name: "Termes", exact: true }).click();
   await expect(page.getByRole("button", { name: "Termes", exact: true })).toHaveAttribute("aria-current", "page");
   await page.screenshot({ path: testInfo.outputPath("v1-direct.png") });
+
+  await page.getByRole("heading", { name: "Concerto", exact: true }).click();
+  const article = page.getByRole("dialog", { name: "Concerto" }).getByRole("link", { name: /En savoir plus/ });
+  await expect(article).toHaveAttribute("href", "https://fr.wikipedia.org/wiki/Concerto");
+  await expect(article).toHaveAttribute("target", "_blank");
+  expect(serviceRequests).toEqual([]);
 });
 
 for (const alias of ["v2/", "v2/index.html"]) {
@@ -245,6 +258,7 @@ test("the production build serves runtime assets and excludes repository-only pu
   }
 
   for (const excludedPath of [
+    "api/ai/query",
     "tools/build-locales.mjs",
     "tools/check-i18n.mjs",
     "locales-src/en-GB/ui.json",

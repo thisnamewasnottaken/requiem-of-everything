@@ -15,7 +15,7 @@
       - Styles: own CSS + Google Fonts CDN + inline style attributes (required by React visualisation)
       - Fonts: self + Google Fonts static CDN
       - Images: self + Wikimedia Commons (composer portraits) + localised Wikipedia
-      - Connections: self + Wikipedia REST API (all language subdomains for i18n)
+      - Connections: self (bundled locale files)
       - frame-ancestors/base-uri/form-action: locked to self
     -->
     <meta
@@ -26,7 +26,7 @@
         style-src 'self' 'unsafe-inline' https://fonts.googleapis.com;
         font-src 'self' https://fonts.gstatic.com;
         img-src 'self' data: https://commons.wikimedia.org https://upload.wikimedia.org https://*.wikipedia.org;
-        connect-src 'self' https://*.wikipedia.org;
+        connect-src 'self';
         frame-ancestors 'none';
         base-uri 'self';
         form-action 'self';

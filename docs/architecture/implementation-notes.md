@@ -15,7 +15,6 @@ The default terminal is a bash terminal.
 - **D3 and React**: D3 computes scales and positions via `src/utils/scales.ts`. React owns DOM rendering.
 - **Zustand**: V1's four stores in `src/stores/` handle the viewport, selection, filtering, and comparison. It accesses them through hooks without providers.
 - **Static JSON data layer**: V1 uses `src/data/*.json` through synchronous hooks in `src/hooks/useData.ts`.
-- **Unused AI wrapper**: `src/services/AIService.ts` is gated by `VITE_AI_ENABLED`. The [historical API draft](../history/ai-contract.md) is not approved for implementation. Follow [ADR-0007](../adr/0007-keep-core-bundled-and-user-services-user-owned.md) for future AI.
 
 ## Key Patterns
 
@@ -122,5 +121,5 @@ V1's [Help Panel](../specs/components/HelpPanel.md) documents keyboard shortcuts
 
 ## External Services
 
-- **Wikipedia**: Shipped V1 opens outbound article links via [`getWikipediaUrl`](../../src/utils/wikipedia.ts). The cached REST helper is not wired into the UI.
-- **AI**: The unused V1 wrapper has a Vite development proxy in `vite.config.ts`; it is not a production service.
+- **Wikipedia**: V1 opens localized outbound article links via [`getWikipediaUrl`](../../src/utils/wikipedia.ts). The app does not fetch article content.
+- **AI**: Neither edition uses an AI service. The [historical API draft](../history/ai-contract.md) is not approved for implementation. Follow [ADR-0007](../adr/0007-keep-core-bundled-and-user-services-user-owned.md) for future AI.

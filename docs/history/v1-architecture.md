@@ -14,7 +14,7 @@ React App
      └─ public/locales/ → i18next → UI strings and data overrides
 ```
 
-Wikipedia articles open as external links. The Wikipedia REST helper and proposed AI client are not wired into the UI.
+Wikipedia articles open as external links. The unused Wikipedia REST helper and AI client were removed; see [ADR-0020](../adr/0020-remove-unused-v1-service-clients.md).
 
 ## 2. Key Architecture Decisions
 
@@ -88,11 +88,11 @@ export function useComposers(): Composer[] {
 
 ### ADR-005: Wikipedia Integration via REST API
 
-**Decision**: Bundle historical events and biographies in JSON. The Wikipedia REST client can fetch localized summaries and English thumbnails; see the [Wikipedia integration spec](../specs/features/wikipedia-integration.md).
+**Original decision**: Bundle historical events and biographies in JSON. The unused REST client could fetch localized summaries and English thumbnails. The [current Wikipedia integration spec](../specs/features/wikipedia-integration.md) describes the retained article links.
 
 **Rationale**: Wikipedia has comprehensive, freely available data on historical events and composers. The REST API provides clean summaries without needing to parse wikitext.
 
-**Endpoints Used**:
+**Endpoints supported by the former client**:
 
 - `/page/summary/{slug}` — Short summary and thumbnail
 - `/page/mobile-html/{slug}` — Raw article HTML returned by the service; it is not rendered by the app
