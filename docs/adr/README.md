@@ -23,6 +23,7 @@ Use [Markdown Architectural Decision Records (MADR)](https://adr.github.io/madr/
 - [ADR-0019: Record audio sample provenance and licence evidence in the sample manifest](0019-record-audio-sample-provenance-and-licence-evidence.md) — Proposed (manifest provenance metadata, pinned sample builder commits, and offline validation; no runtime or deployment boundary change).
 - [ADR-0020: Refresh build and test tooling](0020-refresh-build-and-test-tooling.md) — Proposed (dependency and GitHub Actions updates with Node.js 22 for CI; no application runtime or hosting boundary change).
 - [ADR-0021: Expand the bundled Requiem and Irish corpus](0021-expand-the-bundled-requiem-and-irish-corpus.md) — Proposed (guarded content disposition; no architecture boundary change).
+- [ADR-0022: Remove unused V1 service clients](0022-remove-unused-v1-service-clients.md) — Proposed (remove unused clients and dev proxy; no shipped runtime or deployment boundary change).
 - [ADR-001 through ADR-007](../history/v1-architecture.md#2-key-architecture-decisions) — Historical V1 decisions; their original IDs are unchanged. None constitutes a mandate for future rebuilds.
 
 ## Make a decision
