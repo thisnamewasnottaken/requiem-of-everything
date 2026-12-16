@@ -110,7 +110,7 @@ config: {"theme":"base","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpac
 flowchart TD
   n_v2["<b>Static V2</b><br/>[Web client]<br/>Home, Variations Through<br/>Time, Concert Hall and<br/>Lexicon; HTML, CSS,<br/>JavaScript and browser<br/>graphics/audio."]:::core
   n_v1["<b>Original React app</b><br/>[Web client]<br/>Original timeline,<br/>comparison, composition,<br/>terminology and orchestra<br/>features."]:::core
-  n_v2_content["<b>V2 content and media</b><br/>[Data asset]<br/>V2 datasets, script locale<br/>bundles and first-party audio<br/>samples."]:::core
+  n_v2_content["<b>V2 content and media</b><br/>[Data asset]<br/>V2 datasets, script locale<br/>bundles and bundled<br/>third-party audio samples."]:::core
   n_browser_storage["<b>Same-origin browser storage</b><br/>[Data asset]<br/>V1 and V2 share i18nextLng.<br/>V2 has separate sound and<br/>graphics notice preferences."]:::core
   n_v1_content["<b>V1 content and locales</b><br/>[Data asset]<br/>JSON data built into V1 and<br/>locale namespaces served as<br/>files."]:::core
   n_v2 --> n_v2_content
