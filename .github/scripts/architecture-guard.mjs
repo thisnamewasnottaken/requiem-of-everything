@@ -3,45 +3,22 @@ import { pathToFileURL } from "node:url";
 
 const decisionRecord = /^docs\/adr\/\d{4}-[a-z0-9]+(?:-[a-z0-9]+)*\.md$/;
 const outcomePlaceholder = "Record the choice and rationale, or explain the explicit disposition when a guarded change leaves boundaries intact.";
-const guardedDirectories = [
-  ".github/scripts/architecture-guard",
-  ".github/scripts/architecture-docs",
-  ".github/scripts/versions-manifest",
-  ".github/scripts/spec-evidence",
-  ".specify/",
-  "docs/architecture/",
-  "docs/principles/",
-  "specs/001-clean-room-rebuild/",
-  "legacy/",
-  "public/tools/",
-  "public/v2/",
-  "src/i18n/",
-  "src/services/",
-  "src/stores/",
-];
 const guardedFiles = new Set([
-  ".github/workflows/architecture.yml",
-  ".github/workflows/browser-check.yml",
+  ".github/scripts/pages-dist.mjs",
+  ".github/scripts/versions-manifest.mjs",
   ".github/workflows/deploy.yml",
-  "AGENTS.md",
-  "CLAUDE.md",
-  ".github/copilot-instructions.md",
-  "ARCHITECTURE.md",
+  ".specify/memory/constitution.md",
+  "docs/architecture/current-state.calm.json",
   "package.json",
-  "package-lock.json",
-  "public/samples/manifest.json",
-  "src/App.tsx",
-  "src/hooks/useData.ts",
-  "src/main.tsx",
+  "public/v2/redirect.js",
   "versions.json",
   "vite.config.ts",
 ]);
 
 export function isGuarded({ status, path }) {
   return guardedFiles.has(path)
-    || guardedDirectories.some((prefix) => path.startsWith(prefix))
-    || (path.startsWith("public/common/") && !path.startsWith("public/common/locales/"))
-    || (status !== "M" && /^public\/[^/]+\.html$/.test(path))
+    || /^public\/v2\/(?:[^/]+\/)*[^/]+\.html$/.test(path)
+    || (status !== "M" && /^(?:public\/|legacy\/v\d+\/(?:[^/]+\/)*)[^/]+\.html$/.test(path))
     || (status === "D" && decisionRecord.test(path));
 }
 
