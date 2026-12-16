@@ -230,3 +230,27 @@ for (const { path, selector, text } of [
     await expect(page.locator(selector)).toContainText(text);
   });
 }
+
+test("the production build serves runtime assets and excludes repository-only public files", async ({ request }) => {
+  for (const runtimePath of [
+    "./",
+    "common/data.js",
+    "locales/en-GB/translation.json",
+    "samples/manifest.json",
+    "v2/index.html",
+    "legacy/v1/",
+  ]) {
+    const response = await request.get(runtimePath);
+    expect(response.status(), `expected 200 for ${runtimePath}`).toBe(200);
+  }
+
+  for (const excludedPath of [
+    "tools/build-locales.mjs",
+    "tools/check-i18n.mjs",
+    "locales-src/en-GB/ui.json",
+    "icons/sheet.html",
+  ]) {
+    const response = await request.get(excludedPath);
+    expect(response.status(), `expected 404 for ${excludedPath}`).toBe(404);
+  }
+});
