@@ -137,45 +137,6 @@ export interface TimelineState {
   comparisonComposerIds: string[];
 }
 
-// --- AI Integration (Future) ---
-
-export interface AIQueryRequest {
-  query: string;
-  context: {
-    viewStartYear: number;
-    viewEndYear: number;
-    selectedComposerIds: string[];
-    selectedCompositionId: string | null;
-  };
-  operation: "query" | "summarize" | "compare" | "enrich" | "suggest";
-}
-
-export interface AIQueryResponse {
-  narrative?: string;
-  actions?: TimelineAction[];
-  suggestions?: string[];
-  sources?: { title: string; url: string }[];
-}
-
-export type TimelineAction =
-  | { type: "focus-year"; year: number }
-  | { type: "focus-range"; startYear: number; endYear: number }
-  | { type: "select-composers"; composerIds: string[] }
-  | { type: "select-composition"; compositionId: string }
-  | { type: "filter-era"; eras: MusicalEra[] }
-  | { type: "highlight-events"; eventIds: string[] }
-  | { type: "show-comparison"; composerIds: string[] };
-
-// --- Wikipedia Service ---
-
-export interface WikiSummary {
-  title: string;
-  extract: string;
-  description?: string;
-  thumbnailUrl?: string;
-  articleUrl: string;
-}
-
 // --- Musical Terms / Glossary ---
 
 export type TermCategory =

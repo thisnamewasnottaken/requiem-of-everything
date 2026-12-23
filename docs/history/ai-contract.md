@@ -8,7 +8,7 @@
 /api/ai/
 ```
 
-For local V1 development, Vite proxies `/api/ai` to `http://localhost:3001` by default. The static Pages deployment does not run this proxy or expose these endpoints.
+Vite's former development proxy and the unused client were removed (see [ADR-0022](../adr/0022-remove-unused-v1-service-clients.md)). The static Pages deployment has never exposed these endpoints.
 
 ---
 
@@ -216,18 +216,6 @@ Error codes:
 - `RATE_LIMITED` — Too many requests
 - `INVALID_REQUEST` — Malformed request body
 - `CONTEXT_TOO_LARGE` — Request context exceeds limits
-
----
-
-## Configuration
-
-The React service wrapper reads these public Vite variables:
-
-```env
-VITE_AI_ENABLED=false
-```
-
-When `VITE_AI_ENABLED` is not `true`, the wrapper returns no-op responses without making requests. The wrapper defaults to `/api/ai`; an override in `VITE_AI_SERVICE_URL` sets its base URL and, when set in the shell, also sets Vite's development proxy target. Keep authentication on the server: Vite exposes `VITE_*` values to the browser, so do not put API credentials in them.
 
 ---
 

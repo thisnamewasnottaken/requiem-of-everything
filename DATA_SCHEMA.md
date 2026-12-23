@@ -415,7 +415,7 @@ interface TimelineState {
 
 ## 7. Historical V1 AI Integration Types
 
-These types describe the unused V1 wrapper, not a shipped API or a rebuild requirement. See the [historical API draft](docs/history/ai-contract.md) and [ADR-0007](docs/adr/0007-keep-core-bundled-and-user-services-user-owned.md) for the accepted service boundary.
+These types are retained here as a historical reference for the removed V1 AI wrapper; they are no longer exported by the app and do not define a shipped API or a rebuild requirement. See [ADR-0022](docs/adr/0022-remove-unused-v1-service-clients.md) for the removal, the [historical API draft](docs/history/ai-contract.md) for the original proposal, and [ADR-0007](docs/adr/0007-keep-core-bundled-and-user-services-user-owned.md) for the accepted service boundary.
 
 ```typescript
 /** Request to the AI service */
